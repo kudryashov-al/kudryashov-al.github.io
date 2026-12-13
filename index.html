@@ -158,29 +158,20 @@ html{scroll-behavior:smooth}
 .media-story h3{font-size:clamp(1rem,1.75vw,1.25rem);line-height:1.3;margin:5px 0}
 .media-story h3 a{text-decoration-thickness:1px;text-underline-offset:3px}
 .media-topic{font-size:.8rem}
-.media-activity{margin:0;min-width:0}
-.media-activity figcaption{font-size:1rem}.media-activity figcaption strong{font:400 2.1rem Georgia,serif;color:#77391c}
-.media-bars{list-style:none;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;padding:0;margin:0}
-.media-bars li{display:grid;grid-template-rows:92px auto;justify-items:center;min-width:0;font-size:clamp(.63rem,1.4vw,.8rem)}
+.media-activity{margin:0;min-width:0;padding:clamp(16px,2vw,24px)}
+.media-activity figcaption{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding-bottom:14px;border-bottom:1px solid #d9d1c4;font-size:.93rem}
+.media-activity figcaption strong{font:400 2.25rem/1 Georgia,serif;color:#77391c}
+.media-bars{list-style:none;display:grid;gap:0;padding:0;margin:10px 0 0}
+.media-bars li{display:grid;grid-template-columns:2.65rem minmax(0,1fr) 1.75rem;align-items:center;gap:clamp(5px,1vw,10px);min-width:0;min-height:2rem;font-size:.83rem;color:#585148}
+.media-month{grid-row:1;grid-column:1}
 .media-visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.media-bar-slot{width:100%;display:flex;align-items:end;justify-content:center;border-bottom:1px solid #c6baa8}
-.media-bar-slot span{width:min(36px,72%);height:var(--value);background:#766b5c;border-radius:2px 2px 0 0}
-@media(prefers-reduced-motion:no-preference){
- .media-bars.is-animated .media-bar-slot span{transform-origin:bottom;animation:media-bar-grow 1050ms cubic-bezier(.22,.61,.36,1) both}
-}
-@keyframes media-bar-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.media-bar-slot{grid-row:1;grid-column:2;display:block;height:7px;background:#e9e1d6;border-radius:999px;overflow:hidden}
+.media-bar-slot span{display:block;width:var(--value);height:100%;background:#766b5c;border-radius:inherit}
+.media-count{grid-row:1;grid-column:3;text-align:right;font-variant-numeric:tabular-nums}
 .media-bars .last-month .media-bar-slot span{background:#a84923}
 .media-bars .last-month{font-weight:700;color:#783b1e}
-.media-month{margin-top:4px}
 @media(max-width:760px){.media-layout{grid-template-columns:minmax(0,1fr)}.media-story,.media-activity{padding:12px}}
 
-.media-layout{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
-.media-stories{grid-auto-rows:1fr}
-.media-story{display:flex;flex-direction:column;justify-content:center}
-.media-activity{display:grid;grid-template-rows:auto 1fr;row-gap:12px}
-.media-bars{align-self:stretch}
-.media-bars li{grid-template-rows:minmax(92px,1fr) auto}
-.media-bar-slot{min-height:0}
 .book-list{scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain}
 .book-list::-webkit-scrollbar{display:none}
 .book-controls .book-toggle{width:auto;padding-inline:14px;font-size:.85rem}
@@ -196,7 +187,6 @@ html{scroll-behavior:smooth}
 @media(max-width:760px){.press-examples ul{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){
  .media-layout{grid-template-columns:minmax(0,1fr)}
- .media-bars li{grid-template-rows:100px auto}
  .press-panel .wrap{grid-template-columns:64px minmax(0,1fr);gap:12px}
  .press-portrait{width:64px;height:80px}
  .press-panel .button{grid-column:1/-1}
@@ -465,14 +455,14 @@ reducedMotion.addEventListener('change', () => {
 syncVideoButton()
 if (!reducedMotion.matches) playHeroVideo()
 
-const mediaBars = document.querySelector('.media-bars')
-if ('IntersectionObserver' in window && !reducedMotion.matches) {
-  const mediaObserver = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return
-    mediaBars.classList.add('is-animated')
-    mediaObserver.disconnect()
-  }, {threshold: 0.3})
-  mediaObserver.observe(mediaBars)
+for (const month of document.querySelectorAll('.media-bars li')) {
+  const count = month.querySelector('.media-visually-hidden')?.textContent.match(/\d+$/)?.[0]
+  if (!count) continue
+  const label = document.createElement('span')
+  label.className = 'media-count'
+  label.setAttribute('aria-hidden', 'true')
+  label.textContent = count
+  month.append(label)
 }
 
 const metrics = document.querySelector('.metrics')
