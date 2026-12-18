@@ -4,11 +4,11 @@
   const KEY = 'ak_analytics_consent_v1';
   const LANG = (document.documentElement.lang || 'ru').toLowerCase().split('-')[0];
   const dictionary = {
-    ru: ['Настройки аналитики', 'Разрешить Google Analytics считать просмотры на этом сайте и на CIMA, а Яндекс Метрике — на CIMA? Эти сервисы используют файлы cookie. Выбор не меняет настройки действующей Метрики на основном сайте.', 'Разрешить', 'Отказаться', 'Закрыть', 'Как Google использует данные'],
-    en: ['Analytics settings', 'Allow Google Analytics to count views here and on CIMA, and Yandex Metrica on CIMA? These services use cookies. Your choice does not change the existing Metrica settings on the main site.', 'Allow', 'Decline', 'Close', 'How Google uses data'],
-    zh: ['分析设置', '是否允许 Google Analytics 统计本站及 CIMA 的浏览量，并允许 Yandex Metrica 统计 CIMA 的浏览量？这些服务使用 Cookie。此选择不会更改主站现有的 Metrica 设置。', '允许', '拒绝', '关闭', 'Google 如何使用数据']
+    ru: ['Настройки аналитики', 'Дополнительная статистика: Google Analytics на сайте и в CIMA, Яндекс Метрика в CIMA.', 'Разрешить', 'Отказаться', 'Закрыть', 'Как Google использует данные', 'Подробнее', 'Google Analytics считает просмотры на этом сайте и в CIMA, Яндекс Метрика — в CIMA. Эти сервисы используют файлы cookie. Выбор не меняет настройки действующей Метрики на основном сайте.'],
+    en: ['Analytics settings', 'Optional statistics: Google Analytics here and on CIMA; Yandex Metrica on CIMA.', 'Allow', 'Decline', 'Close', 'How Google uses data', 'Details', 'Google Analytics counts views here and on CIMA; Yandex Metrica counts views on CIMA. These services use cookies. Your choice does not change the existing Metrica settings on the main site.'],
+    zh: ['分析设置', '可选访问统计：Google Analytics 用于本站及 CIMA；Yandex Metrica 用于 CIMA。', '允许', '拒绝', '关闭', 'Google 如何使用数据', '详细信息', 'Google Analytics 统计本站及 CIMA 的浏览量，Yandex Metrica 统计 CIMA 的浏览量。这些服务使用 Cookie。此选择不会更改主站现有的 Metrica 设置。']
   };
-  const [settingsLabel, question, yes, no, close, policy] = dictionary[LANG] || dictionary.en;
+  const [settingsLabel, question, yes, no, close, policy, more, explanation] = dictionary[LANG] || dictionary.en;
   const consentState = (state) => state === 'granted' || state === 'denied' ? state : null;
   let state = null;
   try { state = consentState(localStorage.getItem(KEY)); } catch {}
@@ -16,6 +16,9 @@
   let counted = false;
   let notice;
   let settings;
+  let preferences;
+  let dismiss;
+  let reviewing = false;
 
   function googleCommand() {
     window.dataLayer = window.dataLayer || [];
@@ -78,12 +81,30 @@
     }
   }
 
-  function decide(value) {
-    try { localStorage.setItem(KEY, value); } catch {}
-    useChoice(value);
+  function placeInitially() {
+    const header = document.querySelector('header');
+    if (header) header.after(notice);
+    else document.body.prepend(notice);
+  }
+
+  function closePreferences() {
+    reviewing = false;
     notice.hidden = true;
     settings.setAttribute('aria-expanded', 'false');
-    settings.focus();
+  }
+
+  function decide(value) {
+    const returnToSettings = reviewing;
+    const main = document.querySelector('main');
+    try { localStorage.setItem(KEY, value); } catch {}
+    useChoice(value);
+    closePreferences();
+    preferences.hidden = false;
+    if (returnToSettings) settings.focus();
+    else if (main) {
+      if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
+      main.focus({preventScroll: true});
+    }
   }
 
   function button(label, handler) {
@@ -96,52 +117,97 @@
 
   function init() {
     const style = document.createElement('style');
-    style.textContent = '.ak-ga{font:14px/1.45 system-ui,sans-serif;color:#202d3e}.ak-ga-notice{position:fixed;bottom:clamp(12px,3vw,24px);left:clamp(12px,3vw,24px);z-index:10000;width:min(26rem,calc(100vw - 32px));max-height:80vh;overflow:auto;box-sizing:border-box;padding:14px 16px;background:#fff;border:1px solid #bac6d4;border-radius:10px;box-shadow:0 8px 22px #15283b2e}.ak-ga-notice[hidden]{display:none!important}.ak-ga-notice p{margin:0 0 10px}.ak-ga-actions{display:flex;flex-wrap:wrap;gap:8px}.ak-ga button{font:inherit;cursor:pointer}.ak-ga-actions button{border:1px solid #657890;border-radius:6px;padding:6px 10px;color:#202d3e;background:#fff}.ak-ga-settings{border:0;padding:4px;background:transparent;color:inherit;text-decoration:underline}.ak-ga-pref{padding:6px 12px;text-align:center;color:inherit}';
+    style.textContent = `
+      .ak-ga{font:13px/1.4 system-ui,sans-serif;color:#202d3e}
+      .ak-ga-notice{box-sizing:border-box;margin:0;padding:0;background:#f7f9fb;border-block:1px solid #cad4e0}
+      .ak-ga[hidden],.ak-ga [hidden]{display:none!important}
+      .ak-ga-inner{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;max-width:72rem;margin:auto;padding:7px 12px}
+      .ak-ga-notice p{margin:0}
+      .ak-ga-actions{display:flex;flex-wrap:wrap;gap:6px}
+      .ak-ga button,.ak-ga summary{font:inherit;cursor:pointer}
+      .ak-ga-actions button{min-height:32px;border:1px solid #657890;border-radius:5px;padding:4px 9px;color:#202d3e;background:#fff}
+      .ak-ga a,.ak-ga summary{color:#244c76;text-decoration:underline}
+      .ak-ga-info{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;flex:1 1 9rem}
+      .ak-ga-info details[open]{flex-basis:100%}
+      .ak-ga-info details p{margin:3px 0}
+      .ak-ga-settings{border:0;padding:4px;background:transparent;color:inherit;text-decoration:underline}
+      .ak-ga-pref{padding:6px 12px;text-align:center;color:inherit}
+      @media(max-width:600px){.ak-ga-info{flex-basis:100%}}
+      .ak-ga :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+    `;
     document.head.append(style);
-    const wrapper = document.createElement('div');
-    wrapper.className = 'ak-ga ak-ga-pref';
+    preferences = document.createElement('div');
+    preferences.className = 'ak-ga ak-ga-pref';
+    preferences.hidden = state === null;
     settings = button(settingsLabel, () => {
-      notice.hidden = !notice.hidden;
-      settings.setAttribute('aria-expanded', String(!notice.hidden));
-      if (!notice.hidden) notice.querySelector('button').focus();
+      if (reviewing) {
+        closePreferences();
+        return;
+      }
+      reviewing = true;
+      preferences.after(notice);
+      dismiss.hidden = false;
+      notice.hidden = false;
+      settings.setAttribute('aria-expanded', 'true');
+      notice.querySelector('button').focus();
     });
     settings.className = 'ak-ga-settings';
     settings.setAttribute('aria-controls', 'ak-ga-notice');
-    settings.setAttribute('aria-expanded', String(state === null));
-    wrapper.append(settings);
+    settings.setAttribute('aria-expanded', 'false');
+    preferences.append(settings);
     const footer = document.querySelector('footer');
-    (footer || document.body).append(wrapper);
+    (footer || document.body).append(preferences);
 
     notice = document.createElement('section');
     notice.id = 'ak-ga-notice';
     notice.className = 'ak-ga ak-ga-notice';
     notice.hidden = state !== null;
     notice.setAttribute('aria-label', settingsLabel);
+    const inner = document.createElement('div');
+    inner.className = 'ak-ga-inner';
+    const info = document.createElement('div');
+    info.className = 'ak-ga-info';
     const copy = document.createElement('p');
-    copy.textContent = question + ' ';
+    copy.textContent = question;
+    const details = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = more;
+    const description = document.createElement('p');
+    description.textContent = explanation + ' ';
     const provider = document.createElement('a');
     provider.href = 'https://policies.google.com/technologies/partner-sites?hl=' + (LANG === 'zh' ? 'zh-CN' : LANG === 'ru' ? 'ru' : 'en');
     provider.textContent = policy;
     provider.target = '_blank';
     provider.rel = 'noopener noreferrer';
-    copy.append(provider);
+    description.append(provider);
+    details.append(summary, description);
+    info.append(copy, details);
+
     const actions = document.createElement('div');
     actions.className = 'ak-ga-actions';
-    actions.append(button(yes, () => decide('granted')), button(no, () => decide('denied')), button(close, () => {
-      notice.hidden = true;
-      settings.setAttribute('aria-expanded', 'false');
+    dismiss = button(close, () => {
+      closePreferences();
       settings.focus();
-    }));
-    notice.append(copy, actions);
-    document.body.append(notice);
+    });
+    dismiss.hidden = true;
+    actions.append(button(yes, () => decide('granted')), button(no, () => decide('denied')), dismiss);
+    inner.append(info, actions);
+    notice.append(inner);
+    placeInitially();
     useChoice(state);
   }
 
   window.addEventListener('storage', (event) => {
     if (event.key !== KEY) return;
     useChoice(consentState(event.newValue));
-    if (notice) notice.hidden = state !== null;
-    if (settings) settings.setAttribute('aria-expanded', String(state === null));
+    if (!notice) return;
+    closePreferences();
+    preferences.hidden = state === null;
+    if (state === null) {
+      dismiss.hidden = true;
+      placeInitially();
+      notice.hidden = false;
+    }
   });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
