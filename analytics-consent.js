@@ -17,7 +17,6 @@
   let notice;
   let settings;
   let preferences;
-  let dismiss;
   let reviewing = false;
 
   function googleCommand() {
@@ -81,30 +80,17 @@
     }
   }
 
-  function placeInitially() {
-    const header = document.querySelector('header');
-    if (header) header.after(notice);
-    else document.body.prepend(notice);
-  }
-
   function closePreferences() {
     reviewing = false;
-    notice.hidden = true;
+    notice.remove();
     settings.setAttribute('aria-expanded', 'false');
   }
 
   function decide(value) {
-    const returnToSettings = reviewing;
-    const main = document.querySelector('main');
     try { localStorage.setItem(KEY, value); } catch {}
     useChoice(value);
     closePreferences();
-    preferences.hidden = false;
-    if (returnToSettings) settings.focus();
-    else if (main) {
-      if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
-      main.focus({preventScroll: true});
-    }
+    settings.focus();
   }
 
   function button(label, handler) {
@@ -138,16 +124,14 @@
     document.head.append(style);
     preferences = document.createElement('div');
     preferences.className = 'ak-ga ak-ga-pref';
-    preferences.hidden = state === null;
     settings = button(settingsLabel, () => {
       if (reviewing) {
         closePreferences();
+        settings.focus();
         return;
       }
       reviewing = true;
       preferences.after(notice);
-      dismiss.hidden = false;
-      notice.hidden = false;
       settings.setAttribute('aria-expanded', 'true');
       notice.querySelector('button').focus();
     });
@@ -161,7 +145,6 @@
     notice = document.createElement('section');
     notice.id = 'ak-ga-notice';
     notice.className = 'ak-ga ak-ga-notice';
-    notice.hidden = state !== null;
     notice.setAttribute('aria-label', settingsLabel);
     const inner = document.createElement('div');
     inner.className = 'ak-ga-inner';
@@ -185,29 +168,20 @@
 
     const actions = document.createElement('div');
     actions.className = 'ak-ga-actions';
-    dismiss = button(close, () => {
+    const dismiss = button(close, () => {
       closePreferences();
       settings.focus();
     });
-    dismiss.hidden = true;
     actions.append(button(yes, () => decide('granted')), button(no, () => decide('denied')), dismiss);
     inner.append(info, actions);
     notice.append(inner);
-    placeInitially();
     useChoice(state);
   }
 
   window.addEventListener('storage', (event) => {
     if (event.key !== KEY) return;
     useChoice(consentState(event.newValue));
-    if (!notice) return;
-    closePreferences();
-    preferences.hidden = state === null;
-    if (state === null) {
-      dismiss.hidden = true;
-      placeInitially();
-      notice.hidden = false;
-    }
+    if (notice) closePreferences();
   });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
