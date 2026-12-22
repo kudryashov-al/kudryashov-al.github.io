@@ -1,6 +1,9 @@
-#ak-fortune-trigger{
+#ak-fortune-widget{
  position:fixed;z-index:35;inset-inline-start:max(.75rem,env(safe-area-inset-left));
- inset-block-end:calc(.6rem + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:.05rem;
+ inset-block-end:calc(.6rem + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 3.5rem)
+}
+#ak-fortune-trigger{
+ position:relative;display:flex;flex-direction:column;align-items:center;gap:.05rem;
  box-sizing:border-box;inline-size:196px;max-inline-size:calc(100vw - 1.5rem);padding:.35rem .2rem .15rem;
  border:0;border-radius:1.15rem;background:transparent;color:#175b55;cursor:pointer;
  text-align:center;font:700 1rem/1.25 system-ui,sans-serif;isolation:isolate;
@@ -29,7 +32,8 @@
 @keyframes ak-fortune-sparkle{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.28);opacity:.45}}
 @keyframes ak-fortune-wiggle{0%,55%,100%{transform:rotate(0)}65%{transform:rotate(-5deg)}76%{transform:rotate(4deg)}86%{transform:rotate(-2deg)}}
 @media(max-width:600px){
- #ak-fortune-trigger{inline-size:156px;inset-inline-start:max(.35rem,env(safe-area-inset-left));padding:.15rem}
+ #ak-fortune-widget{inset-inline-start:max(.35rem,env(safe-area-inset-left))}
+ #ak-fortune-trigger{inline-size:156px;padding:.15rem}
  #ak-fortune-trigger svg{inline-size:104px}
  #ak-fortune-badge,#ak-fortune-action{font-size:.76rem}
  #ak-fortune-lettering{padding:.25rem .4rem}
@@ -38,7 +42,19 @@
 @media(prefers-reduced-motion:reduce){
  #ak-fortune-trigger svg,#ak-fortune-snow,#ak-fortune-star,#ak-fortune-star-small{animation:none;transition:none}
 }
-#ak-fortune-trigger:focus-visible,#ak-fortune-close:focus-visible{outline:3px solid #274765;outline-offset:3px}
+#ak-fortune-hide{
+ position:absolute;z-index:2;inset-block-start:-.1rem;inset-inline-end:-2.05rem;
+ display:grid;place-items:center;inline-size:44px;block-size:44px;padding:0;border:0;
+ background:transparent;color:#175b55;cursor:pointer;
+ -webkit-tap-highlight-color:transparent
+}
+#ak-fortune-cross{
+ display:grid;place-items:center;inline-size:27px;block-size:27px;box-sizing:border-box;
+ border-radius:50%;border:1px solid #a8c2b7;background:#fffdf4;
+ box-shadow:0 2px 8px #173c3526;font:600 22px/1 system-ui,sans-serif
+}
+#ak-fortune-hide:hover #ak-fortune-cross{background:#e8f3ef;border-color:#175b55}
+#ak-fortune-trigger:focus-visible,#ak-fortune-close:focus-visible,#ak-fortune-hide:focus-visible{outline:3px solid #274765;outline-offset:3px}
 #ak-fortune-dialog{
  position:fixed;inset:0;box-sizing:border-box;margin:auto;inline-size:min(25rem,calc(100% - 2rem));
  max-block-size:calc(100% - 2rem);overflow:auto;padding:1.55rem;border:1px solid #d09259;border-radius:1.15rem;
@@ -53,4 +69,4 @@
  border-radius:.65rem;background:#733c1f;color:#fff9ed;font:700 1rem/1.25 system-ui,sans-serif;cursor:pointer
 }
 @media(max-width:380px){#ak-fortune-dialog{padding:1.2rem}}
-@media print{#ak-fortune-trigger,#ak-fortune-dialog{display:none!important}}
+@media print{#ak-fortune-widget,#ak-fortune-trigger,#ak-fortune-dialog{display:none!important}}

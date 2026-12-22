@@ -6,6 +6,9 @@
   const now = Date.now();
   if (now < startsAt || now >= endsAt) return;
   if (!window.HTMLDialogElement || document.getElementById('ak-fortune-trigger')) return;
+  const hiddenKey = 'ak-fortune-hidden-day-2027';
+  const moscowDay = () => new Date(Date.now() + 3 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  try { if (window.localStorage.getItem(hiddenKey) === moscowDay()) return; } catch (_) { /* Storage may be disabled. */ }
   const copy = {
     ru: ['Печенье с предсказанием','Закрыть',
       'Сегодня кто-то улыбнется, прочитав ваше сообщение.',
@@ -45,6 +48,8 @@
   const lang = document.documentElement.lang.toLowerCase().split('-')[0];
   const [label, dismiss, ...notes] = copy[lang] || copy.ru;
   const [badge, action] = season[lang] || season.ru;
+  const hideLabels = {ru:'Скрыть печенье до завтра',en:'Hide the fortune cookie until tomorrow',zh:'隐藏幸运饼干，明天再显示',vi:'Ẩn bánh quy may mắn đến ngày mai'};
+  const hideLabel = hideLabels[lang] || hideLabels.ru;
   const make = (tag, id, value) => {
     const el = document.createElement(tag);
     el.id = id;
@@ -73,18 +78,41 @@
   close.type = 'button';
   close.autofocus = true;
   dialog.append(title, message, close);
-  document.body.append(trigger, dialog);
+  const widget = make('div', 'ak-fortune-widget');
+  const hide = make('button', 'ak-fortune-hide');
+  hide.type = 'button';
+  hide.setAttribute('aria-label', hideLabel);
+  hide.title = hideLabel;
+  const cross = make('span', 'ak-fortune-cross', '×');
+  cross.setAttribute('aria-hidden', 'true');
+  hide.append(cross);
+  widget.append(trigger, hide);
+  document.body.append(widget, dialog);
   let previous = -1;
+  let timer;
+  const removeWidget = () => {
+    if (dialog.open) dialog.close();
+    widget.remove();
+    dialog.remove();
+    window.clearTimeout(timer);
+    document.removeEventListener('visibilitychange', expire);
+    window.removeEventListener('storage', syncHidden);
+  };
   const expire = () => {
     if (Date.now() < endsAt) return false;
-    if (dialog.open) dialog.close();
-    trigger.remove();
-    dialog.remove();
-    document.removeEventListener('visibilitychange', expire);
+    removeWidget();
     return true;
   };
-  window.setTimeout(expire, endsAt - now);
+  const syncHidden = event => {
+    if (event.key === hiddenKey && event.newValue === moscowDay()) removeWidget();
+  };
+  timer = window.setTimeout(expire, endsAt - now);
   document.addEventListener('visibilitychange', expire);
+  window.addEventListener('storage', syncHidden);
+  hide.addEventListener('click', () => {
+    try { window.localStorage.setItem(hiddenKey, moscowDay()); } catch (_) { /* Hide this page even without storage. */ }
+    removeWidget();
+  });
   trigger.addEventListener('click', () => {
     if (expire()) return;
     const offset = 1 + Math.floor(Math.random() * (notes.length - 1));
