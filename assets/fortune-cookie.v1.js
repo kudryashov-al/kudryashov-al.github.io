@@ -37,10 +37,10 @@
       'Kế hoạch ngày mai vẫn còn chỗ cho một niềm vui nhỏ.']
   };
   const season = {
-    ru: ['Новогоднее печенье', 'Открыть предсказание'],
-    en: ['New Year fortune cookie', 'Open your fortune'],
-    zh: ['新年幸运饼干', '打开你的新年寄语'],
-    vi: ['Bánh quy may mắn đầu năm', 'Mở lời chúc của bạn']
+    ru: ['Открой предсказание', 'на 2027 год!'],
+    en: ['Open your fortune', 'for 2027!'],
+    zh: ['打开你的新年寄语', '迎接2027年！'],
+    vi: ['Mở lời chúc', 'cho năm 2027!']
   };
   const lang = document.documentElement.lang.toLowerCase().split('-')[0];
   const [label, dismiss, ...notes] = copy[lang] || copy.ru;
@@ -53,15 +53,17 @@
   };
   const trigger = make('button', 'ak-fortune-trigger');
   trigger.type = 'button';
-  trigger.setAttribute('aria-label', action + ' · ' + badge);
+  trigger.setAttribute('aria-label', badge + ' ' + action);
   trigger.setAttribute('aria-haspopup', 'dialog');
   trigger.setAttribute('aria-controls', 'ak-fortune-dialog');
-  trigger.innerHTML = '<svg viewBox="0 0 40 32" fill="none" aria-hidden="true" focusable="false"><path d="m14 17 16-2 1 5-16 2z" fill="#fff7dc" stroke="#b98b53" stroke-width="1"/><path d="M17.5 5C9.1 4.5 3.1 9.4 3 15.4c-.1 6.1 4.6 10.7 11.8 11.5l-.8-7.2 4-3.6-1.8-4.5z" fill="#ffc66c" stroke="#8d441d" stroke-width="1.5" stroke-linejoin="round"/><path d="M22 5c7.4.1 13.6 5 14.8 11.9.8 4.9-2.5 9.2-9 10.2l-1.6-7.8-5.3-4 3.6-3.6z" fill="#ffbc56" stroke="#8d441d" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 14c.6-2.6 2.6-4.2 5.9-5m16.6 1.8a10 10 0 0 1 3.1 5.5" stroke="#fff3c4" stroke-width="1.5" stroke-linecap="round"/><path d="m19.4 4.2.6-2.4m-.6 25.1.4 2.2" stroke="#ffd58c" stroke-width="1.25" stroke-linecap="round"/></svg>';
+  trigger.innerHTML = '<svg viewBox="0 0 180 158" aria-hidden="true" focusable="false"><defs><linearGradient id="ak-cookie-gold" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ffe09b"/><stop offset=".55" stop-color="#ffc456"/><stop offset="1" stop-color="#f4a333"/></linearGradient></defs><g stroke="#a34920" stroke-linejoin="round" stroke-linecap="round"><path d="M82 119l28 8-4 20-27-9z" fill="#fff8e5" stroke-width="3"/><path d="M30 100C9 76 15 43 40 25 66 5 108 9 137 32 154 45 166 63 165 78 165 88 157 92 147 88l-42-15c-8-2-15 5-10 13l28 40C95 140 54 128 30 100z" fill="#d97526" stroke-width="4"/><path d="M30 91C10 66 19 37 42 21 70 2 112 9 138 31 153 44 165 62 165 73 164 81 157 83 148 80l-45-16c-11-4-20 6-14 17l28 38C87 132 53 117 30 91z" fill="url(#ak-cookie-gold)" stroke-width="4"/><path d="M97 67c-13-6-24 5-17 19l24 35" fill="none" stroke="#b96224" stroke-width="5"/><path d="M36 50c-8 15-4 31 9 44m-2-58c11-10 26-15 44-14m43 20c11 9 19 20 23 31" fill="none" stroke="#fff2c8" stroke-width="5"/><path d="M50 102c8 6 18 11 28 13" fill="none" stroke="#c36c29" stroke-width="3"/><path d="M96 131l8 2" fill="none" stroke="#d7b78b" stroke-width="2"/></g></svg>';
   const lettering = make('span', 'ak-fortune-lettering');
   const snow = make('span', 'ak-fortune-snow', '❄');
   snow.setAttribute('aria-hidden', 'true');
   lettering.append(make('span', 'ak-fortune-badge', badge), make('span', 'ak-fortune-action', action));
-  trigger.append(lettering, snow);
+  trigger.prepend(lettering);
+  trigger.append(snow, make('span', 'ak-fortune-star', '✦'), make('span', 'ak-fortune-star-small', '✧'));
+  trigger.querySelectorAll('#ak-fortune-star, #ak-fortune-star-small').forEach(el => el.setAttribute('aria-hidden', 'true'));
   const dialog = make('dialog', 'ak-fortune-dialog');
   dialog.setAttribute('aria-labelledby', 'ak-fortune-title');
   dialog.setAttribute('aria-describedby', 'ak-fortune-message');
