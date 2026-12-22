@@ -3,33 +3,33 @@
   if (!window.HTMLDialogElement || document.getElementById('ak-fortune-trigger')) return;
   const copy = {
     ru: ['Печенье с предсказанием','Закрыть',
-      'В ближайшем решении станет проще увидеть главное: начните с вопроса, который раньше откладывали.',
-      'В бюджете найдется строка, которую стоит обсудить, а не просто перенести из прошлого месяца.',
-      'Одна трудная задача станет понятнее, если сначала объяснить ее условие своими словами.',
-      'В следующем плане будет полезнее одно проверенное допущение, чем три точные на вид цифры.',
-      'Разбор одной ошибки завтра сэкономит вам время на целой серии похожих задач.',
-      'У следующего решения появится простой критерий: что изменится, если ничего не делать?'],
+      'Сегодня кто-то улыбнется, прочитав ваше сообщение.',
+      'Дело, которое вы долго откладывали, окажется проще, чем казалось.',
+      'На неделе найдется вечер, когда никуда не нужно спешить.',
+      'В нужную минуту вспомнится то, что вы когда-то выучили.',
+      'Скоро появится повод позвонить человеку, по которому вы соскучились.',
+      'В завтрашних планах найдется место для маленькой радости.'],
     en: ['Fortune cookie','Close',
-      'Your next decision will get clearer when you ask the question you have been putting off.',
-      'One line in your budget deserves a conversation, not another month on autopilot.',
-      'A tricky exercise will make more sense once you explain the question in your own words.',
-      'One tested assumption will do more for your next plan than three numbers that only look precise.',
-      'Reviewing one mistake tomorrow can save time on a whole set of similar problems.',
-      'A useful question for your next decision: what changes if you do nothing?'],
+      'Someone will smile when they read your message today.',
+      'Something you have been putting off will turn out to be easier than you thought.',
+      'This week you will have an evening with nowhere to rush.',
+      'Something you once learned will come back to you just when you need it.',
+      'Soon you will have a reason to call someone you have been missing.',
+      'There will be room for a small joy in tomorrow’s plans.'],
     zh: ['幸运饼干','关闭',
-      '问出那个一直搁置的问题，下一个决定就会更清楚。',
-      '预算里有一项值得重新讨论，而不是照搬上个月的数字。',
-      '试着用自己的话复述题意，难题也会变得容易理解。',
-      '下一份计划里，一个经过验证的假设比三个看似精确的数字更管用。',
-      '明天花点时间复盘一道错题，遇到同类题时就能少走弯路。',
-      '下次做决定时不妨问一句：如果什么都不做，会有什么变化？'],
+      '今天有人看到你的消息时，会忍不住微笑。',
+      '拖了很久的一件事，做起来比想象中轻松。',
+      '这周会有一个不用赶时间的晚上。',
+      '有个学过的知识点，会在需要的时候想起来。',
+      '不久你会有个理由，给想念的人打个电话。',
+      '明天的安排里，会留出一点让自己开心的时间。'],
     vi: ['Bánh quy may mắn','Đóng',
-      'Quyết định tiếp theo sẽ rõ ràng hơn khi bạn đặt câu hỏi mà mình vẫn trì hoãn.',
-      'Có một khoản trong ngân sách đáng để thảo luận lại, thay vì sao chép từ tháng trước.',
-      'Một bài tập khó sẽ dễ hiểu hơn khi bạn diễn đạt đề bài bằng lời của mình.',
-      'Một giả định đã được kiểm chứng hữu ích hơn ba con số trông có vẻ chính xác.',
-      'Xem lại một lỗi sai ngày mai có thể giúp bạn tiết kiệm thời gian ở những bài tương tự.',
-      'Một câu hỏi hay trước quyết định tiếp theo: nếu không làm gì thì điều gì sẽ thay đổi?']
+      'Hôm nay sẽ có người mỉm cười khi đọc tin nhắn của bạn.',
+      'Việc bạn trì hoãn bấy lâu sẽ dễ hơn bạn tưởng.',
+      'Tuần này sẽ có một buổi tối bạn chẳng phải vội đi đâu.',
+      'Điều bạn từng học sẽ hiện về đúng lúc cần đến.',
+      'Sắp tới bạn sẽ có dịp gọi cho một người mà mình đang nhớ.',
+      'Kế hoạch ngày mai vẫn còn chỗ cho một niềm vui nhỏ.']
   };
   const [label, dismiss, ...notes] = copy[document.documentElement.lang.toLowerCase().split('-')[0]] || copy.ru;
   const make = (tag, id, value) => {
@@ -58,7 +58,7 @@
   let previous = -1;
   trigger.addEventListener('click', () => {
     const offset = 1 + Math.floor(Math.random() * (notes.length - 1));
-    previous = (previous + offset) % notes.length;
+    previous = previous < 0 ? Math.floor(Math.random() * notes.length) : (previous + offset) % notes.length;
     message.textContent = notes[previous];
     dialog.showModal();
     close.focus();
