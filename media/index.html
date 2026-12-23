@@ -18,8 +18,14 @@
 @media (min-width:740px){#media .mg .top{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;row-gap:5px}}
 @media (min-width:1100px){#media .mg{grid-template-columns:minmax(0,.90fr) minmax(0,1.10fr);gap:20px}}
 </style>
+<style id="media-top-link-style">
+.media-top-link{position:fixed;z-index:60;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));display:grid;place-items:center;width:48px;height:48px;padding:0;border-radius:50%;background:#282720;color:#fff;border:1px solid #f7f5f1;box-shadow:0 4px 16px #231e2435;font:27px/1 system-ui;cursor:pointer}
+.media-top-link[hidden]{display:none}
+.media-top-link:focus-visible{outline:2px solid #a84923;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-<body><header class="site-head"><div class="site-wrap"><a class="site-brand" href="/" aria-label="Александр Кудряшов, главная страница">Александр Кудряшов</a><nav aria-label="Основная навигация"><a href="/research/">Исследования</a><a href="/#books">Учебники</a><a href="/video/">Видеокурсы</a><a href="/media/" aria-current="page">СМИ</a><a href="/#profiles">Научные профили</a><a href="/#press">Для журналистов</a></nav><nav class="lang" aria-label="Выбор языка"><a href="/#media" lang="ru" hreflang="ru" aria-current="page">Русский</a><a href="/en/#media" lang="en" hreflang="en">English</a><a href="/zh/#media" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></nav></div></header>
+<body><header class="site-head" id="top" tabindex="-1"><div class="site-wrap"><a class="site-brand" href="/" aria-label="Александр Кудряшов, главная страница">Александр Кудряшов</a><nav aria-label="Основная навигация"><a href="/research/">Исследования</a><a href="/#books">Учебники</a><a href="/video/">Видеокурсы</a><a href="/media/" aria-current="page">СМИ</a><a href="/#profiles">Научные профили</a><a href="/#press">Для журналистов</a></nav><nav class="lang" aria-label="Выбор языка"><a href="/#media" lang="ru" hreflang="ru" aria-current="page">Русский</a><a href="/en/#media" lang="en" hreflang="en">English</a><a href="/zh/#media" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></nav></div></header>
 <main><section id="media"><div class="w">
   <div class="hd"><div><span class="kick">В СМИ</span><h1>Архив комментариев в СМИ</h1><p>Комментарии и интервью для федеральных, региональных и отраслевых изданий, включая перепечатки. Список составлен по данным пресс-служб Финансового университета и РАНХиГС.</p></div></div>
   <div class="tools"><input id="q" type="search" placeholder="Поиск по изданию или теме: «ставка», «ипотека», «Коммерсантъ»" aria-label="Поиск по архиву СМИ"><span id="qn" role="status" style="align-self:center;font-weight:700;color:var(--mut)"></span></div>
@@ -111,4 +117,18 @@ ym(114127638,'init',{ssr:true,webvisor:false,clickmap:true,referrer:document.ref
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/114127638" style="position:absolute;left:-9999px;" alt=""></div></noscript>
 <!-- /Yandex.Metrika counter -->
+<button type="button" class="media-top-link" id="media-top-link" aria-label="Вернуться наверх" title="Наверх" hidden>↑</button>
+<script>
+(() => {
+  const button = document.getElementById('media-top-link');
+  const update = () => { button.hidden = window.scrollY < 360; };
+  window.addEventListener('scroll', update, {passive:true});
+  window.addEventListener('pageshow', update);
+  button.addEventListener('click', () => {
+    document.getElementById('top').focus({preventScroll:true});
+    window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  });
+  update();
+})();
+</script>
 </body></html>
