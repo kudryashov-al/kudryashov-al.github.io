@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'sha256-jl74lUQdqihwUg/yIfApZM98FY89GBPTDCYFZQLSk44='; style-src 'sha256-R/DY9E3ClgqAT4EWx+OO/940QR8hFRlE9BKS6REbDgE='; img-src 'none'; media-src 'none'; font-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'"><meta name="referrer" content="no-referrer"><title>КФПиБ · CIMA — гостевая Excel-практика на устройстве</title><style>:root{--paper:#f7f4ed;--ink:#282720;--quiet:#625b50;--tan:#ece3d5;--rust:#873c24;--line:#9b8876;--white:#fffdf8;--good:#285c5c;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}main{max-width:780px;margin:auto;padding:22px 16px 12px}header{border-bottom:1px solid var(--line);padding:8px 0 20px;margin:0 0 18px}h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.2;color:var(--ink)}h1{font-size:clamp(30px,5vw,45px);margin:6px 0 14px}h2{font-size:clamp(23px,4vw,29px);margin:0 0 12px}h3{margin:8px 0;font-size:18px}.kicker{font-weight:730;text-transform:uppercase;font-size:.82rem;letter-spacing:.04em;color:var(--rust)}p{margin:8px 0 14px}.privacy,.panel{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:clamp(16px,4vw,24px);margin:16px 0;min-width:0}.privacy{border-left:4px solid var(--good);background:#eef3ee}.privacy li+li{margin-top:7px}.quiet{font-size:.9rem;color:var(--quiet)}ul,ol{padding-left:22px;margin:8px 0 16px}li+li{margin-top:5px}label{display:block;font-weight:650;margin-bottom:5px}select,input{display:block;width:100%;min-width:0;margin:6px 0 14px;border:1px solid var(--line);padding:12px;color:var(--ink);background:var(--white);border-radius:5px;font:inherit;min-height:48px}input[readonly]{font-family:monospace;font-weight:700;background:var(--tan)}button{display:inline-flex;justify-content:center;align-items:center;min-height:46px;margin:5px 0;padding:8px 14px;background:var(--white);border:1px solid var(--rust);color:var(--rust);font:inherit;font-weight:650;border-radius:5px;cursor:pointer;text-align:center;max-width:100%;overflow-wrap:anywhere}.primary{background:var(--rust);color:white}.clear{margin-top:20px}button:disabled{opacity:.65;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--good);outline-offset:2px}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px}.resume{border-top:1px solid var(--line);margin-top:20px;padding-top:12px}.next{margin-top:25px}#status{padding:14px;border-left:4px solid var(--good);background:#e8f1ef;min-height:3rem}#result{padding:16px;margin:16px 0;background:#eef3ee;border:1px solid #859e93;border-radius:6px;overflow-wrap:anywhere}#result strong{display:block}[hidden]{display:none!important}footer{border-top:1px solid var(--line);padding:15px 0;margin-top:24px;font-size:.85rem;color:var(--quiet)}@media(max-width:500px){.grid{grid-template-columns:1fr;gap:0}button{width:100%}}
+</style></head>
+<body><main><nav><a href="index.html">← К учебному курсу</a></nav><header><p class="kicker">Гостевая практика · без регистрации</p><h1>Расчетные задачи в Excel</h1><p>Индивидуальная заготовка и проверка формул на вашем устройстве. Выберите любой из 16 модулей, выполните расчет в Excel и проверьте себя.</p></header>
+<section class="privacy"><h2>Работа без передачи данных</h2><ul><li>Этот HTML-файл работает автономно. Нет входа, отправки данных, серверного журнала, аналитики или сетевого подключения.</li><li>Готовый XLSX выбирается только для чтения на вашем устройстве. Имя файла, автор, свойства документа и примечания не выводятся и не сохраняются этой страницей.</li><li>Никакие ФИО, e-mail и другие личные сведения не требуются. Результат служит только для самопроверки, не является университетской оценкой и не дает сертификат.</li><li>Код варианта содержит только выбранный уровень, номер модуля и случайное число. Скопируйте его вручную, если хотите вернуться позже. После закрытия страницы состояние не хранится.</li></ul><p class="quiet">Скачанная Excel-книга и код, который вы сами сохранили, остаются у вас. Если ваш Excel настроен на синхронизацию с облаком, выберите локальное сохранение отдельно.</p></section>
+<section class="panel"><h2>1. Создать вариант</h2><div class="grid"><label for="level">Уровень<select id="level"><option value="kf">КФПиБ — бакалавриат</option><option value="cima">CIMA P1 — бюджетирование и бюджетный контроль</option></select></label><label for="module">Модуль<select id="module"></select></label></div><button id="new-attempt" type="button" class="primary">Получить новую заготовку</button><div class="resume"><h3>Продолжить сохраненный вариант</h3><label for="resume-code">Код предыдущего варианта</label><input id="resume-code" type="text" maxlength="19" placeholder="G1-KF-1-XXXXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="resume" type="button">Восстановить вариант</button></div></section>
+<section id="variant" class="panel" hidden><h2 id="question-title"></h2><p id="question-prompt"></p><label for="attempt-code">Код варианта — можете скопировать вручную</label><input id="attempt-code" type="text" readonly spellcheck="false" autocomplete="off"><h2>2. Скачать и выполнить в Excel</h2><ol><li>Скачайте настоящий файл XLSX.</li><li>Откройте его в установленном Microsoft Excel. Введите формулы в голубые ячейки, не меняйте кремовые исходные данные, подписи и название листа. Поддерживаются арифметические действия, СУММ, МИН, МАКС, ABS, СРЗНАЧ, ОКРУГЛ.</li><li>Сохраните как XLSX на устройстве. Время не ограничено.</li></ol><button id="download" type="button" class="primary" disabled>Скачать заготовку XLSX</button><h2 class="next">3. Проверить на устройстве</h2><p>Книга не загружается никуда. Выберите готовый локальный файл до 2 МБ. Проверка не запускает формулы Excel как программы и не исполняет макросы.</p><input id="local-file" type="file" hidden accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"><button id="select-file" type="button" class="primary" disabled>Выбрать XLSX для локальной проверки</button><div id="result" role="region" aria-label="Диагностический результат" hidden></div><button id="clear" type="button" class="clear">Очистить вариант и результат</button></section>
+<p id="status" role="status" aria-live="polite">Готово к автономной работе. Выберите уровень и модуль.</p><footer>Авторская учебная практика · Локальный пример, не официальный экзамен</footer><noscript>Для расчетных задач требуется JavaScript. Разрешите его только в этом сохраненном автономном файле.</noscript></main><script>(()=>{
+const round2=x=>Math.round((x+Number.EPSILON)*100)/100;
+function rng(seed){let s=seed>>>0;return (a,b,step=1)=>{s=(1664525*s+1013904223)>>>0;return a+Math.floor(s/4294967296*(Math.floor((b-a)/step)+1))*step;}}
+// A constrained spreadsheet engine shared by browser and server. No eval, external links,
+// macros, access to other records or arbitrary JavaScript. B-cell references, arithmetic,
+// SUM/MIN/MAX/ABS/AVERAGE/ROUND, and same-column ranges are supported.
+function sheetValues(rows,submitted){
+ const edits=submitted&&typeof submitted==='object'?submitted:{},byId=new Map(rows.map(r=>[r.cell,r])),cache=new Map(),visiting=new Set();
+ function val(id){
+   if(cache.has(id))return cache.get(id);const row=byId.get(id);if(!row)throw Error('Неизвестная ячейка '+id);if(visiting.has(id))throw Error('Циклическая ссылка');
+   if(!row.editable)return row.value;
+   const raw=String(edits[id]??'').trim();if(!raw)throw Error('Пустая ячейка '+id);if(raw.length>120)throw Error('Слишком длинная формула');
+   visiting.add(id);try{
+     let value;
+     if(!raw.startsWith('=')){if(!/^[+-]?\d+(?:[.,]\d+)?$/.test(raw))throw Error('Введите число или формулу');value=Number(raw.replace(',','.'));}
+     else{
+       let expr=raw.slice(1).toUpperCase().replace(/\s+/g,'').replaceAll(',','.').replaceAll('СУММ','SUM').replaceAll('МИН','MIN').replaceAll('МАКС','MAX').replaceAll('СРЗНАЧ','AVERAGE').replaceAll('ОКРУГЛ','ROUND').replace(/B(\d+):B(\d+)/g,(_,lo,hi)=>{lo=+lo;hi=+hi;if(lo>hi||hi-lo>30)throw Error('Недопустимый диапазон');return Array.from({length:hi-lo+1},(_,i)=>'B'+(lo+i)).join(';');});
+       const ts=expr.match(/B\d+|\d+(?:\.\d+)?|[A-Z]+|[()+\-*\/;^%]/g)||[];if(ts.join('')!==expr||ts.length>90)throw Error('Недопустимая формула');let i=0;
+       const peek=()=>ts[i];const take=()=>ts[i++];
+       function primary(){const t=take();if(t==='('){const x=sum();if(take()!==')')throw Error('Закройте скобку');return x;}if(t==='+'||t==='-'){const x=primary();return t==='-'?-x:x;}if(/^B\d+$/.test(t||''))return val(t);if(/^\d/.test(t||''))return Number(t);
+         if(['SUM','MIN','MAX','ABS','AVERAGE','ROUND'].includes(t)){if(take()!=='(')throw Error('Нужна скобка');const args=[sum()];while(peek()===';'){take();args.push(sum());}if(take()!==')')throw Error('Нужна скобка');if(t==='SUM')return args.reduce((a,b)=>a+b,0);if(t==='MIN')return Math.min(...args);if(t==='MAX')return Math.max(...args);if(t==='ABS'&&args.length===1)return Math.abs(args[0]);if(t==='AVERAGE')return args.reduce((a,b)=>a+b,0)/args.length;if(t==='ROUND'&&args.length===2&&Number.isInteger(args[1])&&Math.abs(args[1])<=8){const m=10**args[1],x=args[0];return Math.sign(x)*Math.round(Math.abs(x)*m+1e-10)/m;}throw Error('Неверные аргументы функции');}
+         throw Error('Неизвестная функция или ячейка');}
+       function postfix(){let x=primary();while(peek()==='%'){take();x/=100;}return x;}function power(){let x=postfix();while(peek()==='^'){take();x=x**postfix();}return x;}function term(){let x=power();while(peek()==='*'||peek()==='/'){const op=take(),y=power();if(op==='/'&&y===0)throw Error('Деление на ноль');x=op==='*'?x*y:x/y;}return x;}
+       function sum(){let x=term();while(peek()==='+'||peek()==='-'){const op=take(),y=term();x=op==='+'?x+y:x-y;}return x;}
+       value=sum();if(i!==ts.length)throw Error('Лишний знак в формуле');
+     }
+     if(!Number.isFinite(value)||Math.abs(value)>1e12)throw Error('Недопустимый числовой результат');cache.set(id,value);return value;
+   }finally{visiting.delete(id);}
+ }
+ return Object.fromEntries(rows.filter(r=>r.editable).map(r=>{try{return [r.cell,{value:val(r.cell),error:null}]}catch(e){return [r.cell,{value:null,error:e.message}]}}));
+}
+
+function sheetModels(module,level,seed){
+ const extra=cimaExtraSheetModels(module,level,seed);if(extra)return extra;
+ const r=rng((seed^0xcd192e1a)>>>0);let rows=[],keys={},title='',prompt='';const row=(n,label,value,unit='тыс. руб.')=>rows.push({cell:'B'+n,label,value,unit,editable:false});const out=(n,label,value,unit='тыс. руб.')=>{rows.push({cell:'B'+n,label,unit,editable:true});keys['B'+n]=round2(value);};
+ let a,b,c,d,e,f;
+ if(level==='kf'&&module===1){
+  title='Платежный календарь: кассовый разрыв';prompt='Составьте модель остатка денег и дефицита резерва. Введите формулы в выделенные ячейки. Все суммы условные, в тыс. руб.';
+  a=r(160,220,20);b=r(200,320,20);c=r(260,420,20);d=r(120,180,20);row(2,'Остаток на начало',a);row(3,'Поступления',b);row(4,'Выплаты',c);row(5,'Минимальный резерв',d);out(6,'Остаток до финансирования',a+b-c);out(7,'Требуется финансирование',Math.max(0,d-(a+b-c)));out(8,'Итоговый остаток',a+b-c+Math.max(0,d-(a+b-c)));
+ }else if(level==='kf'&&module===2){
+  title='Капитальный бюджет и источники финансирования';prompt='Сведите потребность в инвестициях и источники. Субсидия и собственные средства выражены в процентах полной величины капитальных затрат; условная прибыль не равна годовому денежному потоку. Все стоимостные значения в тыс. руб.';
+  a=r(900,1500,100);b=r(80,160,20);c=r(30,45,5);d=r(5,15,5);e=r(220,340,20);row(2,'Оборудование',a);row(3,'Монтаж и введение в эксплуатацию',b);row(4,'Доля собственных средств',c,'%');row(5,'Доля субсидии',d,'%');row(6,'Равномерный чистый годовой поток',e);out(7,'Капитальный бюджет',a+b);out(8,'Собственные средства',(a+b)*c/100);out(9,'Субсидия',(a+b)*d/100);out(10,'Требуемый заем',(a+b)*(1-(c+d)/100));out(11,'Срок простой окупаемости', (a+b)/e,'лет');
+ }else if(level==='kf'&&module===3){
+  title='Сравнение жесткого и гибкого бюджета';prompt='Рассчитайте бюджет по плановому объему, пересчет к фактическому объему и отклонение исполнения. Превышение затрат отражайте со знаком плюс. Условные данные.';
+  a=r(800,1200,50);b=r(700,1400,50);c=r(70,140,10);d=r(25,55,5)*1000;e=b*c+d+r(1000,7000,1000);row(2,'Плановый объем',a,'ед.');row(3,'Фактический объем',b,'ед.');row(4,'Переменные затраты на единицу',c,'руб./ед.');row(5,'Постоянные затраты',d,'руб.');row(6,'Факт затрат',e,'руб.');out(7,'Жесткий бюджет',a*c+d,'руб.');out(8,'Гибкий бюджет',b*c+d,'руб.');out(9,'Влияние объема',b*c-a*c,'руб.');out(10,'Перерасход к гибкому бюджету',e-b*c-d,'руб.');
+ }else if(level==='kf'&&module===4){
+  title='Калькуляция плановой себестоимости';prompt='Составьте плановую производственную калькуляцию. Все запланированные изделия однородны, незавершенного производства нет; накладные расходы относятся на весь выпуск. Условные исходные данные.';
+  a=r(500,1000,100);b=r(1.5,3.5,.5);c=r(60,120,10);d=r(.5,1.5,.25);e=r(280,380,20);f=r(80,140,10)*1000;row(2,'План выпуска',a,'ед.');row(3,'Норма материала',b,'кг/ед.');row(4,'Цена материала',c,'руб./кг');row(5,'Норма времени',d,'ч/ед.');row(6,'Ставка прямого труда',e,'руб./ч');row(7,'Производственные накладные на выпуск',f,'руб.');out(8,'Бюджет материала',a*b*c,'руб.');out(9,'Бюджет прямого труда',a*d*e,'руб.');out(10,'Общие производственные затраты',a*b*c+a*d*e+f,'руб.');out(11,'Себестоимость единицы',b*c+d*e+f/a,'руб./ед.');
+ }else if(level==='kf'&&module===5){
+  title='Бюджет продаж и график денежных поступлений';prompt='Для каждого месяца часть продаж оплачивается немедленно, остальная часть в следующем месяце. Других поступлений, просрочки и списаний нет. Составьте график поступлений текущего месяца и остаток неоплаченной выручки.';
+  a=r(450,750,50);b=r(800,1200,100);c=r(50,80,5);row(2,'Выручка прошлого месяца',a);row(3,'Выручка текущего месяца',b);row(4,'Доля немедленной оплаты',c,'%');out(5,'Оплата продаж прошлого месяца',a*(1-c/100));out(6,'Оплата текущей реализации',b*c/100);out(7,'Общие поступления',a*(1-c/100)+b*c/100);out(8,'Дебиторская задолженность на конец месяца',b*(1-c/100));
+ }else if(level==='kf'&&module===6){
+  title='Связь БДР и БДДС';prompt='Рассчитайте прибыль и денежный остаток. Выручка не равна поступлениям, амортизация не является выплатой.';
+  a=r(800,1200,100);b=r(500,700,50);c=r(300,550,50);d=r(30,80,10);e=r(100,200,20);f=r(50,120,10);row(2,'Выручка',a);row(3,'Денежные поступления',b);row(4,'Оплаченные операционные расходы',c);row(5,'Амортизация',d);row(6,'Начальный остаток денег',e);row(7,'Капитальные платежи',f);out(8,'Операционная прибыль',a-c-d);out(9,'Операционный денежный поток',b-c);out(10,'Конечный денежный остаток',e+b-c-f);
+ }else if(level==='kf'&&module===7){
+  title='Расчетный эффект автоматизации бюджетирования';prompt='Оцените стоимость высвобождаемого рабочего времени. В данном условном сценарии высвобождение часов имеет экономическую ценность по указанной ставке. Рассчитайте чистую годовую экономию после регулярных расходов и простой срок окупаемости внедрения.';
+  a=r(180,240,20);b=r(40,70,10);c=r(800,1200,100);d=r(400,650,50);e=r(50,120,10);row(2,'Трудоемкость до внедрения',a,'ч/мес.');row(3,'Трудоемкость после внедрения',b,'ч/мес.');row(4,'Полная стоимость часа',c,'руб./ч');row(5,'Первоначальные вложения',d);row(6,'Годовые регулярные расходы',e);row(7,'Месяцев в году',12,'мес.');out(8,'Высвобождено часов за год',(a-b)*12,'ч');out(9,'Стоимость высвобожденного времени',(a-b)*12*c/1000);out(10,'Чистый годовой расчетный эффект',(a-b)*12*c/1000-e);out(11,'Срок простой окупаемости',d/((a-b)*12*c/1000-e),'лет');
+ }else if(level==='kf'&&module===8){
+  title='Дисконтирование денежных потоков проекта';prompt='Оцените учебный инвестиционный проект методом ЧПС. Потоки наступают в конце первого и второго годов; ставка постоянная. Для дисконтирования второго года можно умножить коэффициент первого года на него же.';
+  a=r(350,600,50);b=r(180,310,10);c=r(220,370,10);d=r(8,13,1);row(2,'Первоначальные вложения',a);row(3,'Денежный поток года 1',b);row(4,'Денежный поток года 2',c);row(5,'Ставка дисконтирования',d,'%');out(6,'Приведенный поток года 1',b/(1+d/100));out(7,'Приведенный поток года 2',c/(1+d/100)**2);out(8,'Приведенная стоимость поступлений',b/(1+d/100)+c/(1+d/100)**2);out(9,'Чистая приведенная стоимость',b/(1+d/100)+c/(1+d/100)**2-a);out(10,'Индекс доходности',(b/(1+d/100)+c/(1+d/100)**2)/a,'раз');
+ }else if(level==='cima'&&module===3){
+  title='Гибкий бюджет и отклонения';prompt='Пересчитайте бюджет по фактическому выпуску. Раздельно покажите эффект объема и отклонение исполнения; превышение затрат записывается положительным числом.';
+  a=r(900,1200,100);b=r(800,1300,100);c=r(120,180,10);d=r(60,90,10)*1000;e=b*c+d+r(3000,9000,1000);row(2,'Плановый объем',a,'ед.');row(3,'Фактический объем',b,'ед.');row(4,'Норма переменных затрат',c,'руб./ед.');row(5,'Постоянные затраты',d,'руб.');row(6,'Фактические затраты',e,'руб.');out(7,'Жесткий бюджет',a*c+d,'руб.');out(8,'Гибкий бюджет',b*c+d,'руб.');out(9,'Эффект объема',b*c-a*c,'руб.');out(10,'Отклонение исполнения',e-b*c-d,'руб.');
+ }else if(level==='cima'&&module===6){
+  title='Финансовый цикл и потребность в оборотном капитале';prompt='Определите длительность финансового цикла и величину операционного оборотного капитала, затем эффект сокращения периода взыскания задолженности при равномерных продажах.';
+  a=r(70,110,10);b=r(35,55,5);c=r(25,40,5);d=r(500,900,50);e=r(300,600,50);f=r(200,350,50);const daily=r(20,40,5),days=r(5,15,5);row(2,'DIO',a,'дн.');row(3,'DSO',b,'дн.');row(4,'DPO',c,'дн.');row(5,'Запасы',d);row(6,'Дебиторская задолженность',e);row(7,'Кредиторская задолженность',f);row(8,'Средняя дневная выручка',daily,'тыс. руб./день');row(9,'Сокращение DSO',days,'дн.');out(10,'Текущий финансовый цикл',a+b-c,'дн.');out(11,'Чистый оборотный капитал',d+e-f);out(12,'Высвобождение средств',daily*days);out(13,'Целевой финансовый цикл',a+b-c-days,'дн.');
+ }else return null;
+ return {id:'sheet-'+level+'-'+module,kind:'spreadsheet',title,prompt,unit:'ячейки',points:Object.keys(keys).length*2,sheet:rows,sheetKeys:keys,source:'Учебная расчетная модель на основе соответствующей главы авторского учебника'};
+}
+function sheetGrade(q,input,practice){let edits;try{edits=JSON.parse(String(input||'{}'))}catch{edits={}};const v=sheetValues(q.sheet,edits),tests=(q.validation||[]).map(t=>({values:sheetValues(t.sheet,edits),keys:t.keys})),criteria=q.sheet.filter(r=>r.editable).map(r=>{const got=v[r.cell]?.value,ok=got!=null&&Math.abs(got-q.sheetKeys[r.cell])<=.011;const hasFormula=String(edits?.[r.cell]||'').trim().startsWith('=')&&/B\d+/i.test(String(edits?.[r.cell]||''))&&tests.every(t=>t.values[r.cell]?.value!=null&&Math.abs(t.values[r.cell].value-t.keys[r.cell])<=.011);return {label:r.cell+' '+r.label,points:(ok?1:0)+(ok&&hasFormula?1:0),max:2,correct:ok,formula:hasFormula,...(practice?{expected:q.sheetKeys[r.cell],actual:got}:{}),error:v[r.cell]?.error||null};});return {id:q.id,kind:'spreadsheet',score:criteria.reduce((n,x)=>n+x.points,0),points:q.points,criteria,flagged:false,notes:'Один балл за правильное значение, еще один за формулу, которая также работает на других исходных данных.'};}
+
+
+// Additional CIMA spreadsheets for the existing sheetValues and sheetGrade engine.
+// Integrate by calling cimaExtraSheetModels(module,level,seed) from sheetModels,
+// returning the result when non-null. No answer formulas are exposed by this function.
+function cimaExtraSheetModels(module,level,seed){
+ if(level!=='cima'||![1,2,4,5,7,8].includes(module))return null;
+ const r=rng((seed^0x673af9d5^Math.imul(module,0x9e3779b1))>>>0);
+ const rows=[],keys={};
+ let title='',prompt='',source='';
+ const row=(n,label,value,unit)=>rows.push({cell:'B'+n,label,value,unit,editable:false});
+ const out=(n,label,value,unit)=>{if(!Number.isFinite(value))throw Error('Некорректный ответ модели');rows.push({cell:'B'+n,label,unit,editable:true});keys['B'+n]=round2(value);};
+ const RUB='руб.',K='тыс. руб.',Q='ед.',PC='%',H='ч',KG='кг';
+ switch(module){
+ case 1:{
+  title='Регулирование прибыли: чувствительность и критическая цена';
+  prompt='Условное производство. Продажи равны выпуску, ассортимент и условия затрат неизменны. Руководство рассматривает снижение цены без изменения объема. Рассчитайте исходную прибыль, требуемую цену для заданной прибыли и последствия скидки. Процентные ячейки заполните числом в процентах (не долей). Отрицательное изменение прибыли укажите со знаком минус. Промежуточные вычисления не округляйте.';
+  source='Бюджетирование и бюджетный контроль. Редакция 1.8, экономическая сущность бюджета: формулы целевого результата, критической цены и чувствительности. Индивидуальные условные данные.';
+  const q=r(12000,18000,500),p=r(1400,1800,50),v=r(620,850,10),f=r(4000,6200,100)*1000,target=r(2800,4200,100)*1000,cut=r(3,9,1);
+  row(2,'Объем продаж',q,Q);row(3,'Исходная цена',p,'руб./ед.');row(4,'Переменные затраты на единицу',v,'руб./ед.');row(5,'Постоянные затраты',f,RUB);row(6,'Целевая прибыль',target,RUB);row(7,'Скидка от исходной цены',cut,PC);
+  const contribution=p-v,base=q*contribution-f,breakevenPrice=v+f/q,targetPrice=v+(f+target)/q,newPrice=p*(1-cut/100),effect=q*(newPrice-p),newProfit=base+effect;
+  out(8,'Маржинальный доход на единицу',contribution,'руб./ед.');
+  out(9,'Исходная прибыль',base,RUB);
+  out(10,'Цена безубыточности при данном объеме',breakevenPrice,'руб./ед.');
+  out(11,'Цена для достижения целевой прибыли',targetPrice,'руб./ед.');
+  out(12,'Цена после скидки',newPrice,'руб./ед.');
+  out(13,'Прибыль после скидки',newProfit,RUB);
+  out(14,'Изменение прибыли относительно исходной',effect/base*100,PC);
+  break;}
+ case 2:{
+  title='Согласование задания центров ответственности';
+  prompt='Бюджетный комитет рассматривает согласованные изменения объема, цены, переменных и постоянных затрат. Рассчитайте прибыль исходного плана и частные эффекты при неизменных остальных исходных параметрах, включая совместный эффект изменения объема и маржинального дохода. Положительный эффект увеличивает прибыль. Все объемы и изменения относятся к одному периоду. Не округляйте промежуточные результаты.';
+  source='Бюджетирование и бюджетный контроль. Редакция 1.8, этапы бюджетного процесса, согласование цели и центров ответственности: факторное разложение прибыли и совместный эффект. Индивидуальные условные данные.';
+  const q=r(42000,60000,500),p=r(1350,1800,50),v=r(700,950,10),f=r(12000,15500,100)*1000,dq=r(-900,1800,100),dp=r(-12,24,2),dv=r(-8,18,2),df=r(-150,450,25)*1000;
+  // Reduction values may be negative: a negative reduction denotes an increase in cost.
+  row(2,'Исходный объем',q,Q);row(3,'Исходная цена',p,'руб./ед.');row(4,'Исходные переменные затраты',v,'руб./ед.');row(5,'Исходные постоянные затраты',f,RUB);
+  row(6,'Изменение объема (со знаком)',dq,Q);row(7,'Изменение цены (со знаком)',dp,'руб./ед.');row(8,'Снижение переменных затрат (минус = рост)',dv,'руб./ед.');row(9,'Снижение постоянных затрат (минус = рост)',df,RUB);
+  out(10,'Исходная прибыль',q*(p-v)-f,RUB);
+  out(11,'Эффект изменения объема',dq*(p-v),RUB);
+  out(12,'Эффект изменения цены',q*dp,RUB);
+  out(13,'Эффект переменных затрат',q*dv,RUB);
+  out(14,'Эффект постоянных затрат',df,RUB);
+  out(15,'Совместный эффект объема и вклада',dq*(dp+dv),RUB);
+  out(16,'Прибыль согласованного плана',(q+dq)*(p+dp-v+dv)-(f-df),RUB);
+  break;}
+ case 4:{
+  title='Увязка производственной программы, закупок и труда';
+  prompt='Условный производственный бюджет одного периода. Остатки готовой продукции и сырья задаются раздельно. Материал приобретается по единой указанной цене; она же используется для нормативной оценки потребления. Труд оплачивается по единой тарифной ставке без начислений. Рассчитайте выпуск, потребление и закупки, стоимость потребления и закупок, бюджет труда. Промежуточные вычисления не округляйте.';
+  source='Бюджетирование и бюджетный контроль. Редакция 1.8, подготовка функциональных бюджетов: последовательность бюджетов продаж, производства, материалов, закупок и труда. Индивидуальные условные данные.';
+  const sales=r(10000,18000,500),startFG=r(1500,2800,100),endFG=r(1800,3200,100),material=r(2,4,.25),startMat=r(3000,5500,100),endMat=r(3500,6200,100),mp=r(90,150,5),lh=r(.5,1.0,.125),w=r(380,540,10);
+  row(2,'План продаж',sales,Q);row(3,'Начальный запас готовой продукции',startFG,Q);row(4,'Целевой запас готовой продукции',endFG,Q);
+  row(5,'Норма расхода материала',material,'кг/ед.');row(6,'Начальный запас материала',startMat,KG);row(7,'Целевой запас материала',endMat,KG);row(8,'Цена материала',mp,'руб./кг');row(9,'Нормативная трудоемкость',lh,'ч/ед.');row(10,'Тарифная ставка прямого труда',w,'руб./ч');
+  const production=sales+endFG-startFG,consumption=production*material,purchase=consumption+endMat-startMat;
+  out(11,'Производственная программа',production,Q);
+  out(12,'Потребность в материале',consumption,KG);
+  out(13,'Бюджет закупок в натуральных единицах',purchase,KG);
+  out(14,'Стоимость потребленного материала',consumption*mp,RUB);
+  out(15,'Стоимость закупаемого материала',purchase*mp,RUB);
+  out(16,'Бюджет прямого труда',production*lh*w,RUB);
+  break;}
+ case 5:{
+  title='Нормативные отклонения по материалу и труду';
+  prompt='Условное производство за период. Отклонения затрат определите как норматив минус факт (благоприятное положительное, неблагоприятное отрицательное). Ценовое отклонение материала рассчитывается по фактическому расходу; ставка труда включает все прямые расходы на час в данной модели. Все произведенные изделия однородны. Не округляйте промежуточные вычисления.';
+  source='Бюджетирование и бюджетный контроль. Редакция 1.8, нормативная калькуляция и отклонения по материалам и труду; формулы разложения нормативных отклонений и проверка их суммы. Индивидуальные условные данные.';
+  const q=r(8000,12000,500),ms=r(1.75,3.5,.25),ma=q*ms+r(-800,1000,100),sp=r(135,210,5),ap=sp+r(-12,15,1),hs=r(.5,1,.125),ha=q*hs+r(-300,450,25),sw=r(420,580,10),aw=sw+r(-24,32,4);
+  row(2,'Фактический выпуск',q,Q);row(3,'Норма материала',ms,'кг/ед.');row(4,'Фактический расход материала',ma,KG);row(5,'Нормативная цена материала',sp,'руб./кг');row(6,'Фактическая цена материала',ap,'руб./кг');
+  row(7,'Норма времени',hs,'ч/ед.');row(8,'Фактически отработано',ha,H);row(9,'Нормативная ставка труда',sw,'руб./ч');row(10,'Фактическая ставка труда',aw,'руб./ч');
+  const price=ma*(sp-ap),usage=(q*ms-ma)*sp,rate=ha*(sw-aw),eff=(q*hs-ha)*sw;
+  out(11,'Отклонение по цене материала',price,RUB);
+  out(12,'Отклонение по расходу материала',usage,RUB);
+  out(13,'Итоговое отклонение по материалам',q*ms*sp-ma*ap,RUB);
+  out(14,'Отклонение по ставке труда',rate,RUB);
+  out(15,'Отклонение по производительности труда',eff,RUB);
+  out(16,'Итоговое отклонение по труду',q*hs*sw-ha*aw,RUB);
+  break;}
+ case 7:{
+  title='Эффективность автоматизации с обязательной проверкой результата';
+  prompt='Условная финансовая служба автоматизирует подготовку повторяющегося документа. После внедрения каждая операция состоит из подготовки и отдельной обязательной проверки специалистом. Сэкономленное время имеет расчетную стоимость по указанной ставке; это не гарантированное денежное сокращение фонда оплаты труда. Число операций постоянно, расходы на внедрение единовременны. Рассчитайте эффект до налогов, без дисконтирования. Для окупаемости используйте стабильный положительный чистый годовой эффект. Не округляйте промежуточные вычисления.';
+  source='Бюджетирование и бюджетный контроль. Редакция 1.8, расчетная модель бюджета и генеративный искусственный интеллект в планировании: оценка затрат времени на создание и проверку результата, учет затрат на внедрение и эксплуатацию. Индивидуальные условные данные.';
+  const before=r(2.5,4,.25),prep=r(.25,.75,.125),check=r(.5,1.0,.125),repeat=r(50,100,5),hour=r(800,1200,50),recurring=r(60,110,10)*1000,initial=r(250,650,50)*1000,months=12;
+  row(2,'Трудоемкость одной операции до внедрения',before,'ч/операцию');row(3,'Подготовка после внедрения',prep,'ч/операцию');row(4,'Проверка после внедрения',check,'ч/операцию');row(5,'Число операций в месяц',repeat,'операций/мес.');row(6,'Расчетная стоимость часа',hour,'руб./ч');row(7,'Регулярные расходы за год',recurring,RUB);row(8,'Единовременные расходы на внедрение',initial,RUB);row(9,'Месяцев в году',months,'мес.');
+  const per=before-prep-check,year=per*repeat*months,value=year*hour,net=value-recurring;
+  out(10,'Высвобождение времени на операцию',per,'ч/операцию');
+  out(11,'Высвобождение времени за год',year,H);
+  out(12,'Расчетная стоимость высвобожденного времени',value,RUB);
+  out(13,'Чистый годовой эффект без внедрения',net,RUB);
+  out(14,'Эффект первого года с учетом внедрения',net-initial,RUB);
+  out(15,'Простой срок окупаемости',initial/net,'лет');
+  break;}
+ case 8:{
+  title='Решение при неопределенном спросе: ожидание и минимакс сожалений';
+  prompt='Условная сервисная компания выбирает один из двух взаимоисключающих вариантов организации работ. Приведены прибыли и убытки за один период при трех состояниях спроса. Вероятности используются только для ожидаемой прибыли; отдельно, как если бы надежных вероятностей не было, определите максимальное сожаление каждого варианта и минимальное из них. Сожаление — лучшая прибыль в данном состоянии минус прибыль рассматриваемого варианта. Все денежные величины в тыс. руб., вероятность указана в процентах. Не округляйте промежуточные вычисления.';
+  source='Бюджетирование и бюджетный контроль. Редакция 1.8, прогнозирование и работа с неопределенностью; ожидаемое значение, сценарный расчет и сопоставление последствий решений. Критерий Сэвиджа применяется как учебное развитие методики. Индивидуальные условные данные.';
+  const p1=r(20,45,5),p2=r(25,45,5),p3=100-p1-p2,a1=-r(40,140,10),a2=r(100,230,10),a3=r(280,420,20),b1=r(20,100,10),b2=r(110,200,10),b3=r(220,310,10);
+  row(2,'Вероятность слабого спроса',p1,PC);row(3,'Вероятность среднего спроса',p2,PC);row(4,'Вероятность высокого спроса',p3,PC);
+  row(5,'Вариант А: слабый спрос',a1,K);row(6,'Вариант А: средний спрос',a2,K);row(7,'Вариант А: высокий спрос',a3,K);row(8,'Вариант Б: слабый спрос',b1,K);row(9,'Вариант Б: средний спрос',b2,K);row(10,'Вариант Б: высокий спрос',b3,K);
+  const ea=(p1*a1+p2*a2+p3*a3)/100,eb=(p1*b1+p2*b2+p3*b3)/100;
+  const ma=Math.max(Math.max(a1,b1)-a1,Math.max(a2,b2)-a2,Math.max(a3,b3)-a3),mb=Math.max(Math.max(a1,b1)-b1,Math.max(a2,b2)-b2,Math.max(a3,b3)-b3);
+  out(11,'Ожидаемая прибыль А',ea,K);
+  out(12,'Ожидаемая прибыль Б',eb,K);
+  out(13,'Разность ожидаемых прибылей А минус Б',ea-eb,K);
+  out(14,'Максимальное сожаление А',ma,K);
+  out(15,'Максимальное сожаление Б',mb,K);
+  out(16,'Минимум максимальных сожалений',Math.min(ma,mb),K);
+  break;}
+ }
+ return {id:'sheet-cima-'+module,kind:'spreadsheet',title,prompt,unit:'ячейки',points:Object.keys(keys).length*2,sheet:rows,sheetKeys:keys,source};
+}
+
+// Dependency-free OOXML reader/writer. Only the limited single-sheet assignment format is accepted.
+const ENC=new TextEncoder(),DEC=new TextDecoder('utf-8',{fatal:true});
+const MAXZIP=4*1024*1024,MAXENTRY=6*1024*1024,MAXTOTAL=12*1024*1024,MAXFILES=100;
+const err=s=>{throw Error(s)};
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
+function unesc(s){return s.replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos);/gi,(_,v)=>{if(v[0]==='#'){const n=v[1].toLowerCase()==='x'?parseInt(v.slice(2),16):Number(v.slice(1));if(n>0x10ffff||n===0||n>=0xd800&&n<=0xdfff)err('Некорректный символ XML');return String.fromCodePoint(n)}return {amp:'&',lt:'<',gt:'>',quot:'"',apos:"'"}[v.toLowerCase()]})}
+const xml=s=>'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+s;
+const NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main', REL='http://schemas.openxmlformats.org/officeDocument/2006/relationships', PKG='http://schemas.openxmlformats.org/package/2006/relationships';
+const CRC=Array.from({length:256},(_,i)=>{let c=i;for(let j=0;j<8;j++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0});
+function crc32(b){let c=0xffffffff;for(const x of b)c=(c>>>8)^CRC[(c^x)&255];return (c^0xffffffff)>>>0}
+function combine(chunks){let pos=0;const out=new Uint8Array(chunks.reduce((s,c)=>s+c.length,0));for(const c of chunks){out.set(c,pos);pos+=c.length}return out}
+function zip(files){let offset=0;const locals=[],central=[];for(const [name,content] of Object.entries(files)){
+ const n=ENC.encode(name),b=ENC.encode(content),crc=crc32(b),l=new Uint8Array(30),d=new DataView(l.buffer);d.setUint32(0,0x04034b50,true);d.setUint16(4,20,true);d.setUint16(6,0x800,true);d.setUint32(14,crc,true);d.setUint32(18,b.length,true);d.setUint32(22,b.length,true);d.setUint16(26,n.length,true);
+ locals.push(l,n,b);const h=new Uint8Array(46),v=new DataView(h.buffer);v.setUint32(0,0x02014b50,true);v.setUint16(4,20,true);v.setUint16(6,20,true);v.setUint16(8,0x800,true);v.setUint32(16,crc,true);v.setUint32(20,b.length,true);v.setUint32(24,b.length,true);v.setUint16(28,n.length,true);v.setUint32(42,offset,true);central.push(h,n);offset+=l.length+n.length+b.length
+ }const c=combine(central),end=new Uint8Array(22),v=new DataView(end.buffer),count=Object.keys(files).length;v.setUint32(0,0x06054b50,true);v.setUint16(8,count,true);v.setUint16(10,count,true);v.setUint32(12,c.length,true);v.setUint32(16,offset,true);return combine([...locals,c,end])}
+function rowsOf(q){if(!q||!Array.isArray(q.sheet)||q.sheet.length<1||q.sheet.length>100)err('Неверное задание');const seen=new Set();for(const r of q.sheet){if(!/^B(?:[2-9]|[1-9]\d{1,2})$/.test(r.cell)||seen.has(r.cell)||!r.editable&&!Number.isFinite(r.value))err('Неверная структура задания');seen.add(r.cell)}return q.sheet}
+function idOf(q){return String(q.id??'')}
+const sCell=(ref,val,style=0)=>'<c r="'+ref+'" s="'+style+'" t="inlineStr"><is><t xml:space="preserve">'+esc(val)+'</t></is></c>';
+const nCell=(ref,val,style)=>'<c r="'+ref+'" s="'+style+'"><v>'+String(val)+'</v></c>';
+function generateWorkbook(q,attemptId){
+ const rows=rowsOf(q);if(typeof attemptId!=='string'||!attemptId||attemptId.length>500)err('Нет идентификатора попытки');
+ const sheetRows=['<row r="1" ht="28" customHeight="1">'+sCell('A1','Показатель',1)+sCell('B1','Значение',1)+sCell('C1','Единица',1)+sCell('E1','ATTEMPT:'+attemptId)+sCell('E2','QUESTION:'+idOf(q))+'</row>'];
+ // E2 belongs to row 2. Keep row and coordinate consistent.
+ sheetRows[0]=sheetRows[0].replace(sCell('E2','QUESTION:'+idOf(q)),'');
+ for(const r of rows.slice().sort((a,b)=>Number(a.cell.slice(1))-Number(b.cell.slice(1)))){const n=r.cell.slice(1);sheetRows.push('<row r="'+n+'" ht="24" customHeight="1">'+sCell('A'+n,r.label,2)+(r.editable?'<c r="'+r.cell+'" s="4"/>':nCell(r.cell,r.value,3))+sCell('C'+n,r.unit,2)+(n==='2'?sCell('E2','QUESTION:'+idOf(q)):'')+'</row>')}
+ if(!rows.some(r=>r.cell==='B2'))sheetRows.splice(1,0,'<row r="2">'+sCell('E2','QUESTION:'+idOf(q))+'</row>');
+ const bottom=Math.max(...rows.map(r=>Number(r.cell.slice(1))))+2;
+ sheetRows.push('<row r="'+bottom+'" ht="27" customHeight="1">'+sCell('A'+bottom,q.title||'Учебное задание',1)+'</row>');
+ sheetRows.push('<row r="'+(bottom+1)+'" ht="'+Math.max(40,Math.min(180,Math.ceil(String(q.prompt||'').length/90)*19))+'" customHeight="1">'+sCell('A'+(bottom+1),q.prompt||'Заполните расчетные ячейки.',2)+'</row>');
+ sheetRows.push('<row r="'+(bottom+2)+'" ht="40" customHeight="1">'+sCell('A'+(bottom+2),'Голубые ячейки: введите формулы Excel. Кремовые исходные данные не меняйте. Сохраните книгу XLSX и выберите ее для автономной проверки на своем устройстве.',2)+'</row>');
+ const styles=xml('<styleSheet xmlns="'+NS+'"><fonts count="2"><font><sz val="12"/><name val="Calibri"/><color rgb="FF302A23"/></font><font><b/><sz val="12"/><name val="Calibri"/><color rgb="FFFFFFFF"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF4EADD"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDCEBF6"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"><alignment horizontal="center"/></xf><xf numFmtId="0" fontId="0" fillId="2" borderId="0" xfId="0" applyFill="1"><alignment wrapText="1" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="2" borderId="0" xfId="0" applyFill="1"/><xf numFmtId="0" fontId="0" fillId="3" borderId="0" xfId="0" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>').replace('rgb="FFFFFFFF"','rgb="FF285C5C"');
+ return zip({
+ '[Content_Types].xml':xml('<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'),
+ '_rels/.rels':xml('<Relationships xmlns="'+PKG+'"><Relationship Id="rId1" Type="'+REL+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'),
+ 'xl/workbook.xml':xml('<workbook xmlns="'+NS+'" xmlns:r="'+REL+'"><sheets><sheet name="Расчет" sheetId="1" r:id="rId1"/></sheets><calcPr calcId="191029" fullCalcOnLoad="1" forceFullCalc="1"/></workbook>'),
+ 'xl/_rels/workbook.xml.rels':xml('<Relationships xmlns="'+PKG+'"><Relationship Id="rId1" Type="'+REL+'/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+REL+'/styles" Target="styles.xml"/></Relationships>'),
+ 'xl/styles.xml':styles,
+ 'xl/worksheets/sheet1.xml':xml('<worksheet xmlns="'+NS+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="52" customWidth="1"/><col min="2" max="2" width="20" customWidth="1"/><col min="3" max="3" width="19" customWidth="1"/><col min="5" max="5" width="24" customWidth="1" hidden="1"/></cols><sheetData>'+sheetRows.join('')+'</sheetData><mergeCells count="3"><mergeCell ref="A'+bottom+':C'+bottom+'"/><mergeCell ref="A'+(bottom+1)+':C'+(bottom+1)+'"/><mergeCell ref="A'+(bottom+2)+':C'+(bottom+2)+'"/></mergeCells></worksheet>')
+ })
+}
+function attr(s){const a=Object.create(null);for(const m of s.matchAll(/([\w:.-]+)\s*=\s*("([^"]*)"|'([^']*)')/g)){if(Object.hasOwn(a,m[1]))err('Повтор атрибута XML');a[m[1]]=unesc(m[3]??m[4])}return a}
+function getTags(s,name){const p='(?:[A-Za-z_][\\w.-]*:)?'+name;return Array.from(s.matchAll(new RegExp('<'+p+'(?=[\\s/>])([^>]*?)(?:\\/\\s*>|>([\\s\\S]*?)<\\/'+p+'\\s*>)','g')),m=>({a:attr(m[1]),body:m[2]??''}))}
+function plain(s){return unesc(s.replace(/<[^>]*>/g,''))}
+function tText(s){return getTags(s,'t').map(t=>plain(t.body)).join('')}
+function pathValid(s){return s&&s.length<=200&&!s.includes('\\')&&!s.startsWith('/')&&!s.split('/').some(x=>x==='..'||x==='.'||x==='')&&!/[\x00-\x1f]/.test(s)}
+async function inflate(raw,limit){let stream;try{stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))}catch{err('Не поддерживается сжатие XLSX')};const reader=stream.getReader(),chunks=[];let len=0;try{for(;;){const r=await reader.read();if(r.done)break;len+=r.value.length;if(len>limit){await reader.cancel();err('Размер распакованного файла превышен')}chunks.push(r.value)}}finally{reader.releaseLock()}if(len!==limit)err('Размер XLSX не совпадает');return combine(chunks)}
+async function unzip(bytes){
+ const b=bytes instanceof Uint8Array?bytes:new Uint8Array(bytes);if(b.length<22||b.length>MAXZIP)err('Размер XLSX недопустим');const d=new DataView(b.buffer,b.byteOffset,b.byteLength),u16=i=>d.getUint16(i,true),u32=i=>d.getUint32(i,true);
+ let e=-1;for(let i=b.length-22;i>=Math.max(0,b.length-65557);i--){if(u32(i)===0x06054b50&&i+22+u16(i+20)===b.length){e=i;break}}if(e<0)err('Некорректный ZIP XLSX');
+ const count=u16(e+10),sz=u32(e+12),start=u32(e+16);if(u16(e+4)||u16(e+6)||u16(e+8)!==count||!count||count>MAXFILES||start+sz!==e)err('Недопустимая структура ZIP');
+ let pos=start,total=0;const map=new Map(),spans=[];
+ for(let k=0;k<count;k++){
+  if(pos+46>e||u32(pos)!==0x02014b50)err('Поврежден каталог XLSX');const flags=u16(pos+8),method=u16(pos+10),crc=u32(pos+16),cs=u32(pos+20),us=u32(pos+24),nl=u16(pos+28),xl=u16(pos+30),cl=u16(pos+32),off=u32(pos+42);
+  if(pos+46+nl+xl+cl>e||!nl||flags&1||flags&0x40||![0,8].includes(method)||us>MAXENTRY||cs>MAXZIP||total+us>MAXTOTAL||us>Math.max(1024*1024,cs*200))err('Недопустимое содержимое ZIP');
+  const name=DEC.decode(b.subarray(pos+46,pos+46+nl));pos+=46+nl+xl+cl;
+  if(!pathValid(name)||map.has(name)||/vbaProject|macrosheets|externalLinks|connections\.xml|embeddings\/|activeX\//i.test(name))err('Макросы, внешние связи или недопустимые компоненты не разрешены');
+  if(off+30>start||u32(off)!==0x04034b50||u16(off+8)!==method||u16(off+6)!==flags)err('Поврежден локальный заголовок ZIP');const lnl=u16(off+26),lxl=u16(off+28),from=off+30+lnl+lxl,to=from+cs;
+  if(to>start||from>to||DEC.decode(b.subarray(off+30,off+30+lnl))!==name||spans.some(([s,t])=>off<t&&to>s))err('Повреждена структура ZIP');spans.push([off,to]);
+  if(!(flags&8)&&(u32(off+14)!==crc||u32(off+18)!==cs||u32(off+22)!==us))err('Несовпадение заголовков ZIP');
+  if(method===0&&cs!==us)err('Размер ZIP не совпадает');const raw=b.subarray(from,to),decoded=method===0?raw:await inflate(raw,us);if(crc32(decoded)!==crc)err('Контрольная сумма XLSX не совпадает');total+=us;map.set(name,decoded);
+ }
+ if(pos!==e)err('Поврежден центральный каталог ZIP');return map
+}
+function readXML(map,name){const b=map.get(name);if(!b)err('Отсутствует часть XLSX: '+name);const s=DEC.decode(b);if(/<!DOCTYPE|<!ENTITY|<!\[CDATA\[|<\?xml-stylesheet/i.test(s))err('XML с внешними определениями не разрешен');return s.replace(/<!--[\s\S]*?-->/g,'')}
+function cellValue(c,shared){const f=getTags(c.body,'f'),v=getTags(c.body,'v');if(f.length>1||v.length>1)err('Некорректная ячейка');if(f.length){const type=f[0].a.t;if(type&&type!=='normal'||f[0].a.si||f[0].a.ref)err('Общие, массивные и табличные формулы не поддерживаются. Введите обычную формулу отдельно в каждой ячейке');if(f[0].body.includes('<'))err('Некорректная формула XML');return {formula:plain(f[0].body)}}
+ if(c.a.t==='inlineStr')return {text:tText(c.body)};
+ if(c.a.t==='s'){const i=Number(plain(v[0]?.body??''));if(!Number.isInteger(i)||i<0||i>=shared.length)err('Некорректная строка XLSX');return {text:shared[i]}}
+ if(c.a.t==='str')return {text:plain(v[0]?.body??'')};
+ if(!v.length||!v[0].body.trim())return {};
+ if(c.a.t&&c.a.t!=='n')return {invalid:true};
+ const n=plain(v[0].body).trim();if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(n)||!Number.isFinite(Number(n)))err('Некорректное число XLSX');return {number:Number(n)}
+}
+function normFormula(s){s=String(s).trim().toUpperCase().replace(/^=/,'').replace(/\s+/g,'').replace(/\$(?=[B0-9])/g,'').replace(/,/g,';');
+ if(!s||s.length>119||/[^A-Z0-9.()+*\/;:\-^%]/.test(s))err('Допустимы обычные арифметические формулы и SUM, MIN, MAX, ABS, AVERAGE, ROUND без внешних ссылок');
+ // Strict token vocabulary. Power and postfix percent remain explicit; the grading engine determines support.
+ const ts=s.match(/B\d+|\d+(?:\.\d+)?|SUM|MIN|MAX|ABS|AVERAGE|ROUND|[().+*\/;:\-^%]/g)||[];if(ts.join('')!==s||/\b[A-Z]+(?!\d)/.test(s.replace(/SUM|MIN|MAX|ABS|AVERAGE|ROUND/g,'').replace(/B\d+/g,'')))err('Неизвестная функция или ссылка в формуле');return '='+s
+}
+async function parseWorkbook(bytes,q,attemptId){
+ const expected=rowsOf(q),map=await unzip(bytes),ct=readXML(map,'[Content_Types].xml');if(/macroEnabled|vbaProject|externalLink|oleObject/i.test(ct))err('Макросы и внешние связи не разрешены');
+ for(const name of map.keys())if(name.endsWith('.rels')){const s=readXML(map,name);for(const t of getTags(s,'Relationship'))if(String(t.a.TargetMode).toLowerCase()==='external'||/externalLink|vbaProject|oleObject/i.test(t.a.Type||''))err('Внешние связи и макросы не разрешены')}
+ const wb=readXML(map,'xl/workbook.xml'),sheets=getTags(wb,'sheet');if(sheets.length!==1||sheets[0].a.name!=='Расчет')err('Оставьте исходный лист «Расчет» без изменения имени');const relid=sheets[0].a['r:id'];const rels=getTags(readXML(map,'xl/_rels/workbook.xml.rels'),'Relationship');const rel=rels.find(r=>r.a.Id===relid&&r.a.Type?.endsWith('/worksheet'));if(!rel)err('Лист расчета отсутствует');
+ const target=String(rel.a.Target||''),path=target.startsWith('/')?target.slice(1):'xl/'+target;if(!pathValid(path)||!/^xl\/worksheets\/[^/]+\.xml$/.test(path))err('Недопустимый путь листа');
+ const shared=map.has('xl/sharedStrings.xml')?getTags(readXML(map,'xl/sharedStrings.xml'),'si').map(x=>tText(x.body)):[];
+ const sheet=readXML(map,path);if(/<(?:[A-Za-z_][\w.-]*:)?(?:externalLink|oleObject|drawing|controls)\b/i.test(sheet))err('Внешние объекты не разрешены');
+ const cells=new Map();for(const c of getTags(sheet,'c')){const ref=c.a.r;if(!/^[A-Z]{1,3}[1-9]\d{0,5}$/.test(ref)||cells.has(ref))err('Неверная или повторная координата ячейки');if(cells.size>2000)err('Слишком много ячеек');cells.set(ref,cellValue(c,shared))}
+ if(cells.get('E1')?.text!=='ATTEMPT:'+String(attemptId)||cells.get('E2')?.text!=='QUESTION:'+idOf(q))err('Файл относится к другой попытке или заданию');
+ const answers=Object.create(null),edits=new Set(expected.filter(r=>r.editable).map(r=>r.cell));
+ for(const [ref,c] of cells)if(c.formula!==undefined&&!edits.has(ref))err('Формула вне расчетной ячейки '+ref);
+ for(const r of expected){const n=r.cell.slice(1),a=cells.get('A'+n),unit=cells.get('C'+n),c=cells.get(r.cell);if(a?.text!==String(r.label??'')||unit?.text!==String(r.unit??''))err('Изменены подписи, единицы или координаты '+r.cell);if(!r.editable){if(c?.formula!==undefined||c?.number!==r.value)err('Изменены исходные данные '+r.cell);continue}
+ if(!c||Object.keys(c).length===0)continue;
+ if(c.formula!==undefined)answers[r.cell]=normFormula(c.formula);
+ else if(c.number!==undefined){if(Math.abs(c.number)>1e12)err('Недопустимое число '+r.cell);answers[r.cell]=c.number}
+ else err('Введите число или обычную формулу в '+r.cell)
+ }
+ return {answers,attemptId:String(attemptId),questionId:idOf(q)}
+}
+
+// Only local model practice. No network, identity collection, storage or form submission.
+const LEV={kf:'КФПиБ',cima:'CIMA'};
+const codeFor=(level,module,seed)=>'G1-'+level.toUpperCase()+'-'+module+'-'+(seed>>>0).toString(16).toUpperCase().padStart(8,'0');
+function fromCode(value){
+  const m=String(value??'').trim().toUpperCase().match(/^G1-(KF|CIMA)-([1-8])-([0-9A-F]{8})$/);
+  if(!m)return null;
+  return {level:m[1].toLowerCase(),module:+m[2],seed:parseInt(m[3],16)>>>0};
+}
+function prepare(level,module,seed){
+  if(!Object.hasOwn(LEV,level)||!Number.isInteger(module)||module<1||module>8||!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw Error('Неверный вариант');
+  const q=sheetModels(module,level,seed);
+  q.validation=[(seed+0x9e3779b9)>>>0,(seed+0xb5297a4d)>>>0].map(s=>sheetModels(module,level,s)).map(x=>({sheet:x.sheet,keys:x.sheetKeys}));
+  return {code:codeFor(level,module,seed),level,module,q};
+}
+function template(v){return generateWorkbook(v.q,v.code);}
+const INVALID='Файл не принят. Выберите книгу XLSX своего варианта, сохраненную в Excel. Не меняйте исходные данные, подписи, лист «Расчет» и структуру; в расчетных ячейках используйте обычные числовые формулы.';
+async function diagnose(v,bytes){
+  try{
+    const parsed=await parseWorkbook(bytes,v.q,v.code);
+    const g=sheetGrade(v.q,JSON.stringify(parsed.answers),false);
+    return Object.freeze({ok:true,score:g.score,max:g.points,criteria:g.criteria.map(x=>({label:x.label,points:x.points,max:x.max,status:x.error?'Нужно исправить расчетную ячейку':x.correct?(x.formula?'Формула и результат верны':'Результат верен; универсальная формула не подтверждена'):'Результат не совпадает с эталоном'}))});
+  }catch{return Object.freeze({ok:false,message:INVALID});}
+}
+// Labels and all HTML content come from local course constants; selected-file content
+// is never rendered. The file picker is cleared immediately, and only its bytes are
+// handed to the isolated constrained parser. No raw formulas, filenames or metadata.
+function init(d){
+  const $=id=>d.getElementById(id);
+  const existingCode=$('resume-code'),level=$('level'),module=$('module'),code=$('attempt-code'),title=$('question-title'),prompt=$('question-prompt'),model=$('variant'),out=$('result'),live=$('status'),input=$('local-file');
+  let current=null,busy=false,revision=0;
+  const status=text=>{live.textContent=text};
+  function clearResult(){out.replaceChildren();out.hidden=true;}
+  function modules(){
+    const selected=Number(module.value)||1;
+    module.replaceChildren();
+    for(let i=1;i<=8;i++){
+      const opt=d.createElement('option');opt.value=String(i);
+      opt.textContent='Модуль '+i+'. '+sheetModels(i,level.value,1).title;
+      module.appendChild(opt);
+    }
+    module.value=String(selected);
+  }
+  function activate(v){
+    current=v;revision++;busy=false;level.value=v.level;modules();module.value=String(v.module);
+    code.value=v.code;existingCode.value='';title.textContent=v.q.title;prompt.textContent=v.q.prompt;
+    input.value='';clearResult();model.hidden=false;
+    $('download').disabled=false;$('select-file').disabled=false;
+    status('Вариант подготовлен на вашем устройстве.');
+  }
+  level.addEventListener('change',modules);
+  $('new-attempt').addEventListener('click',()=>{
+    try{const seed=crypto.getRandomValues(new Uint32Array(1))[0];activate(prepare(level.value,Number(module.value),seed));}
+    catch{status('Не удалось создать вариант в этом браузере.');}
+  });
+  $('resume').addEventListener('click',()=>{
+    const v=fromCode(existingCode.value);
+    if(!v){existingCode.value='';status('Код не распознан. Используйте полный код G1 со страницы своего варианта.');return;}
+    activate(prepare(v.level,v.module,v.seed));
+  });
+  $('download').addEventListener('click',()=>{
+    if(!current||busy)return;
+    try{
+      const bytes=template(current),blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+      const url=URL.createObjectURL(blob);const a=d.createElement('a');
+      a.href=url;a.download='Практика-'+current.code+'.xlsx';a.hidden=true;
+      d.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      status('Заготовка создана. Откройте ее в Excel, внесите формулы и сохраните.');
+    }catch{status('Не удалось создать книгу в этом браузере.');}
+  });
+  $('select-file').addEventListener('click',()=>{if(current&&!busy)input.click()});
+  $('clear').addEventListener('click',()=>{
+    revision++;current=null;busy=false;model.hidden=true;code.value='';existingCode.value='';title.textContent='';prompt.textContent='';input.value='';clearResult();
+    $('download').disabled=true;$('select-file').disabled=true;status('Вариант и диагностический результат удалены со страницы. Созданные вами файлы остаются на вашем устройстве.');
+  });
+  input.addEventListener('change',async()=>{
+    let file=input.files?.[0];input.value='';
+    if(!current||busy||!file)return;
+    if(file.size>2*1024*1024||!/\.xlsx$/i.test(file.name)){file=null;status('Выберите книгу XLSX объемом не более 2 МБ.');return;}
+    busy=true;const rev=revision,v=current;$('select-file').disabled=true;$('download').disabled=true;clearResult();status('Проверяем расчет на вашем устройстве…');
+    let bytes=null;
+    try{
+      bytes=await file.arrayBuffer();file=null;
+      const g=await diagnose(v,bytes);
+      if(rev!==revision)return;
+      if(!g.ok){status(g.message);return;}
+      const heading=d.createElement('h2');heading.textContent='Диагностический результат: '+g.score+' из '+g.max;
+      const note=d.createElement('p');note.textContent='Один балл за правильное значение, второй — за формулу, которая работает и при других исходных данных. Это самопроверка, не университетская оценка.';
+      const rows=d.createElement('ul');for(const c of g.criteria){
+        const item=d.createElement('li'),strong=d.createElement('strong');
+        strong.textContent=c.label+': '+c.points+'/'+c.max;
+        item.appendChild(strong);item.appendChild(d.createTextNode('. '+c.status));rows.appendChild(item);
+      }
+      out.append(heading,note,rows);out.hidden=false;status('Локальная проверка завершена. Ничего не отправлено.');
+    }catch{if(rev===revision)status('Не удалось прочитать выбранную книгу. Попробуйте сохранить ее в формате XLSX и выбрать снова.');}
+    finally{if(bytes)new Uint8Array(bytes).fill(0);file=null;bytes=null;if(rev===revision){busy=false;$('select-file').disabled=false;$('download').disabled=false;}}
+  });
+  try {const args=new URLSearchParams(location.search),l=args.get('level'),n=Number(args.get('module'));if(l==='kf'||l==='cima')level.value=l;modules();if(n>=1&&n<=8)module.value=String(n);}catch{modules();}
+}
+if(typeof document!=='undefined')init(document);
+// This return value is used by local automated tests, not assigned to a browser global.
+return Object.freeze({codeFor,fromCode,prepare,template,diagnose});
+
+})();</script></body></html>
