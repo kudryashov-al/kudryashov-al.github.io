@@ -202,7 +202,7 @@ for(const [i,[name,href]] of parts.entries()){if(i){const sep=document.createEle
   const msg='Плеер загружается с RUTUBE только после нажатия; при просмотре действуют правила этого видеосервиса.';
   function close(restoreFocus=false){
     if(!current)return;
-    const {player,button}=current;player.replaceChildren();player.hidden=true;
+    const {player,button,cleanup}=current;cleanup?.();player.replaceChildren();player.hidden=true;
     button.setAttribute('aria-expanded','false');button.textContent='Смотреть здесь';
     current=null;if(restoreFocus)button.focus();
   }
@@ -221,9 +221,19 @@ for(const [i,[name,href]] of parts.entries()){if(i){const sep=document.createEle
       if(current?.button===button){close(true);return;}
       close();
       const note=document.createElement('p');note.className='course-video-disclosure';note.textContent='Вы просматриваете видео в плеере RUTUBE.';
-      const frame=document.createElement('iframe');frame.title=title;frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='no-referrer';frame.src='https://rutube.ru/play/embed/'+id+'/';
+      const frame=document.createElement('iframe');frame.title=title;frame.allow='clipboard-write; autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.setAttribute('webkitallowfullscreen','');frame.setAttribute('mozallowfullscreen','');frame.referrerPolicy='strict-origin';frame.src='https://rutube.ru/play/embed/'+id;
+      const status=document.createElement('div');status.className='course-video-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.textContent='Загружаем видео с RUTUBE. Если изображение не появится, откройте оригинал по ссылке ниже.';
+      const original=document.createElement('a');original.className='btn';original.href=link.href;original.target='_blank';original.rel='noopener noreferrer';original.textContent='Открыть полноценное видео на RUTUBE ↗';
+      const retry=document.createElement('button');retry.type='button';retry.className='btn';retry.textContent='Повторить загрузку';retry.hidden=true;
+      let loaded=false, timer;
+      function fail(){clearTimeout(timer);status.textContent='Встроенный плеер RUTUBE не загрузил видеоряд. Откройте оригинал на RUTUBE или попробуйте еще раз.';status.hidden=false;frame.hidden=true;retry.hidden=false;}
+      function launch(){loaded=false;frame.hidden=false;retry.hidden=true;status.hidden=false;status.textContent='Загружаем видео с RUTUBE. Если изображение не появится, откройте оригинал по ссылке ниже.';clearTimeout(timer);timer=setTimeout(()=>{if(!loaded)fail();},18000);}
+      retry.addEventListener('click',()=>{frame.src='https://rutube.ru/play/embed/'+id;launch();});
+      function receive(ev){if(ev.source!==frame.contentWindow||ev.origin!=='https://rutube.ru')return;let info=ev.data;try{if(typeof info==='string')info=JSON.parse(info);}catch{return;}if(!info||typeof info!=='object')return;if(info.type==='player:error'){fail();return;}if(info.type==='player:ready'||info.type==='player:durationChange'||info.type==='player:playStart'){loaded=true;clearTimeout(timer);status.textContent='Если при воспроизведении слышен звук, но нет изображения, откройте оригинал на RUTUBE.';status.hidden=false;frame.hidden=false;retry.hidden=true;}}
+      window.addEventListener('message',receive);
+      launch();
       const dismiss=document.createElement('button');dismiss.type='button';dismiss.className='btn';dismiss.textContent='Закрыть плеер';dismiss.addEventListener('click',()=>close(true));
-      panel.append(note,frame,dismiss);panel.hidden=false;button.setAttribute('aria-expanded','true');button.textContent='Закрыть плеер';current={player:panel,button};
+      const actions=document.createElement('div');actions.className='course-video-actions';actions.append(original,retry,dismiss);panel.append(note,status,frame,actions);panel.hidden=false;button.setAttribute('aria-expanded','true');button.textContent='Закрыть плеер';current={player:panel,button,cleanup:()=>{clearTimeout(timer);window.removeEventListener('message',receive);}};
       panel.scrollIntoView({block:'nearest',behavior:'smooth'});
     });
   }
