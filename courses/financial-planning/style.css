@@ -155,3 +155,96 @@ html{scroll-padding-top:calc(var(--head-actual,var(--head)) + 12px)}
 }
 
 .head-nav a{font-weight:650;text-decoration:none;padding:10px;color:var(--ink)}.head-nav a:hover{color:var(--rust)}.level-link{display:grid;gap:3px;text-align:center;border:1px solid var(--line);border-radius:8px;padding:10px;text-decoration:none;color:var(--rust);background:var(--white)}.level-link span{font-size:.85rem;color:var(--quiet)}.level-link[aria-current=true]{border:2px solid var(--rust);box-shadow:0 3px var(--rust)}.module-link{text-decoration:none;color:var(--ink);display:flex;gap:10px}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.tabs button{padding:10px 15px;border:1px solid var(--line);border-radius:6px;background:var(--white);color:var(--ink)}.tabs button[aria-selected=true]{background:var(--rust);color:white;border-color:var(--rust)}.quiz-options{display:grid;gap:10px}.quiz-option{text-align:left;padding:12px;background:var(--white);border:1px solid var(--line);border-radius:6px;color:var(--ink)}.quiz-option.is-right{border:2px solid #285c5c;background:#e8f1eb}.quiz-option.is-wrong{border:2px solid #9f2a21;background:#f9e9e5}.course-cover-media video{width:100%;height:100%;object-fit:cover}.module-link.is-current{font-weight:700;color:var(--rust)}[hidden]{display:none!important}.lesson-section{scroll-margin-top:160px}.panel{margin-bottom:14px}.head-nav{align-items:center}.footer a{margin-right:10px}.nav-toggle .nav-chevron{display:block!important}.nav-toggle{cursor:pointer}.module-number{flex:none}.grid{gap:14px}.form-input{max-width:100%} @media(max-width:800px){.head-nav a{padding:8px 6px;font-size:.92rem}.head-inner{gap:6px}.tabs button{padding:10px}.head-inner .brand{flex:1}.sidebar{min-width:0} }
+
+/* Theory reading layout: original lesson cards, normal reading width, local contents rail. 
+   No change to text, source materials, learning controls or other pages. */
+section[data-pane="theory"]{min-width:0;container-name:theory-pane;container-type:inline-size}
+section[data-pane="theory"]>.panel:first-child{max-width:1120px;margin-inline:auto}
+section[data-pane="theory"]>.panel:first-child p{max-width:100%}
+section[data-pane="theory"]>.theory-toc,
+section[data-pane="theory"]>.lesson-section{max-width:870px;margin-inline:auto}
+.theory-layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"rail" "reading";column-gap:clamp(14px,2vw,24px);row-gap:12px;align-items:start;max-width:1120px;margin-inline:auto;min-width:0}
+.theory-reading{grid-area:reading;min-width:0;container-name:reader;container-type:inline-size}
+.theory-rail{grid-area:rail;min-width:0;align-self:start}
+.theory-rail>.theory-toc{margin:0;padding:16px;min-width:0;background:var(--white);border:1px solid var(--line);border-top:3px solid var(--rust);border-radius:7px}
+.theory-rail .theory-toc h3{font-family:var(--display);font-size:22px;line-height:1.2;margin:0 0 12px}
+.theory-rail .theory-toc ul{display:grid;grid-template-columns:minmax(0,1fr);list-style:none;margin:0;padding:0;gap:3px}
+.theory-rail .theory-toc li{min-width:0}
+.theory-rail .theory-toc a{display:block;border:1px solid transparent;border-radius:4px;padding:9px 10px;min-height:44px;line-height:1.35;font-size:.89rem;color:var(--ink);text-decoration:none;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+.theory-rail .theory-toc a:hover{background:#f0e7d9;color:var(--rust)}
+.theory-rail .theory-toc a[aria-current="location"]{background:#f1e7d7;border-color:#bca48f;box-shadow:inset 3px 0 var(--rust);color:var(--rust);font-weight:700}
+body[data-level="cima"] .theory-rail>.theory-toc{border-top-color:#285c5c}
+body[data-level="cima"] .theory-rail .theory-toc a[aria-current="location"]{background:#e8f1ef;border-color:#9aafaa;color:#285c5c;box-shadow:inset 3px 0 #285c5c}
+.theory-reading>.lesson-section,section[data-pane="theory"]>.lesson-section{
+ padding:clamp(16px,2.3vw,28px);margin:0 0 18px;border-radius:7px;min-width:0;
+ border:1px solid var(--line);border-top:3px solid #d1b9a4;
+ box-shadow:0 2px 8px #493e3309;
+}
+body[data-level="cima"] .theory-reading>.lesson-section,body[data-level="cima"] section[data-pane="theory"]>.lesson-section{border-top-color:#aac0b9}
+.theory-reading>.lesson-section>h3,section[data-pane="theory"]>.lesson-section>h3{max-width:none;text-align:left;margin:6px 0 17px;overflow-wrap:break-word;font-size:clamp(23px,2.7vw,30px)}
+.theory-reading>.lesson-section>p:not(.source-note),section[data-pane="theory"]>.lesson-section>p:not(.source-note){
+ max-width:none;width:auto;margin:0 0 14px;
+ font-size:clamp(16px,1.18vw,17.5px);line-height:1.72;
+ text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;
+ overflow-wrap:break-word;word-break:normal;
+}
+.theory-reading>.lesson-section>p+p,section[data-pane="theory"]>.lesson-section>p+p{margin-top:0}
+.theory-reading>.lesson-section .worked-inline p{max-width:none}
+.theory-reading>.lesson-section>:is(.formula,.worked-inline,[data-render]){min-width:0;max-width:100%;overflow-wrap:break-word}
+.theory-reading>.lesson-section .formula{font-size:1rem;line-height:1.55;text-align:left}
+.theory-reading>.lesson-section :is(img,video,svg){max-width:100%}
+.theory-reading>.lesson-section .lesson-section-foot{margin-top:18px}
+.theory-reading>.panel:last-child p{max-width:100%}
+body.theory-layout-ready{--theory-header-height:var(--head-actual,var(--head,72px))}
+html:has(body.theory-layout-ready){scroll-padding-top:calc(var(--measured-theory-header,72px) + 14px)}
+.theory-layout-ready .theory-reading>.lesson-section{scroll-margin-top:0}
+@container theory-pane (min-width:860px){
+ .theory-layout{grid-template-columns:minmax(0,1fr) minmax(220px,260px);grid-template-areas:"reading rail";gap:clamp(18px,2.2vw,24px)}
+ .theory-rail{position:sticky;top:calc(var(--measured-theory-header,72px) + 14px);max-height:calc(100dvh - var(--measured-theory-header,72px) - 28px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+ .theory-rail>.theory-toc{padding:14px}
+}
+@container theory-pane (max-width:859px){
+ .theory-layout{max-width:870px}
+ .theory-rail .theory-toc ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container theory-pane (max-width:570px){
+ .theory-rail .theory-toc ul{grid-template-columns:minmax(0,1fr)}
+ .theory-rail .theory-toc a{padding:7px 9px}
+ .theory-reading>.lesson-section>p:not(.source-note),section[data-pane="theory"]>.lesson-section>p:not(.source-note){text-align:left;line-height:1.68;font-size:16px}
+}
+/* Diagram layout depends on the actual reader width instead of the browser width.
+   JS draws arrows from real DOM coordinates and observes resizes. */
+@container reader (max-width:590px){
+ .theory-reading .diagram-board{gap:34px;padding:10px 12px}
+ .theory-reading .diagram-row{grid-template-columns:minmax(0,1fr);gap:32px}
+ .theory-reading .diagram-columns{grid-template-columns:minmax(0,1fr);gap:26px}
+ .theory-reading .diagram-column{gap:30px}
+ .theory-reading .visual-items{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .theory-reading .visual-bar-item{grid-template-columns:minmax(0,1fr);gap:4px}
+ .theory-reading .concept-panels{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:570px){
+ section[data-pane="theory"]>.lesson-section>p:not(.source-note),.theory-reading>.lesson-section>p:not(.source-note){text-align:left;line-height:1.68;font-size:16px}
+ .theory-layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"rail" "reading"}
+ .theory-rail{position:static;max-height:none;overflow:visible}
+ .theory-rail .theory-toc ul{grid-template-columns:minmax(0,1fr)}
+}
+@media print{
+ .theory-layout{display:block;max-width:none}
+ .theory-rail{position:static;max-height:none;overflow:visible;margin-bottom:16px}
+ .theory-reading>.lesson-section{box-shadow:none;border:0;break-inside:auto}
+}
+
+/* Explicit comparison extracted from the existing first KFP lesson, not new theory. */
+.theory-reading .theory-clarification{
+ margin:15px 0 20px;padding:15px;background:#f0e7d8;border:1px solid #c8b49b;
+ border-left:4px solid var(--rust);border-radius:5px;min-width:0;
+}
+.theory-clarification h4{font-family:var(--display);font-size:20px;color:var(--rust);margin:0 0 10px;text-align:left}
+.theory-clarification dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.theory-clarification dl>div{padding:10px;background:var(--white);border:1px solid var(--line);border-radius:4px;min-width:0}
+.theory-clarification dt{font-weight:750;color:#493e33;margin-bottom:3px}
+.theory-clarification dd{margin:0;line-height:1.5;font-size:.91rem;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+.theory-clarification .clarification-note{max-width:none;margin:12px 0 0;font-size:.91rem;font-weight:650;line-height:1.5;text-align:left}
+@container reader (max-width:590px){.theory-clarification dl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:570px){.theory-clarification dl{grid-template-columns:minmax(0,1fr)}}

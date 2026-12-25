@@ -127,3 +127,59 @@ window.addEventListener('scroll',()=>{$('#backTop').hidden=window.scrollY<350},{
 if(window.matchMedia('(max-width: 800px)').matches)$('#sideDetails').open=false;
 const film=$('#coverFilm');if(film){if(matchMedia('(prefers-reduced-motion: reduce)').matches){film.pause();film.removeAttribute('autoplay')}else film.play().catch(()=>{})}
 renderAssets();syncMarks();progressSummary();
+
+// Progressive enhancement: move existing navigation and original lesson nodes; do not clone,
+// replace innerHTML, alter the material, or touch the existing activity handlers.
+(function theoryReadingLayout(){
+ const pane=document.querySelector('section[data-pane="theory"]');
+ const toc=pane?.querySelector(':scope > nav.theory-toc');
+ if(!pane||!toc||pane.querySelector(':scope > .theory-layout'))return;
+ const sections=[...pane.querySelectorAll(':scope > .lesson-section')];if(!sections.length)return;
+ // Capture existing siblings before wrapping. Includes the original module summary below the last article.
+ const children=[...pane.children],tail=children.slice(children.indexOf(toc)+1);
+ const layout=document.createElement('div');layout.className='theory-layout';
+ const rail=document.createElement('aside');rail.className='theory-rail';
+ const reading=document.createElement('div');reading.className='theory-reading';
+ pane.insertBefore(layout,toc);layout.append(rail,reading);
+ rail.append(toc);for(const node of tail)reading.append(node);
+ // Clarification follows the exact source paragraph in KF module 1, topic 1.
+ // Its three distinctions are already in that paragraph; the note is supported by topic 3.
+ if(document.body.dataset.level==='kf'&&document.body.dataset.module==='1'){
+   const first=sections[0],prose=[...first.querySelectorAll(':scope > p')];
+   const source=prose.find(p=>p.textContent.includes('Планирование, прогнозирование и бюджетирование выполняют различные задачи.'));
+   if(source&&!first.querySelector('.theory-clarification')){
+     const note=document.createElement('aside');note.className='theory-clarification';note.setAttribute('aria-labelledby','forecast-plan-budget-note');
+     const heading=document.createElement('h4');heading.id='forecast-plan-budget-note';heading.textContent='Не путать: прогноз, план и бюджет';
+     const dl=document.createElement('dl');
+     const terms=[
+       ['Прогноз','Ожидаемая траектория показателя при принятых предпосылках.'],
+       ['План','Целевой результат, необходимые мероприятия и распределение ответственности.'],
+       ['Бюджет','Согласованный план в стоимостных и натуральных величинах, ресурсные ограничения и правила контроля.']
+     ];
+     for(const [term,meaning] of terms){const item=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=term;dd.textContent=meaning;item.append(dt,dd);dl.append(item);}
+     const reminder=document.createElement('p');reminder.className='clarification-note';reminder.textContent='Корректировка прогноза сама по себе не меняет утвержденного бюджета.';
+     note.append(heading,dl,reminder);source.after(note);
+   }
+ }
+ toc.setAttribute('aria-label','Содержание теоретической части');
+ document.body.classList.add('theory-layout-ready');
+ const links=[...toc.querySelectorAll('a[href^="#topic-"]')].map(link=>({link,section:sections.find(s=>'#'+s.id===link.getAttribute('href'))})).filter(x=>x.section);
+ let framePending=false;
+ const header=document.querySelector('.head');
+ function updateActive(){
+   framePending=false;if(pane.hidden||!links.length)return;
+   const headerHeight=Math.ceil(header?.getBoundingClientRect().height||72);
+   document.documentElement.style.setProperty('--measured-theory-header',headerHeight+'px');
+   const threshold=headerHeight+Math.min(100,window.innerHeight*.12);
+   let current=links[0];
+   for(const item of links){if(item.section.getBoundingClientRect().top<=threshold)current=item;else break;}
+   for(const item of links){if(item===current)item.link.setAttribute('aria-current','location');else item.link.removeAttribute('aria-current');}
+ }
+ function queue(){if(framePending)return;framePending=true;window.requestAnimationFrame(updateActive);}
+ window.addEventListener('scroll',queue,{passive:true});
+ window.addEventListener('resize',queue,{passive:true});
+ window.addEventListener('hashchange',queue);
+ document.addEventListener('click',e=>{if(e.target.closest?.('[data-tab]'))queue();});
+ if(header&&typeof ResizeObserver==='function')new ResizeObserver(queue).observe(header);
+ queue();
+})();
