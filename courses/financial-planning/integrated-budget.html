@@ -1,0 +1,369 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'sha256-LIqKWGoiU1NRSlIp92CK/MCpLDHGdNPA5/WJ/q4SRCQ='; style-src 'sha256-S8RIJx7HVFskSM0TGuxYy/3jhKv4Q8+HGXorLxZh3Ic='; img-src 'none'; media-src 'none'; font-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'"><meta name="referrer" content="no-referrer"><title>КФПиБ · CIMA P1 | Комплексный бюджетный практикум</title><style>
+:root{--paper:#f7f4ed;--ink:#282720;--quiet:#625b50;--tan:#ece3d5;--rust:#873c24;--line:#9b8876;--white:#fffdf8;--good:#285c5c;color-scheme:light}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}main{max-width:900px;margin:auto;padding:20px 16px 50px}h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:8px 0 16px}h1{font-size:clamp(30px,5vw,45px)}h2{font-size:clamp(22px,4vw,29px)}p{margin:8px 0 14px}.kicker{color:var(--rust);font-weight:700;text-transform:uppercase;font-size:.85rem}.panel,.privacy{border:1px solid var(--line);border-radius:8px;background:var(--white);padding:20px;margin:18px 0}.privacy{border-left:4px solid var(--good);background:#eef3ee}.badge{color:var(--good);font-weight:700}.nav{display:flex;flex-wrap:wrap;gap:8px}.nav a{display:inline-flex;min-height:44px;align-items:center;color:var(--rust);border:1px solid var(--rust);border-radius:5px;padding:6px 12px;background:var(--white);font-weight:650;text-decoration:none}label{display:block;font-weight:650;margin-top:8px}select,input{display:block;width:100%;min-height:46px;padding:10px;font:inherit;border:1px solid var(--line);border-radius:5px;background:var(--white);color:var(--ink);margin:8px 0 12px}button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 14px;font:inherit;font-weight:650;border:1px solid var(--rust);border-radius:5px;background:var(--white);color:var(--rust);margin:6px 0;cursor:pointer;max-width:100%}.primary{background:var(--rust);color:white}button:disabled{opacity:.65}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.quiet{font-size:.9rem;color:var(--quiet)}[hidden]{display:none!important}#status{background:#e8f1ef;border-left:4px solid var(--good);padding:13px;overflow-wrap:anywhere}.result{background:#eef3ee;border:1px solid #859e93;padding:16px;border-radius:6px;overflow-wrap:anywhere}.result details{margin:8px 0}.result summary{cursor:pointer;font-weight:650}code{font-family:monospace}footer{border-top:1px solid var(--line);margin-top:24px;padding-top:14px;font-size:.9rem;color:var(--quiet)}#back-top{position:fixed;right:16px;bottom:16px;z-index:20;width:46px;min-height:46px;padding:0;border-radius:50%;background:var(--rust);color:white;font-size:25px;line-height:1}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--good);outline-offset:2px}@media(max-width:520px){.grid{grid-template-columns:1fr}button:not(#back-top){width:100%}}
+</style></head><body><main id="top"><nav class="nav"><a id="return-course" href="/courses/financial-planning/">← К учебному курсу</a><a href="/financial-planning/excel.html">Отдельные Excel-задачи</a></nav><header><p class="kicker">Гостевая практика · без регистрации</p><h1>Комплексный бюджет предприятия</h1><p>Годовая модель с взаимосвязанными бюджетными формами, натуральными и стоимостными показателями, прогнозным балансом и платежным календарем.</p></header>
+<section class="privacy"><h2>Автономная самопроверка</h2><p>Книга создается и проверяется только на вашем устройстве. Нет входа, аналитики, отправки работы или сетевых запросов. Это учебная практика, а не университетская оценка.</p><p class="quiet">Все данные условные. Локальный алгоритм проверяет результат и работу формулы на двух измененных наборах исходных данных. Это не система контроля экзаменационной честности.</p></section>
+<section class="panel"><h2>1. Создать индивидуальный вариант</h2><label for="level">Уровень</label><select id="level"><option value="kf">КФПиБ — годовой корпоративный бюджет</option><option value="cima">CIMA P1 — годовой бюджет и анализ отклонений</option></select><button id="create" class="primary">Создать вариант</button><label for="resume-code">Или восстановить сохраненный вариант</label><input id="resume-code" type="text" maxlength="24" placeholder="G31-KF-XXXXXXXX" autocomplete="off" spellcheck="false"><button id="resume">Восстановить</button><p class="quiet">Ознакомительный пример содержит открытые формулы и не принимается как индивидуальная работа.</p><button id="demo">Скачать демонстрационный пример</button></section>
+<section id="variant" class="panel" hidden><h2 id="variant-title"></h2><p>Код варианта <code id="variant-code"></code>. Сохраните его, чтобы вернуться после закрытия страницы.</p><p id="scope"></p><ol><li>Скачайте книгу XLSX. Изучите исходные данные и инструкции на каждом листе.</li><li>Внесите формулы в голубые и бирюзовые расчетные ячейки. Не меняйте кремовые значения, подписи, единицы, имена листов или код. Используйте ссылки между листами, а не ручной перенос чисел.</li><li>Сохраните файл в Excel в формате XLSX. В годовых итогах суммируйте обороты, но не остатки. В январском календаре четыре расчетных периода охватывают весь месяц.</li></ol><button id="download" class="primary">Скачать индивидуальную книгу XLSX</button><h2>2. Проверить расчет на устройстве</h2><p>Выберите готовую книгу размером до 4 МБ. Поддерживаются ссылки между листами, арифметические операции, SUM, MIN, MAX, ABS, AVERAGE, ROUND. Не используются макросы или внешние ссылки.</p><input id="file" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden><button id="select" class="primary">Выбрать XLSX для проверки</button><div id="result" class="result" hidden></div><button id="clear">Очистить вариант и результат</button></section>
+<section class="panel"><h2>Методика и допущения</h2><ul><li>Модель одного продукта, без НДС, незавершенного производства и постоянных производственных накладных. Нормативная полная производственная себестоимость включает материал, труд и переменные накладные; административная амортизация выделяется отдельно.</li><li>Задолженность покупателей и поставщикам погашается в следующем месяце; текущая часть определяется исходными процентами. Прибыли и денежные потоки рассчитываются независимо.</li><li>Налог на прибыль рассчитывается по положительной прибыли каждого месяца без переноса убытка. Проценты по долгу начисляются на начальный остаток; новый долг привлекается в конце месяца до резерва.</li><li>Календарь января показывает внутри месяца временный дефицит; он не создает автоматически отдельное краткосрочное финансирование.</li><li>В варианте CIMA P1 добавлен гибкий бюджет и анализ влияния объема продаж, цены, цены материала и тарифа труда на валовую прибыль.</li></ul></section>
+<p id="status" role="status" aria-live="polite">Выберите уровень и создайте вариант.</p><footer><p>© Александр Кудряшов. Для индивидуального учебного использования.</p><p>Распространение, перепубликация и коммерческое использование без разрешения правообладателя запрещены, кроме случаев, предусмотренных законом.</p></footer><button id="back-top" type="button" aria-label="Наверх" title="Наверх" hidden>↑</button></main><script>
+(()=>{
+// G3: model definitions. Browser-only self-check; no answer data in distributed XLSX.
+const MONTHS=['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
+const COLS=Array.from({length:12},(_,i)=>String.fromCharCode(67+i)), RUB='тыс. руб.', UNIT='ед.', KG='кг', H='ч', PC='%';
+function rng(seed){let s=seed>>>0;return(a,b,step=1)=>{s=(Math.imul(1664525,s)+1013904223)>>>0;return a+Math.floor(s/4294967296*(Math.floor((b-a)/step)+1))*step}}
+function key(sh,cell){return sh+'!'+cell}
+function ref(sh,cell){return "'"+sh+"'!"+cell}
+function model(level,seed,stress=0){
+ if(!['kf','cima'].includes(level)||!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw Error('Неверный вариант');
+ const r=rng((seed^0xb8feaa12^Math.imul(stress,0x1299ac3))>>>0),sheets=[],cells=new Map(),formulas=new Map(),must=new Map(),code='G31-'+level.toUpperCase()+'-'+seed.toString(16).toUpperCase().padStart(8,'0');
+ const add=(name,title,note,cols=COLS)=>{const sh={name,title,note,cols,rows:[]};sheets.push(sh);return sh};
+ const row=(sh,n,label,unit,type,annual,entries)=>{const a={n,label,unit,type,annual,entries:{}};for(const [col,v] of Object.entries(entries)){const id=key(sh.name,col+n);if(type==='input'){cells.set(id,v);a.entries[col]={value:v}}else {formulas.set(id,v);a.entries[col]={formula:v};}}sh.rows.push(a);return a};
+ const input=(sh,n,l,u,values)=>row(sh,n,l,u,'input','',values);
+ const scalar=(sh,n,l,u,v)=>input(sh,n,l,u,{C:v});
+ const calc=(sh,n,l,u,fn,annual='sum',required=false)=>{
+  const e=Object.fromEntries(sh.cols.map((c,i)=>[c,required?'=ROUND('+fn(c,i).slice(1)+',8)':fn(c,i)]));
+  if(sh.cols===COLS&&annual!=='none')e.O=annual==='end'?'=N'+n:annual==='start'?'=C'+n:annual==='max'?'=MAX(C'+n+':N'+n+')':annual==='min'?'=MIN(C'+n+':N'+n+')':'=SUM(C'+n+':N'+n+')';
+  row(sh,n,l,u,'calc',annual,e);
+  if(required) for(const c of Object.keys(e))must.set(key(sh.name,c+n),e[c]);return e;
+ };
+ const band=(sh,n,label)=>sh.rows.push({n,label,type:'band',entries:{}});
+ const inp=add('Исходные','Исходные данные годового бюджета','Единственный продукт, единая нормативная производственная себестоимость, без НДС и незавершенного производства. Все деньги в тыс. руб., цены и ставки отдельно. Кремовые ячейки не изменять.');
+ band(inp,6,'ВХОДЯЩИЙ БАЛАНС И НОРМАТИВЫ');
+ const opening={cash:r(250,450,50),ar:r(240,480,40),fg:r(90,150,10),rm:r(180,300,20),ppe:r(1600,2200,100),ap:r(180,360,30),debt:r(450,750,50),mat:r(2,3),matPrice:r(80,110,10),hours:r(2,3),rate:r(110,150,10),dep:r(20,36,4),tax:25,interest:r(1,2),collect:r(55,75,5),pay:r(45,65,5),reserve:r(150,250,25),repay:r(30,60,10),oh:r(35,55,5)};
+ const opRows={7:['Денежные средства',RUB,opening.cash],8:['Дебиторская задолженность',RUB,opening.ar],9:['Запас готовой продукции',UNIT,opening.fg],10:['Запас сырья',KG,opening.rm],11:['Основные средства, остаточная стоимость',RUB,opening.ppe],12:['Кредиторская задолженность',RUB,opening.ap],13:['Заемный капитал',RUB,opening.debt],14:['Норма материала на единицу','кг/ед.',opening.mat],15:['Цена материала','руб./кг',opening.matPrice],16:['Трудоемкость единицы','ч/ед.',opening.hours],17:['Тариф прямого труда','руб./ч',opening.rate],18:['Амортизация ежемесячно',RUB,opening.dep],19:['Налог на прибыль (без переноса убытков)',PC,opening.tax],20:['Процент по долгу в месяц',PC,opening.interest],21:['Оплата продаж в текущем месяце',PC,opening.collect],22:['Оплата закупок в текущем месяце',PC,opening.pay],23:['Минимальный денежный резерв',RUB,opening.reserve],24:['Плановое погашение долга в месяц',RUB,opening.repay],25:['Переменные производственные накладные','руб./ед.',opening.oh]};
+ for(const [n,[l,u,v]] of Object.entries(opRows))scalar(inp,+n,l,u,v);
+ band(inp,26,'ПОМЕСЯЧНЫЕ ПЛАНОВЫЕ ДАННЫЕ');
+ const sales=[],price=[],fg=[],rm=[],admin=[],capex=[], actualQ=[],actualP=[],actualM=[],actualL=[];
+ for(let i=0;i<12;i++){
+  sales.push(r(740,1200,20)+(i>=8?100:0)+(stress===1?-120:stress===2?160:0));
+  price.push(r(730,900,10)+(stress===1?-40:stress===2?50:0));
+  fg.push(r(90,160,10));rm.push(r(180,320,20));
+  admin.push(r(110,180,10)+(stress===1?30:0));capex.push([2,5,8,11].includes(i)?r(140,300,20):0);
+  actualQ.push(Math.max(1,sales[i]+r(-100,100,20)));actualP.push(price[i]+r(-40,40,10));actualM.push(opening.matPrice+r(-20,20,5));actualL.push(opening.rate+r(-20,20,5));
+ }
+ const monthly=(n,l,u,v)=>input(inp,n,l,u,Object.fromEntries(COLS.map((c,i)=>[c,v[i]])));
+ monthly(27,'Продажи',UNIT,sales);monthly(28,'Цена реализации','руб./ед.',price);monthly(29,'Целевой запас готовой продукции',UNIT,fg);monthly(30,'Целевой запас сырья',KG,rm);monthly(31,'Коммерческие и управленческие расходы',RUB,admin);monthly(32,'Капитальные вложения (оплата в месяце)',RUB,capex);
+ if(level==='cima'){band(inp,34,'ФАКТИЧЕСКИЕ ДАННЫЕ ДЛЯ АНАЛИЗА ОТКЛОНЕНИЙ');monthly(35,'Фактический объем продаж',UNIT,actualQ);monthly(36,'Фактическая цена продажи','руб./ед.',actualP);monthly(37,'Фактическая цена материала','руб./кг',actualM);monthly(38,'Фактический тариф труда','руб./ч',actualL);}
+ // Weekly cash schedule for January: four periods, not a daily calendar. Allocation weights are observable.
+ band(inp,40,'РАСПРЕДЕЛЕНИЕ ЯНВАРСКИХ ПОТОКОВ: C = 1–7, D = 8–14, E = 15–21, F = 22–31 ЯНВАРЯ, %');
+ for(const [n,l,vals] of [[41,'Поступления покупателей',[20,25,25,30]],[42,'Платежи поставщикам',[35,25,20,20]],[43,'Оплата труда',[10,15,25,50]],[44,'Коммерческие и управленческие платежи',[35,25,20,20]],[45,'Проценты, налог и погашение долга',[0,0,0,100]],[46,'Капитальные платежи',[0,0,100,0]],[47,'Привлечение заемных средств',[0,0,0,100]]])input(inp,n,l,PC,Object.fromEntries(vals.map((v,i)=>[COLS[i],v])));
+ const I=(n)=>ref('Исходные','$C$'+n), Im=(c,n)=>ref('Исходные',c+n), R=(sh,c,n)=>ref(sh,c+n);
+ const salesSh=add('Продажи','Бюджет продаж и график денежных поступлений','Выручка признается по начислению; неоплаченный остаток продаж месяца полностью поступает в следующем. В январе погашается входящая дебиторская задолженность.');
+ calc(salesSh,6,'Объем продаж',UNIT,c=>'='+Im(c,27));calc(salesSh,7,'Цена реализации','руб./ед.',c=>'='+Im(c,28),'none');calc(salesSh,8,'Выручка от продаж',RUB,c=>'='+c+'6*'+c+'7/1000');
+ calc(salesSh,10,'Дебиторская задолженность на начало',RUB,(c,i)=>'='+(i?COLS[i-1]+'13':I(8)),'start');
+ calc(salesSh,11,'Поступление по текущим продажам',RUB,c=>'='+c+'8*'+I(21)+'/100');
+ calc(salesSh,12,'Всего поступления покупателей',RUB,c=>'='+c+'10+'+c+'11');calc(salesSh,13,'Дебиторская задолженность на конец',RUB,c=>'='+c+'10+'+c+'8-'+c+'12','end');
+ calc(salesSh,14,'Контроль дебиторской задолженности',RUB,c=>'='+c+'13-'+c+'8*(1-'+I(21)+'/100)','sum',true);
+ const prod=add('Производство','Производственный бюджет и бюджет прямого труда','Производство = продажи + целевой конечный запас − начальный запас. Материалы, труд и переменные накладные расходы оцениваются по постоянным нормативам. Постоянных производственных накладных и незавершенного производства нет.');
+ calc(prod,6,'План продаж',UNIT,c=>'='+R('Продажи',c,6));calc(prod,7,'Запас готовой продукции на начало',UNIT,(c,i)=>'='+(i?COLS[i-1]+'8':I(9)),'start');calc(prod,8,'Запас готовой продукции на конец',UNIT,c=>'='+Im(c,29),'end');
+ calc(prod,9,'Выпуск продукции',UNIT,c=>'='+c+'6+'+c+'8-'+c+'7');calc(prod,11,'Потребление сырья',KG,c=>'='+c+'9*'+I(14));calc(prod,12,'Стоимость потребленного сырья',RUB,c=>'='+c+'11*'+I(15)+'/1000');
+ calc(prod,13,'Прямой труд',H,c=>'='+c+'9*'+I(16));calc(prod,14,'Затраты прямого труда',RUB,c=>'='+c+'13*'+I(17)+'/1000');calc(prod,15,'Производственные затраты',RUB,c=>'='+c+'12+'+c+'14+'+c+'16');calc(prod,16,'Переменные производственные накладные',RUB,c=>'='+c+'9*'+I(25)+'/1000');
+ calc(prod,17,'Нормативная себестоимость единицы','руб./ед.',c=>'='+I(14)+'*'+I(15)+'+'+I(16)+'*'+I(17)+'+'+I(25),'none');
+ calc(prod,18,'Стоимость готовой продукции на начало',RUB,c=>'='+c+'7*'+c+'17/1000','start');calc(prod,19,'Стоимость готовой продукции на конец',RUB,c=>'='+c+'8*'+c+'17/1000','end');
+ calc(prod,20,'Себестоимость продаж',RUB,c=>'='+c+'18+'+c+'15-'+c+'19');calc(prod,21,'Контроль себестоимости продаж',RUB,c=>'='+c+'20-'+c+'6*'+c+'17/1000','sum',true);
+ const buy=add('Закупки','Бюджет закупок сырья и платежей поставщикам','Закупки определяются потреблением и запасами. Неоплаченная часть закупок полностью оплачивается в следующем месяце. В январе погашается входящая кредиторская задолженность.');
+ calc(buy,6,'Потребление сырья',KG,c=>'='+R('Производство',c,11));calc(buy,7,'Запас сырья на начало',KG,(c,i)=>'='+(i?COLS[i-1]+'8':I(10)),'start');calc(buy,8,'Запас сырья на конец',KG,c=>'='+Im(c,30),'end');calc(buy,9,'Объем закупок сырья',KG,c=>'='+c+'6+'+c+'8-'+c+'7');
+ calc(buy,10,'Стоимость закупок сырья',RUB,c=>'='+c+'9*'+I(15)+'/1000');calc(buy,11,'Стоимость сырья на начало',RUB,c=>'='+c+'7*'+I(15)+'/1000','start');calc(buy,12,'Стоимость сырья на конец',RUB,c=>'='+c+'8*'+I(15)+'/1000','end');
+ calc(buy,14,'Кредиторская задолженность на начало',RUB,(c,i)=>'='+(i?COLS[i-1]+'17':I(12)),'start');calc(buy,15,'Оплата закупок текущего месяца',RUB,c=>'='+c+'10*'+I(22)+'/100');calc(buy,16,'Всего платежи поставщикам',RUB,c=>'='+c+'14+'+c+'15');calc(buy,17,'Кредиторская задолженность на конец',RUB,c=>'='+c+'14+'+c+'10-'+c+'16','end');
+ calc(buy,19,'Контроль кредиторской задолженности',RUB,c=>'='+c+'17-'+c+'10*(1-'+I(22)+'/100)','sum',true);
+ const bdr=add('БДР','Бюджет доходов и расходов','Выручка и затраты по начислению, без НДС. Производственные накладные, коммерческие и управленческие расходы полностью оплачиваются в месяце; амортизация административных основных средств не является платежом. Налог по положительной месячной прибыли, перенос убытков не моделируется.');
+ calc(bdr,6,'Выручка',RUB,c=>'='+R('Продажи',c,8));calc(bdr,7,'Себестоимость продаж',RUB,c=>'='+R('Производство',c,20));calc(bdr,8,'Валовая прибыль',RUB,c=>'='+c+'6-'+c+'7');
+ calc(bdr,10,'Коммерческие и управленческие расходы',RUB,c=>'='+Im(c,31));calc(bdr,11,'Амортизация',RUB,c=>'='+I(18));calc(bdr,12,'Операционная прибыль (EBIT)',RUB,c=>'='+c+'8-'+c+'10-'+c+'11');
+ calc(bdr,14,'Проценты начисленные и уплаченные',RUB,c=>'='+R('БДДС',c,18));calc(bdr,15,'Прибыль до налогообложения',RUB,c=>'='+c+'12-'+c+'14');calc(bdr,16,'Налог на прибыль',RUB,c=>'=MAX(0,'+c+'15)*'+I(19)+'/100');calc(bdr,17,'Чистая прибыль',RUB,c=>'='+c+'15-'+c+'16');
+ const cash=add('БДДС','Бюджет движения денежных средств','Поступления и выплаты отражаются положительными суммами в группах. Проценты относятся к операционным потокам, погашение и привлечение долга — к финансовым. Кредит привлекается в конце месяца ровно для соблюдения резерва, проценты начисляются на начальный долг.');
+ calc(cash,6,'Остаток денежных средств на начало',RUB,(c,i)=>'='+(i?COLS[i-1]+'26':I(7)),'start');
+ calc(cash,8,'Поступления от покупателей',RUB,c=>'='+R('Продажи',c,12));calc(cash,9,'Оплата поставщикам',RUB,c=>'='+R('Закупки',c,16));calc(cash,10,'Оплата прямого труда',RUB,c=>'='+R('Производство',c,14));calc(cash,11,'Коммерческие и управленческие платежи',RUB,c=>'='+R('БДР',c,10));calc(cash,12,'Оплата налога',RUB,c=>'='+R('БДР',c,16));calc(cash,13,'Операционный денежный поток',RUB,c=>'='+c+'8-'+c+'9-'+c+'10-'+c+'11-'+c+'12-'+c+'14-'+c+'18');
+ calc(cash,14,'Оплата производственных накладных',RUB,c=>'='+R('Производство',c,16));
+ calc(cash,15,'Капитальные платежи',RUB,c=>'='+Im(c,32));calc(cash,16,'Инвестиционный денежный поток',RUB,c=>'=-'+c+'15');
+ calc(cash,17,'Долг на начало месяца',RUB,(c,i)=>'='+(i?COLS[i-1]+'27':I(13)),'start');calc(cash,18,'Проценты по долгу',RUB,c=>'='+c+'17*'+I(20)+'/100');calc(cash,19,'Погашение основного долга',RUB,c=>'=MIN('+c+'17,'+I(24)+')');calc(cash,20,'Остаток денег до нового финансирования',RUB,c=>'='+c+'6+'+c+'13+'+c+'16-'+c+'19','end');calc(cash,21,'Минимальный денежный резерв',RUB,c=>'='+I(23),'none');calc(cash,22,'Потребность в новом финансировании',RUB,c=>'=MAX(0,'+c+'21-'+c+'20)');calc(cash,23,'Финансовый денежный поток',RUB,c=>'='+c+'22-'+c+'19');calc(cash,25,'Чистый денежный поток',RUB,c=>'='+c+'13+'+c+'16+'+c+'23');calc(cash,26,'Остаток денежных средств на конец',RUB,c=>'='+c+'6+'+c+'25','end');calc(cash,27,'Долг на конец месяца',RUB,c=>'='+c+'17-'+c+'19+'+c+'22','end');calc(cash,28,'Контроль кассового баланса',RUB,c=>'='+c+'26-'+c+'20-'+c+'22','sum',true);
+ const bal=add('Баланс','Прогнозный бухгалтерский баланс','Входящий капитал рассчитывается как разность активов и обязательств. Основные средства увеличиваются на оплаченные инвестиции и уменьшаются на амортизацию. Дивиденды, новые взносы и прочие активы не моделируются.');
+ calc(bal,6,'Денежные средства',RUB,c=>'='+R('БДДС',c,26),'end');calc(bal,7,'Дебиторская задолженность',RUB,c=>'='+R('Продажи',c,13),'end');calc(bal,8,'Запасы сырья',RUB,c=>'='+R('Закупки',c,12),'end');calc(bal,9,'Запасы готовой продукции',RUB,c=>'='+R('Производство',c,19),'end');calc(bal,10,'Основные средства',RUB,(c,i)=>'='+(i?COLS[i-1]+'10':I(11))+'+'+R('БДДС',c,15)+'-'+R('БДР',c,11),'end');calc(bal,11,'ИТОГО АКТИВЫ',RUB,c=>'=SUM('+c+'6:'+c+'10)','end');
+ calc(bal,13,'Кредиторская задолженность',RUB,c=>'='+R('Закупки',c,17),'end');calc(bal,14,'Заемный капитал',RUB,c=>'='+R('БДДС',c,27),'end');
+ const eq='('+I(7)+'+'+I(8)+'+'+I(9)+'*('+I(14)+'*'+I(15)+'+'+I(16)+'*'+I(17)+'+'+I(25)+')/1000+'+I(10)+'*'+I(15)+'/1000+'+I(11)+'-'+I(12)+'-'+I(13)+')';
+ calc(bal,15,'Собственный капитал',RUB,(c,i)=>'='+(i?COLS[i-1]+'15':eq)+'+'+R('БДР',c,17),'end');calc(bal,16,'ИТОГО ПАССИВЫ',RUB,c=>'=SUM('+c+'13:'+c+'15)','end');calc(bal,18,'Контроль баланса (активы минус пассивы)',RUB,c=>'='+c+'11-'+c+'16','end',true);
+ const ctrl=add('Контроль','Контрольные соотношения и косвенный денежный поток','Сверьте прибыль, изменение оборотного капитала, денежные потоки и баланс. Нулевое значение контрольной строки должно следовать из независимых формул, а не из константы.');
+ calc(ctrl,6,'Чистая прибыль',RUB,c=>'='+R('БДР',c,17));calc(ctrl,7,'Амортизация',RUB,c=>'='+R('БДР',c,11));calc(ctrl,8,'Прирост дебиторской задолженности',RUB,c=>'='+R('Продажи',c,13)+'-'+R('Продажи',c,10));calc(ctrl,9,'Прирост запасов сырья',RUB,c=>'='+R('Закупки',c,12)+'-'+R('Закупки',c,11));calc(ctrl,10,'Прирост запасов готовой продукции',RUB,c=>'='+R('Производство',c,19)+'-'+R('Производство',c,18));calc(ctrl,11,'Прирост кредиторской задолженности',RUB,c=>'='+R('Закупки',c,17)+'-'+R('Закупки',c,14));calc(ctrl,12,'Операционный поток косвенным методом',RUB,c=>'='+c+'6+'+c+'7-'+c+'8-'+c+'9-'+c+'10+'+c+'11');
+ calc(ctrl,13,'Операционный поток прямым методом',RUB,c=>'='+R('БДДС',c,13));calc(ctrl,14,'Контроль прямого и косвенного потока',RUB,c=>'='+c+'12-'+c+'13','sum',true);calc(ctrl,16,'Контроль баланса',RUB,c=>'='+R('Баланс',c,18),'sum',true);calc(ctrl,17,'Контроль кассового баланса',RUB,c=>'='+R('БДДС',c,28),'sum',true);
+ const weekCols=['C','D','E','F'], cal=add('Календарь','Платежный календарь января: 4 расчетные недели','Доли потоков заданы на листе «Исходные». Поступления и выплаты распределены по четырем расчетным неделям. Новые месячные кредиты доступны в конце четвертой недели. Временный дефицит резерва внутри месяца выявляется отдельно и не включен в месячное финансирование.',weekCols);
+ const allocate=(sh,n,i,w)=>'='+R(sh,'C',n)+'*'+Im(weekCols[i],w)+'/100';
+ calc(cal,6,'Остаток денег на начало периода',RUB,(c,i)=>'='+(i?weekCols[i-1]+'20':R('БДДС','C',6)),'none');
+ calc(cal,8,'Поступления покупателей',RUB,(c,i)=>allocate('БДДС',8,i,41),'none');
+ for(const [n,l,rowN,w] of [[9,'Платежи поставщикам',9,42],[10,'Оплата труда',10,43],[11,'Коммерческие и управленческие платежи',11,44],[12,'Налог',12,45],[13,'Проценты',18,45],[14,'Погашение долга',19,45],[15,'Производственные накладные платежи',14,44],[16,'Капитальные платежи',15,46]])calc(cal,n,l,RUB,(c,i)=>allocate('БДДС',rowN,i,w),'none');
+ calc(cal,17,'Чистый поток до нового финансирования',RUB,c=>'='+c+'8-SUM('+c+'9:'+c+'16)','none');calc(cal,18,'Остаток до нового финансирования',RUB,c=>'='+c+'6+'+c+'17','none');calc(cal,19,'Новые месячные кредиты',RUB,(c,i)=>allocate('БДДС',22,i,47),'none');calc(cal,20,'Остаток после финансирования',RUB,c=>'='+c+'18+'+c+'19','none');calc(cal,21,'Минимальный резерв',RUB,c=>'='+I(23),'none');calc(cal,22,'Дефицит резерва внутри периода',RUB,c=>'=MAX(0,'+c+'21-'+c+'20)','none');
+ for(const rr of cal.rows){if(rr.type!=='calc')continue;const n=rr.n;let f=n===6?'=C6':n===20?'=F20':n===21?'=C21':n===22?'=MAX(C22:F22)':n===18?'=C6+SUM(C17:F17)':'=SUM(C'+n+':F'+n+')';rr.entries.G={formula:f};formulas.set(key(cal.name,'G'+n),f)}
+ row(cal,24,'Сверка с конечным остатком января',RUB,'calc','',{G:'=ROUND(G20-'+R('БДДС','C',26)+',8)'});must.set(key(cal.name,'G24'),formulas.get(key(cal.name,'G24')));
+ if(level==='cima'){
+  const a=add('Отклонения','Гибкий бюджет: анализ отклонений валовой прибыли','Объем, цена продажи, цена материала и тариф труда изменяются. Нормы расхода и трудоемкости постоянны; запасы не переоцениваются. Анализ относится к реализованным единицам, а не фактическому производственному бюджету; положительное отклонение увеличивает валовую прибыль.');
+  calc(a,6,'Плановый объем продаж',UNIT,c=>'='+Im(c,27));calc(a,7,'Фактический объем продаж',UNIT,c=>'='+Im(c,35));calc(a,8,'Плановая цена','руб./ед.',c=>'='+Im(c,28),'none');calc(a,9,'Фактическая цена','руб./ед.',c=>'='+Im(c,36),'none');
+  calc(a,10,'Плановая себестоимость единицы','руб./ед.',c=>'='+R('Производство',c,17),'none');calc(a,11,'Фактическая себестоимость единицы','руб./ед.',c=>'='+I(14)+'*'+Im(c,37)+'+'+I(16)+'*'+Im(c,38)+'+'+I(25),'none');
+  calc(a,13,'Плановая валовая прибыль',RUB,c=>'='+c+'6*('+c+'8-'+c+'10)/1000');calc(a,14,'Валовая прибыль гибкого бюджета',RUB,c=>'='+c+'7*('+c+'8-'+c+'10)/1000');calc(a,15,'Фактическая валовая прибыль',RUB,c=>'='+c+'7*('+c+'9-'+c+'11)/1000');
+  calc(a,17,'Влияние объема',RUB,c=>'='+c+'14-'+c+'13');calc(a,18,'Влияние цены продажи',RUB,c=>'='+c+'7*('+c+'9-'+c+'8)/1000');calc(a,19,'Влияние цены материала',RUB,c=>'='+c+'7*'+I(14)+'*('+I(15)+'-'+Im(c,37)+')/1000');calc(a,20,'Влияние тарифа труда',RUB,c=>'='+c+'7*'+I(16)+'*('+I(17)+'-'+Im(c,38)+')/1000');
+  calc(a,21,'Общее отклонение валовой прибыли',RUB,c=>'='+c+'15-'+c+'13');calc(a,22,'Контроль составляющих отклонения',RUB,c=>'='+c+'21-SUM('+c+'17:'+c+'20)','sum',true);
+ }
+ return reorder({level,seed,code,sheets,inputs:cells,formulas,must});
+}
+
+// G3.1 rearranges rows to place all operating payments before operating cash flow.
+// Numeric logic is unchanged. All local and cross-sheet references are remapped.
+const ROWMAP={'Производство':{15:16,16:15},'БДДС':{6:6,8:8,9:9,10:10,11:12,12:14,13:15,14:11,15:17,16:18,17:20,18:13,19:21,20:22,21:23,22:24,23:25,25:27,26:28,27:29,28:30}};
+function remapId(id){const [sh,c]=id.split('!');return sh+'!'+c.replace(/([C-O])([1-9]\d?)/,(_,a,b)=>a+(ROWMAP[sh]?.[b]??b));}
+function reorder(m){
+ const rewrite=(formula,local)=>formula.replace(/(?:(?:'([^']+)'|([А-ЯЁа-яёA-Za-z_][А-ЯЁа-яёA-Za-z0-9_]*))!)?(\$?[C-O])(\$?)([1-9]\d?)/g,(full,q,u,col,dollar,n)=>{
+  const target=q||u||local,mapped=ROWMAP[target]?.[n]??n;
+  return (q?"'"+q+"'!":u?u+'!':'')+col+dollar+mapped;
+ });
+ const formulas=new Map(),must=new Map();
+ for(const sh of m.sheets){
+  const original=ROWMAP[sh.name];
+  for(const rr of sh.rows){
+   const old=rr.n,nn=original?.[old]??old;
+   if(rr.type==='calc')for(const [col,x] of Object.entries(rr.entries)){x.formula=rewrite(x.formula,sh.name);formulas.set(key(sh.name,col+nn),x.formula);if(m.must.has(key(sh.name,col+old)))must.set(key(sh.name,col+nn),x.formula)}
+   rr.n=nn;
+  }
+  if(sh.name==='БДДС')for(const [n,label] of [[7,'ОПЕРАЦИОННАЯ ДЕЯТЕЛЬНОСТЬ'],[16,'ИНВЕСТИЦИОННАЯ ДЕЯТЕЛЬНОСТЬ'],[19,'ФИНАНСОВАЯ ДЕЯТЕЛЬНОСТЬ И ЛИКВИДНОСТЬ'],[26,'ИТОГИ ДВИЖЕНИЯ ДЕНЕЖНЫХ СРЕДСТВ']])sh.rows.push({n,label,type:'band',entries:{}});
+  sh.rows.sort((a,b)=>a.n-b.n);
+ }
+ m.formulas=formulas;m.must=must;return m;
+}
+
+// Strict local Excel expression parser: never invokes eval, external links, or workbook code.
+const FUN=new Set(['SUM','MIN','MAX','ABS','AVERAGE','ROUND']);
+const addr=/^\$?[C-O]\$?[1-9]\d?$/i;
+function lex(s){
+ s=String(s).trim().toUpperCase().replace(/^=/,'').replaceAll('СУММ','SUM').replaceAll('МИН','MIN').replaceAll('МАКС','MAX').replaceAll('СРЗНАЧ','AVERAGE').replaceAll('ОКРУГЛ','ROUND');
+ if(!s||s.length>900)throw Error('Недопустимая длина формулы');
+ const tok=[];let pos=0;
+ while(pos<s.length){
+  if(/\s/.test(s[pos])){pos++;continue}
+  const m=s.slice(pos).match(/^(?:'[А-ЯЁA-Z0-9_ -]+'!\$?[C-O]\$?[1-9]\d?|[А-ЯЁA-Z_][А-ЯЁA-Z0-9_]*!\$?[C-O]\$?[1-9]\d?|\$?[C-O]\$?[1-9]\d?|\d+(?:\.\d+)?|SUM|MIN|MAX|ABS|AVERAGE|ROUND|[()+*\/,:;\-^%])/u);
+  if(!m)throw Error('Недопустимый элемент формулы');tok.push(m[0]);pos+=m[0].length;if(tok.length>300)throw Error('Слишком сложная формула')
+ }
+ return tok;
+}
+function evalValues(m,forms){
+ const sheetNames=new Map(m.sheets.map(s=>[s.name.toUpperCase(),s.name]));
+ const result=new Map(),deps=new Map(),visiting=new Set();
+ function val(id){
+  if(m.inputs.has(id))return m.inputs.get(id);
+  if(result.has(id)){const x=result.get(id);if(x.error)throw Error(x.error);return x.value}
+  if(!m.formulas.has(id))throw Error('Ссылка вне расчетной модели');
+  if(visiting.has(id))throw Error('Циклическая ссылка');
+  const raw=forms.get(id);if(raw===undefined||raw===null||raw===''){result.set(id,{value:null,error:'Пустая ячейка'});throw Error('Пустая ячейка')}
+  if(typeof raw==='number'){if(!Number.isFinite(raw)||Math.abs(raw)>1e12)throw Error('Недопустимое число');result.set(id,{value:raw,error:null});return raw}
+  visiting.add(id);try{
+   if(!String(raw).startsWith('='))throw Error('Нужно число или формула');
+   const ts=lex(raw),local=id.split('!')[0],references=new Set();let i=0;
+   function reference(t,defaultSheet=local){let sh=defaultSheet,a=t;const bang=t.lastIndexOf('!');if(bang>=0){sh=sheetNames.get(t.slice(0,bang).replace(/^'|'$/g,''));a=t.slice(bang+1)}if(!sh||!addr.test(a))throw Error('Некорректная ссылка');return [sh,a.replaceAll('$','')]}
+   function read(sh,c){const k=key(sh,c);references.add(k);return val(k)}
+   function primary(){
+    const t=ts[i++];if(t==='('){const x=sum();if(ts[i++]!==')')throw Error('Закройте скобку');return x}
+    if(t==='+'||t==='-'){const x=primary();return t==='-'?-x:x}
+    if(/^\d/.test(t||''))return Number(t);
+    if(FUN.has(t)){
+     if(ts[i++]!=='(')throw Error('Нужна скобка');let args=[];
+     const argument=()=>{const x=ts[i],y=ts[i+1];if(y===':'&&(addr.test(x||'')||String(x).includes('!'))){i+=2;const [sh,a]=reference(x),[sh2,b]=reference(ts[i++],sh);if(sh!==sh2)throw Error('Диапазон между листами запрещен');
+       const c1=a.charCodeAt(0),c2=b.charCodeAt(0),r1=+a.slice(1),r2=+b.slice(1);if(c1>c2||r1>r2||(c2-c1+1)*(r2-r1+1)>300)throw Error('Недопустимый диапазон');const z=[];for(let c=c1;c<=c2;c++)for(let r=r1;r<=r2;r++)z.push(read(sh,String.fromCharCode(c)+r));return z}
+       return [sum()]};
+     args.push(...argument());while(ts[i]===','||ts[i]===';'){i++;args.push(...argument())}if(ts[i++]!==')')throw Error('Нужна скобка');
+     if(t==='SUM')return args.reduce((a,b)=>a+b,0);if(t==='MIN')return Math.min(...args);if(t==='MAX')return Math.max(...args);if(t==='AVERAGE')return args.reduce((a,b)=>a+b,0)/args.length;if(t==='ABS'&&args.length===1)return Math.abs(args[0]);if(t==='ROUND'&&args.length===2&&Number.isInteger(args[1])&&Math.abs(args[1])<=8){const a=10**args[1];return Math.sign(args[0])*Math.round(Math.abs(args[0])*a+1e-10)/a}throw Error('Неверные аргументы');
+    }
+    if(addr.test(t||'')||String(t).includes('!')){const [sh,c]=reference(t);return read(sh,c)}
+    throw Error('Неизвестная функция или ссылка');
+   }
+   function postfix(){let x=primary();while(ts[i]==='%'){i++;x/=100}return x}
+   function power(){let x=postfix();while(ts[i]==='^'){i++;x=x**postfix()}return x}
+   function term(){let x=power();while(ts[i]==='*'||ts[i]==='/'){const op=ts[i++],y=power();if(op==='/'&&y===0)throw Error('Деление на ноль');x=op==='*'?x*y:x/y}return x}
+   function sum(){let x=term();while(ts[i]==='+'||ts[i]==='-'){const op=ts[i++],y=term();x=op==='+'?x+y:x-y}return x}
+   const value=sum();if(i!==ts.length||!Number.isFinite(value)||Math.abs(value)>1e12)throw Error('Недопустимый результат');
+   deps.set(id,references);result.set(id,{value,error:null});return value;
+  }catch(e){result.set(id,{value:null,error:e.message});throw e}finally{visiting.delete(id)}
+ }
+ for(const id of m.formulas.keys())try{val(id)}catch{}
+ return {result,deps};
+}
+function diagnoseModel(m,answers){
+ const expected=evalValues(m,m.formulas),main=evalValues(m,answers),altModels=[model(m.level,m.seed,1),model(m.level,m.seed,2)],alts=altModels.map(a=>({expected:evalValues(a,a.formulas),got:evalValues(a,answers)}));
+ const groups=new Map(),criteria=[];
+ for(const [id,form] of m.formulas){
+  const exp=expected.result.get(id)?.value,v=main.result.get(id)?.value;if(exp===null||exp===undefined)throw Error('Внутренняя ошибка модели');
+  const ok=v!==null&&v!==undefined&&Math.abs(v-exp)<=0.00005;
+  const actualDeps=main.deps.get(id)||new Set(),expectedDeps=expected.deps.get(id)||new Set();
+  const sh=id.split('!')[0],otherSheets=new Set([...expectedDeps].map(x=>x.split('!')[0]).filter(x=>x!==sh));
+  const actualSheets=new Set([...actualDeps].map(x=>x.split('!')[0]));
+  const refsOk=m.must.has(id)?[...expectedDeps].every(x=>actualDeps.has(x)):[...otherSheets].every(x=>actualSheets.has(x));
+  const formula=ok&&typeof answers.get(id)==='string'&&answers.get(id).startsWith('=')&&actualDeps.size>0&&refsOk&&alts.every(a=>{const x=a.got.result.get(id)?.value,y=a.expected.result.get(id)?.value;return x!==null&&x!==undefined&&y!==null&&y!==undefined&&Math.abs(x-y)<=0.00005});
+  const points=Number(ok)+Number(formula);criteria.push({id,points,ok,formula});const g=groups.get(sh)||{sheet:sh,score:0,max:0,wrong:[],formula:[]};g.score+=points;g.max+=2;if(!ok)g.wrong.push(id.split('!')[1]);else if(!formula)g.formula.push(id.split('!')[1]);groups.set(sh,g);
+ }
+ return {score:criteria.reduce((n,a)=>n+a.points,0),max:criteria.length*2,groups:[...groups.values()],criteria};
+}
+
+const ENC=new TextEncoder(),DEC=new TextDecoder('utf-8',{fatal:true});
+const MAXZIP=4*1024*1024,MAXENTRY=6*1024*1024,MAXTOTAL=12*1024*1024,MAXFILES=100;
+const err=s=>{throw Error(s)};
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
+function unesc(s){return s.replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos);/gi,(_,v)=>{if(v[0]==='#'){const n=v[1].toLowerCase()==='x'?parseInt(v.slice(2),16):Number(v.slice(1));if(n>0x10ffff||n===0||n>=0xd800&&n<=0xdfff)err('Некорректный символ XML');return String.fromCodePoint(n)}return {amp:'&',lt:'<',gt:'>',quot:'"',apos:"'"}[v.toLowerCase()]})}
+const xml=s=>'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+s;
+const NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main', REL='http://schemas.openxmlformats.org/officeDocument/2006/relationships', PKG='http://schemas.openxmlformats.org/package/2006/relationships';
+const CRC=Array.from({length:256},(_,i)=>{let c=i;for(let j=0;j<8;j++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0});
+function crc32(b){let c=0xffffffff;for(const x of b)c=(c>>>8)^CRC[(c^x)&255];return (c^0xffffffff)>>>0}
+function combine(chunks){let pos=0;const out=new Uint8Array(chunks.reduce((s,c)=>s+c.length,0));for(const c of chunks){out.set(c,pos);pos+=c.length}return out}
+function zip(files){let offset=0;const locals=[],central=[];for(const [name,content] of Object.entries(files)){
+ const n=ENC.encode(name),b=ENC.encode(content),crc=crc32(b),l=new Uint8Array(30),d=new DataView(l.buffer);d.setUint32(0,0x04034b50,true);d.setUint16(4,20,true);d.setUint16(6,0x800,true);d.setUint32(14,crc,true);d.setUint32(18,b.length,true);d.setUint32(22,b.length,true);d.setUint16(26,n.length,true);
+ locals.push(l,n,b);const h=new Uint8Array(46),v=new DataView(h.buffer);v.setUint32(0,0x02014b50,true);v.setUint16(4,20,true);v.setUint16(6,20,true);v.setUint16(8,0x800,true);v.setUint32(16,crc,true);v.setUint32(20,b.length,true);v.setUint32(24,b.length,true);v.setUint16(28,n.length,true);v.setUint32(42,offset,true);central.push(h,n);offset+=l.length+n.length+b.length
+ }const c=combine(central),end=new Uint8Array(22),v=new DataView(end.buffer),count=Object.keys(files).length;v.setUint32(0,0x06054b50,true);v.setUint16(8,count,true);v.setUint16(10,count,true);v.setUint32(12,c.length,true);v.setUint32(16,offset,true);return combine([...locals,c,end])}
+const sCell=(ref,val,style=0)=>'<c r="'+ref+'" s="'+style+'" t="inlineStr"><is><t xml:space="preserve">'+esc(val)+'</t></is></c>';
+const nCell=(ref,val,style)=>'<c r="'+ref+'" s="'+style+'"><v>'+String(val)+'</v></c>';
+function attr(s){const a=Object.create(null);for(const m of s.matchAll(/([\w:.-]+)\s*=\s*("([^"]*)"|'([^']*)')/g)){if(Object.hasOwn(a,m[1]))err('Повтор атрибута XML');a[m[1]]=unesc(m[3]??m[4])}return a}
+function getTags(s,name){const p='(?:[A-Za-z_][\\w.-]*:)?'+name;return Array.from(s.matchAll(new RegExp('<'+p+'(?=[\\s/>])([^>]*?)(?:\\/\\s*>|>([\\s\\S]*?)<\\/'+p+'\\s*>)','g')),m=>({a:attr(m[1]),body:m[2]??''}))}
+function plain(s){return unesc(s.replace(/<[^>]*>/g,''))}
+function tText(s){return getTags(s,'t').map(t=>plain(t.body)).join('')}
+function pathValid(s){return s&&s.length<=200&&!s.includes('\\')&&!s.startsWith('/')&&!s.split('/').some(x=>x==='..'||x==='.'||x==='')&&!/[\x00-\x1f]/.test(s)}
+async function inflate(raw,limit){let stream;try{stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))}catch{err('Не поддерживается сжатие XLSX')};const reader=stream.getReader(),chunks=[];let len=0;try{for(;;){const r=await reader.read();if(r.done)break;len+=r.value.length;if(len>limit){await reader.cancel();err('Размер распакованного файла превышен')}chunks.push(r.value)}}finally{reader.releaseLock()}if(len!==limit)err('Размер XLSX не совпадает');return combine(chunks)}
+async function unzip(bytes){
+ const b=bytes instanceof Uint8Array?bytes:new Uint8Array(bytes);if(b.length<22||b.length>MAXZIP)err('Размер XLSX недопустим');const d=new DataView(b.buffer,b.byteOffset,b.byteLength),u16=i=>d.getUint16(i,true),u32=i=>d.getUint32(i,true);
+ let e=-1;for(let i=b.length-22;i>=Math.max(0,b.length-65557);i--){if(u32(i)===0x06054b50&&i+22+u16(i+20)===b.length){e=i;break}}if(e<0)err('Некорректный ZIP XLSX');
+ const count=u16(e+10),sz=u32(e+12),start=u32(e+16);if(u16(e+4)||u16(e+6)||u16(e+8)!==count||!count||count>MAXFILES||start+sz!==e)err('Недопустимая структура ZIP');
+ let pos=start,total=0;const map=new Map(),spans=[];
+ for(let k=0;k<count;k++){
+  if(pos+46>e||u32(pos)!==0x02014b50)err('Поврежден каталог XLSX');const flags=u16(pos+8),method=u16(pos+10),crc=u32(pos+16),cs=u32(pos+20),us=u32(pos+24),nl=u16(pos+28),xl=u16(pos+30),cl=u16(pos+32),off=u32(pos+42);
+  if(pos+46+nl+xl+cl>e||!nl||flags&1||flags&0x40||![0,8].includes(method)||us>MAXENTRY||cs>MAXZIP||total+us>MAXTOTAL||us>Math.max(1024*1024,cs*200))err('Недопустимое содержимое ZIP');
+  const name=DEC.decode(b.subarray(pos+46,pos+46+nl));pos+=46+nl+xl+cl;
+  if(!pathValid(name)||map.has(name)||/vbaProject|macrosheets|externalLinks|connections\.xml|embeddings\/|activeX\//i.test(name))err('Макросы, внешние связи или недопустимые компоненты не разрешены');
+  if(off+30>start||u32(off)!==0x04034b50||u16(off+8)!==method||u16(off+6)!==flags)err('Поврежден локальный заголовок ZIP');const lnl=u16(off+26),lxl=u16(off+28),from=off+30+lnl+lxl,to=from+cs;
+  if(to>start||from>to||DEC.decode(b.subarray(off+30,off+30+lnl))!==name||spans.some(([s,t])=>off<t&&to>s))err('Повреждена структура ZIP');spans.push([off,to]);
+  if(!(flags&8)&&(u32(off+14)!==crc||u32(off+18)!==cs||u32(off+22)!==us))err('Несовпадение заголовков ZIP');
+  if(method===0&&cs!==us)err('Размер ZIP не совпадает');const raw=b.subarray(from,to),decoded=method===0?raw:await inflate(raw,us);if(crc32(decoded)!==crc)err('Контрольная сумма XLSX не совпадает');total+=us;map.set(name,decoded);
+ }
+ if(pos!==e)err('Поврежден центральный каталог ZIP');return map
+}
+function readXML(map,name){const b=map.get(name);if(!b)err('Отсутствует часть XLSX: '+name);const s=DEC.decode(b);if(/<!DOCTYPE|<!ENTITY|<!\[CDATA\[|<\?xml-stylesheet/i.test(s))err('XML с внешними определениями не разрешен');return s.replace(/<!--[\s\S]*?-->/g,'')}
+function cellValue(c,shared){const f=getTags(c.body,'f'),v=getTags(c.body,'v');if(f.length>1||v.length>1)err('Некорректная ячейка');if(f.length){const type=f[0].a.t;if(type&&type!=='normal'||f[0].a.si||f[0].a.ref)err('Общие, массивные и табличные формулы не поддерживаются. Введите обычную формулу отдельно в каждой ячейке');if(f[0].body.includes('<'))err('Некорректная формула XML');return {formula:plain(f[0].body)}}
+ if(c.a.t==='inlineStr')return {text:tText(c.body)};
+ if(c.a.t==='s'){const i=Number(plain(v[0]?.body??''));if(!Number.isInteger(i)||i<0||i>=shared.length)err('Некорректная строка XLSX');return {text:shared[i]}}
+ if(c.a.t==='str')return {text:plain(v[0]?.body??'')};
+ if(!v.length||!v[0].body.trim())return {};
+ if(c.a.t&&c.a.t!=='n')return {invalid:true};
+ const n=plain(v[0].body).trim();if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(n)||!Number.isFinite(Number(n)))err('Некорректное число XLSX');return {number:Number(n)}
+}
+
+const STYLE=xml('<styleSheet xmlns="'+NS+'"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00;[Red](#,##0.00);&quot;–&quot;"/></numFmts><fonts count="6"><font><sz val="11"/><name val="Calibri"/><color rgb="FF282720"/></font><font><b/><sz val="16"/><name val="Calibri"/><color rgb="FF873C24"/></font><font><b/><sz val="11"/><name val="Calibri"/><color rgb="FFFFFFFF"/></font><font><sz val="11"/><name val="Calibri"/><color rgb="FF244A88"/></font><font><b/><sz val="11"/><name val="Calibri"/><color rgb="FF285C5C"/></font><font><i/><sz val="10"/><name val="Calibri"/><color rgb="FF625B50"/></font></fonts><fills count="7"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF285C5C"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF4EADD"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDCEBF6"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFECEBE7"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFC5E1DC"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top style="thin"><color rgb="FFAA9680"/></top><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="10">'+
+ '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"><alignment vertical="center"/></xf>'+
+ '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"><alignment vertical="center"/></xf>'+
+ '<xf numFmtId="0" fontId="2" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"><alignment vertical="center"/></xf>'+
+ '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"><alignment vertical="center" horizontal="left" wrapText="1"/></xf>'+
+ '<xf numFmtId="164" fontId="3" fillId="3" borderId="0" xfId="0" applyFont="1" applyFill="1" applyNumberFormat="1"><alignment vertical="center" horizontal="right"/></xf>'+
+ '<xf numFmtId="164" fontId="0" fillId="4" borderId="0" xfId="0" applyFill="1" applyNumberFormat="1"><alignment vertical="center" horizontal="right"/></xf>'+
+ '<xf numFmtId="0" fontId="4" fillId="5" borderId="0" xfId="0" applyFont="1" applyFill="1"><alignment vertical="center" horizontal="center" wrapText="1"/></xf>'+
+ '<xf numFmtId="164" fontId="4" fillId="6" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyNumberFormat="1"><alignment vertical="center" horizontal="right"/></xf>'+
+ '<xf numFmtId="0" fontId="5" fillId="0" borderId="0" xfId="0" applyFont="1"><alignment vertical="center" horizontal="left" wrapText="1"/></xf>'+
+ '<xf numFmtId="0" fontId="4" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1"><alignment vertical="center" horizontal="left" wrapText="1"/></xf>'+
+ '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><dxfs count="1"><dxf><font><b/><color rgb="FF9C2525"/></font><fill><patternFill patternType="solid"><fgColor rgb="FFFCE8E6"/><bgColor indexed="64"/></patternFill></fill></dxf></dxfs></styleSheet>');
+function fCell(ref,formula,value,style){return '<c r="'+ref+'" s="'+style+'"><f>'+esc(formula.slice(1))+'</f><v>'+String(value)+'</v></c>'}
+function workbook(m,example=false){
+ const vals=example?evalValues(m,m.formulas).result:null,id=example?'ДЕМОНСТРАЦИЯ '+m.code:m.code;
+ const files={},types=[],rels=[],shTags=[];
+ for(const [i,sh] of m.sheets.entries()){
+  const n=i+1,calendar=sh.name==='Календарь',end=calendar?'G':'O',endCode=end.charCodeAt(0),rows=[],merges=[];
+  const add=(r,content,ht=24)=>rows.push('<row r="'+r+'" ht="'+ht+'" customHeight="1">'+content+'</row>');
+  const merge=(r,a='A',b=end)=>merges.push('<mergeCell ref="'+a+r+':'+b+r+'"/>');
+  add(1,sCell('A1',sh.title,1),30);merge(1,'A',calendar?'G':'H');
+  add(2,sCell('A2','Код варианта',3)+sCell('C2',id,2)+(calendar?'':sCell('H2','2026 · Условные учебные данные',8)),24);merges.push('<mergeCell ref="A2:B2"/>','<mergeCell ref="C2:F2"/>');if(!calendar)merges.push('<mergeCell ref="H2:O2"/>');
+  add(3,sCell('A3',sh.note,8),50);merge(3,'A',calendar?'G':'H');
+  add(4,sCell('A4','Кремовые ячейки: исходные данные. Голубые и бирюзовые: формулы. Не изменяйте подписи, исходные данные, код и имена листов.',8),30);merge(4,'A',calendar?'G':'H');
+  let header=sCell('A5','Статья бюджета / показатель',6)+sCell('B5','Ед. изм.',6);
+  const labels=calendar?['1–7 янв','8–14 янв','15–21 янв','22–31 янв','Январь']:MONTHS.concat('2026');
+  const columns=calendar?['C','D','E','F','G']:COLS.concat('O');
+  for(const [i,c] of columns.entries())header+=sCell(c+'5',labels[i],6);
+  add(5,header,30);
+  for(const rr of sh.rows.slice().sort((a,b)=>a.n-b.n)){
+   const r=rr.n;if(rr.type==='band'){add(r,sCell('A'+r,rr.label,2)+columns.map(c=>'<c r="'+c+r+'" s="2"/>').join(''),23);merge(r);continue}
+   let text=sCell('A'+r,rr.label,/Контроль|ИТОГО|прибыль|денежный поток|Всего|Чистый/i.test(rr.label)?9:3)+sCell('B'+r,rr.unit,3);
+   for(const [c,x] of Object.entries(rr.entries)){
+    const cell=c+r;const st=c==='O'||calendar&&c==='G'?7:5;
+    text+=rr.type==='input'?nCell(cell,x.value,4):example?fCell(cell,x.formula,vals.get(key(sh.name,cell)).value,st):'<c r="'+cell+'" s="'+st+'"/>';
+   }
+   add(r,text,rr.label.length>45?32:24);
+  }
+  if(sh.name==='Исходные'){
+   const instructions=['Начните с листов «Продажи», «Производство» и «Закупки». Используйте ссылки на исходные данные, затем постройте БДР, БДДС, баланс и контроль.','Месячные обороты и прибыль суммируются в годовом столбце; начальные и конечные остатки относятся к началу и концу года соответственно.','Календарь января: четыре расчетных периода 1–7, 8–14, 15–21 и 22–31. Выявите внутри месяца максимальный дефицит резерва; годовой БДДС при этом не меняется.','Для расчетных ячеек используйте ссылки между листами, обычные арифметические операции, SUM, MIN, MAX, ABS, AVERAGE, ROUND. Формулы можно протягивать вправо. При проверке исходные данные изменяются автоматически.'];
+   for(const [i,msg] of instructions.entries()){add(49+i,sCell('A'+(49+i),msg,8),28);merge(49+i)}
+   add(54,sCell('A54','© Александр Кудряшов. Для индивидуального учебного использования.',8),24);merge(54,'A','H');add(55,sCell('A55','Распространение, перепубликация и коммерческое использование без разрешения правообладателя запрещены, кроме случаев, предусмотренных законом.',8),32);merge(55,'A','H');
+  }
+  const cond=sh.rows.filter(r=>r.type==='calc'&&/Контроль|Сверка/.test(r.label)).map((rr,j)=>'<conditionalFormatting sqref="'+Object.keys(rr.entries).map(c=>c+rr.n).join(' ')+'"><cfRule type="expression" dxfId="0" priority="'+(j+1)+'"><formula>ABS('+Object.keys(rr.entries)[0]+rr.n+')&gt;0.00005</formula></cfRule></conditionalFormatting>').join('');
+  files['xl/worksheets/sheet'+n+'.xml']=xml('<worksheet xmlns="'+NS+'"><sheetViews><sheetView showGridLines="0" workbookViewId="0" zoomScale="85"><pane xSplit="2" ySplit="5" topLeftCell="C6" activePane="bottomRight" state="frozen"/><selection pane="bottomRight" activeCell="C6" sqref="C6"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="24"/><cols><col min="1" max="1" width="48" customWidth="1"/><col min="2" max="2" width="14" customWidth="1"/><col min="3" max="'+(endCode-64)+'" width="15" customWidth="1"/></cols><sheetData>'+rows.join('')+'</sheetData><mergeCells count="'+merges.length+'">'+merges.join('')+'</mergeCells>'+cond+'<pageMargins left="0.25" right="0.25" top="0.4" bottom="0.4" header="0.15" footer="0.15"/><pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>');
+  types.push('<Override PartName="/xl/worksheets/sheet'+n+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>');rels.push('<Relationship Id="rId'+n+'" Type="'+REL+'/worksheet" Target="worksheets/sheet'+n+'.xml"/>');shTags.push('<sheet name="'+esc(sh.name)+'" sheetId="'+n+'" r:id="rId'+n+'"/>');
+ }
+ files['[Content_Types].xml']=xml('<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+types.join('')+'</Types>');
+ files['_rels/.rels']=xml('<Relationships xmlns="'+PKG+'"><Relationship Id="rId1" Type="'+REL+'/officeDocument" Target="xl/workbook.xml"/></Relationships>');
+ files['xl/workbook.xml']=xml('<workbook xmlns="'+NS+'" xmlns:r="'+REL+'"><sheets>'+shTags.join('')+'</sheets><calcPr calcMode="auto" fullCalcOnLoad="1" forceFullCalc="1"/></workbook>');
+ files['xl/_rels/workbook.xml.rels']=xml('<Relationships xmlns="'+PKG+'">'+rels.join('')+'<Relationship Id="rId'+(m.sheets.length+1)+'" Type="'+REL+'/styles" Target="styles.xml"/></Relationships>');files['xl/styles.xml']=STYLE;
+ return zip(files);
+}
+function sharedShift(formula,from,to){
+ const [a,b]=[from,to].map(v=>[v.charCodeAt(0),+v.slice(1)]);const dc=b[0]-a[0],dr=b[1]-a[1];
+ return String(formula).replace(/(?:'[^']+'!|[А-Яа-яЁёA-Za-z_][А-Яа-яЁёA-Za-z0-9_]*!)?(\$?)([C-O])(\$?)([1-9]\d?)/g,(m,x,c,y,r)=>{
+  const prefix=m.slice(0,m.length-(x+c+y+r).length),cc=c.charCodeAt(0)+(x?0:dc),rr=+r+(y?0:dr);if(cc<67||cc>79||rr<1||rr>99)throw Error('Недопустимая общая формула');return prefix+x+String.fromCharCode(cc)+y+rr;
+ });
+}
+async function parseG3(bytes,m){
+ const map=await unzip(bytes),ct=readXML(map,'[Content_Types].xml');if(/macroEnabled|vbaProject|externalLink|oleObject/i.test(ct))err('Макросы и внешние связи не разрешены');
+ for(const name of map.keys())if(name.endsWith('.rels'))for(const t of getTags(readXML(map,name),'Relationship'))if(String(t.a.TargetMode).toLowerCase()==='external'||/externalLink|vbaProject|oleObject/i.test(t.a.Type||''))err('Внешние связи и макросы не разрешены');
+ const wb=readXML(map,'xl/workbook.xml'),sheets=getTags(wb,'sheet'),links=getTags(readXML(map,'xl/_rels/workbook.xml.rels'),'Relationship');
+ if(sheets.length!==m.sheets.length||sheets.some((s,i)=>s.a.name!==m.sheets[i].name||s.a.state&&s.a.state!=='visible'))err('Имена или количество листов изменены');
+ const shared=map.has('xl/sharedStrings.xml')?getTags(readXML(map,'xl/sharedStrings.xml'),'si').map(x=>tText(x.body)):[];
+ const answers=new Map();
+ for(const [i,sh] of m.sheets.entries()){
+  const link=links.find(r=>r.a.Id===sheets[i].a['r:id']&&r.a.Type?.endsWith('/worksheet'));if(!link)err('Лист отсутствует');const path=String(link.a.Target||'').replace(/^\//,'');const file=path.startsWith('xl/')?path:'xl/'+path;if(!pathValid(file)||!/^xl\/worksheets\/[^/]+\.xml$/.test(file))err('Недопустимый путь листа');
+  const sheet=readXML(map,file);if(/<(?:[A-Za-z_][\w.-]*:)?(?:externalLink|oleObject|drawing|controls)\b/i.test(sheet))err('Внешние объекты не разрешены');
+  const cells=new Map(),masters=new Map(),pending=[],edit=new Set([...m.formulas.keys()].filter(x=>x.startsWith(sh.name+'!')).map(x=>x.split('!')[1]));
+  for(const c of getTags(sheet,'c')){
+   const a=c.a.r;if(!/^[A-O][1-9]\d{0,2}$/.test(a)||cells.has(a)||cells.size>3000)err('Некорректная координата');
+   const f=getTags(c.body,'f');if(f.length>1)err('Некорректная формула');
+   if(f[0]?.a.t==='shared'){if(!edit.has(a)||!/^[0-9]{1,6}$/.test(f[0].a.si||''))err('Некорректная общая формула');const si=f[0].a.si,body=plain(f[0].body).trim();if(body){if(masters.has(si)||f[0].body.includes('<'))err('Некорректная общая формула');masters.set(si,{a,body})}pending.push({a,si,body});cells.set(a,{formula:''});}
+   else cells.set(a,cellValue(c,shared));
+  }
+  for(const sub of pending){const t=masters.get(sub.si);if(!t)err('Не найдена общая формула');cells.set(sub.a,{formula:sub.body||sharedShift(t.body,t.a,sub.a)})}
+  if(cells.get('C2')?.text!==m.code)err('Код варианта не совпадает');
+  const labels=sh.name==='Календарь'?['1–7 янв','8–14 янв','15–21 янв','22–31 янв','Январь']:MONTHS.concat('2026');
+  for(const [j,t] of labels.entries())if(cells.get(String.fromCharCode(67+j)+'5')?.text!==t)err('Изменены заголовки периодов');
+  for(const rr of sh.rows){if(cells.get('A'+rr.n)?.text!==rr.label)err('Изменены подписи: '+sh.name);if(rr.type==='band')continue;if(cells.get('B'+rr.n)?.text!==rr.unit)err('Изменены единицы: '+sh.name);
+   for(const [c,x] of Object.entries(rr.entries)){const id=key(sh.name,c+rr.n),v=cells.get(c+rr.n);
+    if(rr.type==='input'){if(v?.formula!==undefined||v?.number!==x.value)err('Изменены исходные данные: '+id)}
+    else if(v?.formula!==undefined){if(v.formula.length>900)err('Слишком длинная формула');answers.set(id,'='+v.formula)}
+    else if(v?.number!==undefined){if(Math.abs(v.number)>1e12)err('Недопустимое число');answers.set(id,v.number)}
+    else if(v&&Object.keys(v).length)err('В расчетной ячейке допустимо число или формула');
+   }
+  }
+  for(const [a,c] of cells)if(c.formula!==undefined&&!edit.has(a))err('Формулы вне расчетных ячеек не разрешены');
+ }
+ return answers;
+}
+async function diagnoseG3(m,bytes){try{return {ok:true,...diagnoseModel(m,await parseG3(bytes,m))}}catch(e){return {ok:false,message:'Книга не принята. Проверьте код, имена листов, исходные данные, заголовки и формулы. '+String(e.message).slice(0,180)}}}
+
+function init(d){
+ const $=id=>d.getElementById(id),level=$('level'),file=$('file'),out=$('result');let current=null,revision=0,busy=false;
+ const status=x=>{$('status').textContent=x};
+ const DEMO_SEED=0xD3E10031;
+ const route=()=>{$('return-course').href=level.value==='cima'?'/courses/budgeting-control/':'/courses/financial-planning/'};
+ const show=m=>{current=m;revision++;busy=false;file.value='';$('select').disabled=false;$('download').disabled=false;level.value=m.level;route();$('variant-title').textContent=m.level==='cima'?'CIMA P1 · комплексный бюджет и отклонения':'КФПиБ · комплексный годовой бюджет';$('variant-code').textContent=m.code;$('scope').textContent=m.sheets.length+' взаимосвязанных листов, '+m.formulas.size+' расчетных ячеек; формулы можно протягивать вправо.';$('variant').hidden=false;out.hidden=true;out.replaceChildren();status('Индивидуальный вариант подготовлен локально.');};
+ try{const l=new URLSearchParams(location.search).get('level');if(['kf','cima'].includes(l))level.value=l}catch{}route();
+ level.addEventListener('change',route);
+ $('create').addEventListener('click',()=>{try{let seed=crypto.getRandomValues(new Uint32Array(1))[0];if(seed===DEMO_SEED)seed=(seed+1)>>>0;show(model(level.value,seed))}catch{status('Не удалось сформировать вариант.')}});
+ $('resume').addEventListener('click',()=>{const m=$('resume-code').value.trim().toUpperCase().match(/^G31-(KF|CIMA)-([0-9A-F]{8})$/);if(!m||(parseInt(m[2],16)>>>0)===DEMO_SEED){status('Неверный код. Используйте персональный код G31 целиком.');return}show(model(m[1].toLowerCase(),parseInt(m[2],16)>>>0));$('resume-code').value=''});
+ $('download').addEventListener('click',()=>{if(!current||busy)return;try{const data=workbook(current),url=URL.createObjectURL(new Blob([data],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));const a=d.createElement('a');a.href=url;a.download='Бюджет-'+current.code+'.xlsx';d.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);status('Книга создана. Откройте ее в Excel.')}catch{status('Не удалось создать XLSX.')}});
+ $('demo').addEventListener('click',()=>{try{const data=workbook(model(level.value,DEMO_SEED),true),url=URL.createObjectURL(new Blob([data],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));const a=d.createElement('a');a.href=url;a.download='Демонстрационный-бюджет-'+level.value.toUpperCase()+'.xlsx';d.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);status('Демонстрационный пример создан; не используйте его как свою работу.')}catch{status('Не удалось создать демонстрационный XLSX.')}});
+ $('select').addEventListener('click',()=>{if(current&&!busy)file.click()});
+ file.addEventListener('change',async()=>{let f=file.files?.[0];file.value='';if(!current||busy||!f)return;if(f.size>4*1024*1024||!/\.xlsx$/i.test(f.name)){status('Выберите XLSX размером до 4 МБ.');return}const rv=revision,m=current;busy=true;out.hidden=true;out.replaceChildren();$('select').disabled=true;$('download').disabled=true;let bytes;
+ try{status('Проверка на устройстве…');bytes=await f.arrayBuffer();f=null;const g=await diagnoseG3(m,bytes);if(rv!==revision)return;if(!g.ok){status(g.message);return}
+  const h=d.createElement('h2');h.textContent='Результат самопроверки: '+g.score+' из '+g.max;out.appendChild(h);const note=d.createElement('p');note.textContent='Один балл за верный результат, второй за рабочую формулу с подходящими связями между листами и при измененных данных. Для контрольных равенств требуется ссылка на проверяемые показатели.';out.appendChild(note);
+  for(const gr of g.groups){const details=d.createElement('details'),summary=d.createElement('summary');summary.textContent=gr.sheet+' — '+gr.score+' / '+gr.max;details.appendChild(summary);const p=d.createElement('p');p.textContent=(gr.wrong.length?'Исправить расчет: '+gr.wrong.join(', ')+'. ':'')+(gr.formula.length?'Результат верен, формула не прошла проверку: '+gr.formula.join(', ')+'.':'')||'Все расчеты листа верны.';details.appendChild(p);out.appendChild(details)}
+  out.hidden=false;status('Проверка завершена. Ничего не отправлено.');
+ }catch{if(rv===revision)status('Не удалось прочитать книгу.')}finally{if(bytes)new Uint8Array(bytes).fill(0);f=null;if(rv===revision){busy=false;$('select').disabled=false;$('download').disabled=false}}});
+ $('clear').addEventListener('click',()=>{revision++;current=null;busy=false;file.value='';out.hidden=true;out.replaceChildren();$('variant').hidden=true;$('select').disabled=false;$('download').disabled=false;status('Состояние страницы очищено. Сохраненные файлы остаются на устройстве.')});
+ const btn=$('back-top');const showTop=()=>btn.hidden=window.scrollY<320;window.addEventListener('scroll',showTop,{passive:true});showTop();btn.addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+}
+if(typeof document!=='undefined')init(document);
+return {model,evalValues,diagnoseModel,workbook,parseG3,diagnoseG3,sharedShift};
+
+})();
+</script></body></html>
