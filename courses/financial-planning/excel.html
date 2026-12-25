@@ -1,12 +1,23 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'sha256-RfZdymLLQWoUP4EdTgcCED+363TV+Xs1xTNQfNyEaO4='; style-src 'sha256-R/DY9E3ClgqAT4EWx+OO/940QR8hFRlE9BKS6REbDgE='; img-src data:; media-src 'none'; font-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2211%22%20fill%3D%22%23285c5c%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%2211%22%20width%3D%2242%22%20height%3D%2242%22%20rx%3D%223%22%20fill%3D%22%23f7f4ed%22%2F%3E%3Cpath%20d%3D%22M25%2011v42M39%2011v42M11%2025h42M11%2039h42%22%20stroke%3D%22%23285c5c%22%20stroke-width%3D%223%22%2F%3E%3C%2Fsvg%3E" type="image/svg+xml"><title>КФПиБ · CIMA — гостевая Excel-практика на устройстве</title><style>:root{--paper:#f7f4ed;--ink:#282720;--quiet:#625b50;--tan:#ece3d5;--rust:#873c24;--line:#9b8876;--white:#fffdf8;--good:#285c5c;color-scheme:light}
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'sha256-gFSC3dmE0NDVYrubaB4nTiRwK5taY73h1vqOw+PsxUI='; style-src 'sha256-rl9AnhEfmfUisu4exWHx3F7/p9xYy4H84PQAJTyHM5U='; img-src data:; media-src 'none'; font-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2211%22%20fill%3D%22%23285c5c%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%2211%22%20width%3D%2242%22%20height%3D%2242%22%20rx%3D%223%22%20fill%3D%22%23f7f4ed%22%2F%3E%3Cpath%20d%3D%22M25%2011v42M39%2011v42M11%2025h42M11%2039h42%22%20stroke%3D%22%23285c5c%22%20stroke-width%3D%223%22%2F%3E%3C%2Fsvg%3E" type="image/svg+xml"><title>КФПиБ · CIMA — гостевая Excel-практика на устройстве</title><style>:root{--paper:#f7f4ed;--ink:#282720;--quiet:#625b50;--tan:#ece3d5;--rust:#873c24;--line:#9b8876;--white:#fffdf8;--good:#285c5c;color-scheme:light}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}main{max-width:780px;margin:auto;padding:22px 16px 12px}header{border-bottom:1px solid var(--line);padding:8px 0 20px;margin:0 0 18px}h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.2;color:var(--ink)}h1{font-size:clamp(30px,5vw,45px);margin:6px 0 14px}h2{font-size:clamp(23px,4vw,29px);margin:0 0 12px}h3{margin:8px 0;font-size:18px}.kicker{font-weight:730;text-transform:uppercase;font-size:.82rem;letter-spacing:.04em;color:var(--rust)}p{margin:8px 0 14px}.privacy,.panel{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:clamp(16px,4vw,24px);margin:16px 0;min-width:0}.privacy{border-left:4px solid var(--good);background:#eef3ee}.privacy li+li{margin-top:7px}.quiet{font-size:.9rem;color:var(--quiet)}ul,ol{padding-left:22px;margin:8px 0 16px}li+li{margin-top:5px}label{display:block;font-weight:650;margin-bottom:5px}select,input{display:block;width:100%;min-width:0;margin:6px 0 14px;border:1px solid var(--line);padding:12px;color:var(--ink);background:var(--white);border-radius:5px;font:inherit;min-height:48px}input[readonly]{font-family:monospace;font-weight:700;background:var(--tan)}button{display:inline-flex;justify-content:center;align-items:center;min-height:46px;margin:5px 0;padding:8px 14px;background:var(--white);border:1px solid var(--rust);color:var(--rust);font:inherit;font-weight:650;border-radius:5px;cursor:pointer;text-align:center;max-width:100%;overflow-wrap:anywhere}.primary{background:var(--rust);color:white}.clear{margin-top:20px}button:disabled{opacity:.65;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--good);outline-offset:2px}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px}.resume{border-top:1px solid var(--line);margin-top:20px;padding-top:12px}.next{margin-top:25px}#status{padding:14px;border-left:4px solid var(--good);background:#e8f1ef;min-height:3rem}#result{padding:16px;margin:16px 0;background:#eef3ee;border:1px solid #859e93;border-radius:6px;overflow-wrap:anywhere}#result strong{display:block}[hidden]{display:none!important}footer{border-top:1px solid var(--line);padding:15px 0;margin-top:24px;font-size:.85rem;color:var(--quiet)}@media(max-width:500px){.grid{grid-template-columns:1fr;gap:0}button{width:100%}}
+#return-course{display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;border:1px solid var(--rust);border-radius:6px;color:var(--rust);font-weight:650;text-decoration:none;background:var(--white)}#return-course:hover{text-decoration:underline}#return-course:focus-visible,#back-top:focus-visible{outline:3px solid var(--good);outline-offset:2px}#back-top{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:20;display:inline-flex;width:46px;min-height:46px;padding:0;margin:0;border-radius:50%;background:var(--rust);color:#fff;font-size:25px;line-height:1;box-shadow:0 2px 8px #28272035}
 </style></head>
-<body><main><nav><a id="return-course" href="/courses/financial-planning/?level=kf&amp;module=1">← К учебному курсу</a></nav><header><p class="kicker">Гостевая практика · без регистрации</p><h1>Расчетные задачи в Excel</h1><p>Индивидуальная заготовка и проверка формул на вашем устройстве. Выберите любой из 16 модулей, выполните расчет в Excel и проверьте себя.</p></header>
+<body><main id="top"><nav><a id="return-course" href="/courses/financial-planning/?level=kf&amp;module=1">← К учебному курсу</a></nav><header><p class="kicker">Гостевая практика · без регистрации</p><h1>Расчетные задачи в Excel</h1><p>Индивидуальная заготовка и проверка формул на вашем устройстве. Выберите любой из 16 модулей, выполните расчет в Excel и проверьте себя.</p></header>
 <section class="privacy"><h2>Работа без передачи данных</h2><ul><li>Этот HTML-файл работает автономно. Нет входа, отправки данных, серверного журнала, аналитики или сетевого подключения.</li><li>Готовый XLSX выбирается только для чтения на вашем устройстве. Имя файла, автор, свойства документа и примечания не выводятся и не сохраняются этой страницей.</li><li>Никакие ФИО, e-mail и другие личные сведения не требуются. Результат служит только для самопроверки, не является университетской оценкой и не дает сертификат.</li><li>Код варианта содержит только выбранный уровень, номер модуля и случайное число. Скопируйте его вручную, если хотите вернуться позже. После закрытия страницы состояние не хранится.</li></ul><p class="quiet">Скачанная Excel-книга и код, который вы сами сохранили, остаются у вас. Если ваш Excel настроен на синхронизацию с облаком, выберите локальное сохранение отдельно.</p></section>
 <section class="panel"><h2>1. Создать вариант</h2><div class="grid"><label for="level">Уровень<select id="level"><option value="kf">КФПиБ — бакалавриат</option><option value="cima">CIMA P1 — бюджетирование и бюджетный контроль</option></select></label><label for="module">Модуль<select id="module"></select></label></div><button id="new-attempt" type="button" class="primary">Получить новую заготовку</button><div class="resume"><h3>Продолжить сохраненный вариант</h3><label for="resume-code">Код предыдущего варианта</label><input id="resume-code" type="text" maxlength="19" placeholder="G2-KF-1-XXXXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="resume" type="button">Восстановить вариант</button></div></section>
 <section id="variant" class="panel" hidden><h2 id="question-title"></h2><p id="question-prompt"></p><label for="attempt-code">Код варианта — можете скопировать вручную</label><input id="attempt-code" type="text" readonly spellcheck="false" autocomplete="off"><h2>2. Скачать и выполнить в Excel</h2><ol><li>Скачайте настоящий файл XLSX.</li><li>Откройте его в установленном Microsoft Excel. Введите формулы в голубые ячейки, не меняйте кремовые исходные данные, подписи и название листа. Поддерживаются арифметические действия, СУММ, МИН, МАКС, ABS, СРЗНАЧ, ОКРУГЛ.</li><li>Сохраните как XLSX на устройстве. Время не ограничено.</li></ol><button id="download" type="button" class="primary" disabled>Скачать заготовку XLSX</button><h2 class="next">3. Проверить на устройстве</h2><p>Книга не загружается никуда. Выберите готовый локальный файл до 2 МБ. Проверка не запускает формулы Excel как программы и не исполняет макросы.</p><input id="local-file" type="file" hidden accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"><button id="select-file" type="button" class="primary" disabled>Выбрать XLSX для локальной проверки</button><div id="result" role="region" aria-label="Диагностический результат" hidden></div><button id="clear" type="button" class="clear">Очистить вариант и результат</button></section>
-<p id="status" role="status" aria-live="polite">Готово к автономной работе. Выберите уровень и модуль.</p><footer>Авторская учебная практика · Локальный пример, не официальный экзамен</footer><noscript>Для расчетных задач требуется JavaScript. Разрешите его только в этом сохраненном автономном файле.</noscript></main><script>(()=>{
+<p id="status" role="status" aria-live="polite">Готово к автономной работе. Выберите уровень и модуль.</p><footer>Авторская учебная практика · Локальный пример, не официальный экзамен</footer><button id="back-top" type="button" aria-label="Наверх" title="Наверх" hidden>↑</button><noscript>Для расчетных задач требуется JavaScript. Разрешите его только в этом сохраненном автономном файле.</noscript></main><script>(()=>{
+function ruEditorial(value){return typeof value==='string'?value
+ .replaceAll('Жесткий и гибкий бюджет: разложение общего отклонения','Жесткий и гибкий бюджет: факторный анализ общего отклонения')
+ .replaceAll('Контроль факторного разложения','Контроль факторного анализа')
+ .replaceAll('Контроль разложения отклонений материала','Контроль составляющих отклонений по материалам')
+ .replaceAll('Контроль разложения отклонений труда','Контроль составляющих отклонений по труду')
+ .replaceAll('Контроль разложения','Контроль составляющих отклонения')
+ .replaceAll('Разложите общее отклонение на влияние объема, изменение удельных переменных затрат при фактическом выпуске и изменение постоянных затрат.','Определите влияние трех факторов на общее отклонение: объема выпуска, изменения удельных переменных затрат при фактическом выпуске и изменения постоянных затрат.')
+ .replaceAll('факторное разложение прибыли','факторный анализ прибыли')
+ .replaceAll('формулы разложения нормативных отклонений','формулы анализа составляющих нормативных отклонений'):value;}
+
 const round2=x=>Math.round((x+Number.EPSILON)*100)/100;
 function rng(seed){let s=seed>>>0;return (a,b,step=1)=>{s=(1664525*s+1013904223)>>>0;return a+Math.floor(s/4294967296*(Math.floor((b-a)/step)+1))*step;}}
 // A constrained spreadsheet engine shared by browser and server. No eval, external links,
@@ -326,6 +337,7 @@ function verticalV2(module,level,seed){
  q.checkRefs=checks[level+'-'+module]||{};q.points=Object.keys(q.sheetKeys).length*2;return q;
 }
 function generateVerticalV2(q,code){
+ const sCell=(ref,val,style=0)=>legacySCell(ref,ruEditorial(val),style);
  const data=rowsOf(q),by=new Map(data.map(x=>[+x.cell.slice(1),x])),last=Math.max(...by.keys()),bottom=Math.max(last,12);
  const rs=[];
  for(let n=1;n<=bottom;n++){
@@ -529,7 +541,8 @@ function zip(files){let offset=0;const locals=[],central=[];for(const [name,cont
  }const c=combine(central),end=new Uint8Array(22),v=new DataView(end.buffer),count=Object.keys(files).length;v.setUint32(0,0x06054b50,true);v.setUint16(8,count,true);v.setUint16(10,count,true);v.setUint32(12,c.length,true);v.setUint32(16,offset,true);return combine([...locals,c,end])}
 function rowsOf(q){if(!q||!Array.isArray(q.sheet)||q.sheet.length<1||q.sheet.length>100)err('Неверное задание');const seen=new Set();for(const r of q.sheet){if(!/^B(?:[2-9]|[1-9]\d{1,2})$/.test(r.cell)||seen.has(r.cell)||!r.editable&&!Number.isFinite(r.value))err('Неверная структура задания');seen.add(r.cell)}return q.sheet}
 function idOf(q){return String(q.id??'')}
-const sCell=(ref,val,style=0)=>'<c r="'+ref+'" s="'+style+'" t="inlineStr"><is><t xml:space="preserve">'+esc(val)+'</t></is></c>';
+const legacySCell=(ref,val,style=0)=>'<c r="'+ref+'" s="'+style+'" t="inlineStr"><is><t xml:space="preserve">'+esc(val)+'</t></is></c>';
+const sCell=legacySCell;
 const nCell=(ref,val,style)=>'<c r="'+ref+'" s="'+style+'"><v>'+String(val)+'</v></c>';
 function generateWorkbook(q,attemptId){
  const rows=rowsOf(q);if(typeof attemptId!=='string'||!attemptId||attemptId.length>500)err('Нет идентификатора попытки');
@@ -601,7 +614,7 @@ async function parseWorkbook(bytes,q,attemptId){
  if(q.layout==='vertical-v2'?cells.get('E1')?.text!==String(attemptId):cells.get('E1')?.text!=='ATTEMPT:'+String(attemptId)||cells.get('E2')?.text!=='QUESTION:'+idOf(q))err('Файл относится к другой попытке или заданию');
  const answers=Object.create(null),edits=new Set(expected.filter(r=>r.editable).map(r=>r.cell));
  for(const [ref,c] of cells)if(c.formula!==undefined&&!edits.has(ref))err('Формула вне расчетной ячейки '+ref);
- for(const r of expected){const n=r.cell.slice(1),a=cells.get('A'+n),unit=cells.get('C'+n),c=cells.get(r.cell);if(a?.text!==String(r.label??'')||unit?.text!==String(r.unit??''))err('Изменены подписи, единицы или координаты '+r.cell);if(!r.editable){if(c?.formula!==undefined||c?.number!==r.value)err('Изменены исходные данные '+r.cell);continue}
+ for(const r of expected){const n=r.cell.slice(1),a=cells.get('A'+n),unit=cells.get('C'+n),c=cells.get(r.cell);if((a?.text!==String(r.label??'')&&!(q.layout==='vertical-v2'&&!q.lang&&a?.text===ruEditorial(String(r.label??''))))||unit?.text!==String(r.unit??''))err('Изменены подписи, единицы или координаты '+r.cell);if(!r.editable){if(c?.formula!==undefined||c?.number!==r.value)err('Изменены исходные данные '+r.cell);continue}
  if(!c||Object.keys(c).length===0)continue;
  if(c.formula!==undefined)answers[r.cell]=normFormula(c.formula);
  else if(c.number!==undefined){if(Math.abs(c.number)>1e12)err('Недопустимое число '+r.cell);answers[r.cell]=c.number}
@@ -658,14 +671,14 @@ function init(d){
     module.replaceChildren();
     for(let i=1;i<=8;i++){
       const opt=d.createElement('option');opt.value=String(i);
-      opt.textContent='Модуль '+i+'. '+(i===1&&level.value==='kf'?calendarModel(1).title:verticalV2(i,level.value,1).title);
+      opt.textContent='Модуль '+i+'. '+ruEditorial(i===1&&level.value==='kf'?calendarModel(1).title:verticalV2(i,level.value,1).title);
       module.appendChild(opt);
     }
     module.value=String(selected);setReturnLink();
   }
   function activate(v){
     current=v;revision++;busy=false;level.value=v.level;modules();module.value=String(v.module);setReturnLink();
-    code.value=v.code;existingCode.value='';title.textContent=v.q.title;prompt.textContent=v.q.prompt;
+    code.value=v.code;existingCode.value='';title.textContent=ruEditorial(v.q.title);prompt.textContent=ruEditorial(v.q.prompt);
     input.value='';clearResult();model.hidden=false;
     $('download').disabled=false;$('select-file').disabled=false;
     status('Вариант подготовлен на вашем устройстве.');
@@ -710,7 +723,7 @@ function init(d){
       const note=d.createElement('p');note.textContent='Один балл за правильное значение, второй — за формулу, которая работает и при других исходных данных. Это самопроверка, не университетская оценка.';
       const rows=d.createElement('ul');for(const c of g.criteria){
         const item=d.createElement('li'),strong=d.createElement('strong');
-        strong.textContent=c.label+': '+c.points+'/'+c.max;
+        strong.textContent=ruEditorial(c.label)+': '+c.points+'/'+c.max;
         item.appendChild(strong);item.appendChild(d.createTextNode('. '+c.status));rows.appendChild(item);
       }
       out.append(heading,note,rows);out.hidden=false;status('Локальная проверка завершена. Ничего не отправлено.');
@@ -719,7 +732,15 @@ function init(d){
   });
   try {const args=new URLSearchParams(location.search),l=args.get('level'),n=Number(args.get('module'));if(l==='kf'||l==='cima')level.value=l;modules();if(n>=1&&n<=8)module.value=String(n);setReturnLink();}catch{modules();}
 }
-if(typeof document!=='undefined')init(document);
+if(typeof document!=='undefined'){
+ init(document);
+ const topButton=document.getElementById('back-top');
+ if(topButton&&typeof window!=='undefined'){
+  const showTop=()=>{topButton.hidden=window.scrollY<320};
+  window.addEventListener('scroll',showTop,{passive:true});showTop();
+  topButton.addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+ }
+}
 // This return value is used by local automated tests, not assigned to a browser global.
 return Object.freeze({codeFor,fromCode,prepare,template,diagnose});
 

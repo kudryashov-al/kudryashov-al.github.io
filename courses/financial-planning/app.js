@@ -193,3 +193,39 @@ const nav=document.createElement('nav');nav.className='breadcrumbs';nav.setAttri
 const parts=[['Главная','/'],['Все курсы','/courses/']];const title=app.querySelector('h1')?.textContent?.trim();if(title&&title!==label)parts.push([label,'/courses/'+course+'/'],[title,null]);else parts.push([label,null]);
 for(const [i,[name,href]] of parts.entries()){if(i){const sep=document.createElement('span');sep.className='crumb-sep';sep.setAttribute('aria-hidden','true');sep.textContent='›';nav.append(sep);}const el=document.createElement(href?'a':'span');el.textContent=name;if(href)el.href=href;else el.setAttribute('aria-current','page');nav.append(el);}main.insertBefore(nav,app);
 })();
+
+
+// Optional RUTUBE viewing: no remote player or poster loads until the visitor chooses it.
+(function courseVideoEmbed(){
+  const matches=[...document.querySelectorAll('.media-row a[href^="https://rutube.ru/video/"],.intro-video a[href^="https://rutube.ru/video/"]')];
+  let current=null, serial=0;
+  const msg='Плеер загружается с RUTUBE только после нажатия; при просмотре действуют правила этого видеосервиса.';
+  function close(restoreFocus=false){
+    if(!current)return;
+    const {player,button}=current;player.replaceChildren();player.hidden=true;
+    button.setAttribute('aria-expanded','false');button.textContent='Смотреть здесь';
+    current=null;if(restoreFocus)button.focus();
+  }
+  for(const link of matches){
+    const id=link.href.match(/^https:\/\/rutube\.ru\/video\/([0-9a-f]{32})\/?$/i)?.[1];
+    const row=link.closest('.media-row,.intro-video');if(!id||!row||row.dataset.embedReady==='1')continue;
+    row.dataset.embedReady='1';
+    const title=row.querySelector('h2,h3')?.textContent?.trim()||'Учебная видеолекция';
+    const panel=document.createElement('div');panel.className='course-video-player';panel.id='course-video-'+(++serial);panel.hidden=true;
+    const button=document.createElement('button');button.type='button';button.className='btn primary';button.textContent='Смотреть здесь';button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls',panel.id);button.title=msg;
+    link.classList.remove('primary');link.classList.add('btn');link.textContent='Открыть на RUTUBE ↗';link.rel='noopener noreferrer';link.target='_blank';
+    link.before(button);row.after(panel);
+    const notice=document.createElement('small');notice.className='course-video-disclosure';notice.textContent=msg;
+    if(row.matches('.intro-video'))button.parentElement.after(notice);
+    button.addEventListener('click',()=>{
+      if(current?.button===button){close(true);return;}
+      close();
+      const note=document.createElement('p');note.className='course-video-disclosure';note.textContent='Вы просматриваете видео в плеере RUTUBE.';
+      const frame=document.createElement('iframe');frame.title=title;frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='no-referrer';frame.src='https://rutube.ru/play/embed/'+id+'/';
+      const dismiss=document.createElement('button');dismiss.type='button';dismiss.className='btn';dismiss.textContent='Закрыть плеер';dismiss.addEventListener('click',()=>close(true));
+      panel.append(note,frame,dismiss);panel.hidden=false;button.setAttribute('aria-expanded','true');button.textContent='Закрыть плеер';current={player:panel,button};
+      panel.scrollIntoView({block:'nearest',behavior:'smooth'});
+    });
+  }
+  document.addEventListener('click',ev=>{const tab=ev.target.closest?.('[data-tab]');if(tab&&tab.dataset.tab!=='videos'&&current?.player.closest('[data-pane="videos"]'))close();});
+})();
