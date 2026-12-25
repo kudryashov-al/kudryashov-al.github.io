@@ -24,6 +24,14 @@
 .research-catalogs .rc-source{display:block;margin:.65rem 0 0;font-size:.78rem;line-height:1.4}
 .research-catalogs .rc-note{font-size:.79rem;color:#524e46;line-height:1.46;margin:.95rem 0 0}
 @media(max-width:700px){.research-catalogs{padding:.85rem;margin:.9rem 0 1.2rem}.research-catalogs .rc-grid{grid-template-columns:minmax(0,1fr)}.research-catalogs .rc-card{padding:.75rem .8rem}.research-catalogs .rc-card h3{font-size:1.05rem}}
+/* Full-width union catalogue: compact book list, no repeated record URL. */
+.research-catalogs .rc-ester{grid-column:1/-1}
+.research-catalogs .rc-ester .rc-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 1rem}
+.research-catalogs .rc-ester .rc-list li{min-width:0}
+.research-catalogs .rc-book{display:block;font-weight:550;color:#242423}
+.research-catalogs .rc-publisher{margin:.55rem 0 0;color:#524e46;font-size:.79rem}
+@media(max-width:1000px){.research-catalogs .rc-ester .rc-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.research-catalogs .rc-ester .rc-list{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body><header class="site-head"><div class="site-wrap"><a class="site-brand" href="/" aria-label="Александр Кудряшов, главная страница">Александр Кудряшов</a><nav aria-label="Основная навигация"><a href="/research/" aria-current="page">Исследования</a><a href="/#books">Учебники</a><a href="/video/">Видеокурсы</a><a href="/media/">СМИ</a><a href="/#profiles">Научные профили</a><a href="/#press">Для журналистов</a></nav><nav class="lang" aria-label="Выбор языка"><a href="/research/" lang="ru" hreflang="ru" aria-current="page">Русский</a><a href="/en/research/" lang="en" hreflang="en">English</a><a href="/zh/research/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></nav></div></header>
@@ -71,6 +79,21 @@
         <li><a href="https://ideas.repec.org/n/nep-fle/2022-06-13.html" target="_blank" rel="noopener">Научные представления о финансовой грамотности населения</a><span class="rc-meta">NEP-FLE · 13.06.2022</span></li>
       </ul>
       <p class="rc-source"><a href="https://ideas.repec.org/f/pku713.html" target="_blank" rel="noopener">Профиль автора в RePEc</a></p>
+    </article>
+    <article class="rc-card rc-ester">
+      <p class="rc-type">Сводный библиотечный каталог · Эстония</p>
+      <h3>ESTER</h3>
+      <p class="rc-detail">Сводный каталог библиотек Эстонии, включая Национальную библиотеку Эстонии. В авторской выдаче Kudryashov, Alexander представлены 6 электронных книг (PDF).</p>
+      <ul class="rc-list">
+        <li><span class="rc-book">Economic Security of Business in the BRICS Countries</span><span class="rc-meta">2025 · ISBN 9789916930939</span></li>
+        <li><span class="rc-book">Finantsjuhtimine</span><span class="rc-meta">2024 · ISBN 9789916933701</span></li>
+        <li><span class="rc-book">Finantsplaneerimine ja eelarve koostamine</span><span class="rc-meta">2024 · ISBN 9789916933718</span></li>
+        <li><span class="rc-book">Non-financial Reporting of Business</span><span class="rc-meta">2023 · ISBN 9789916930960</span></li>
+        <li><span class="rc-book">Sustainable Business Development in the BRICS Countries</span><span class="rc-meta">2025 · ISBN 9789916930908</span></li>
+        <li><span class="rc-book">Sustainable Business Management</span><span class="rc-meta">2025 · ISBN 9789916933787</span></li>
+      </ul>
+      <p class="rc-publisher">Издатель: Open European Academy of Public Sciences.</p>
+      <p class="rc-source"><a href="https://www.ester.ee/search~S1?/aKUDRYASHOV+ALEXANDER/akudryashov+alexander/1%2C3%2C8%2CB/exact&amp;FF=akudryashov+alexander&amp;1%2C6%2C" target="_blank" rel="noopener">Авторская выдача ESTER (6 книг)</a> · <a href="https://www.elnet.ee/en/guide/ester/participating_libraries.php" target="_blank" rel="noopener">Библиотеки – участники ESTER</a></p>
     </article>
   </div>
   <p class="rc-note">Каталожные записи и тематические выпуски представлены отдельно от данных о цитировании.</p>
