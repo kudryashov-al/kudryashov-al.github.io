@@ -17,7 +17,7 @@
     const target = document.querySelector('header.site-head') || main;
     if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex','-1');
     target.focus({preventScroll:true});
-    window.scrollTo({top:0,left:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    window.scrollTo({top:0,left:0,behavior:'instant'});
   });
   window.addEventListener('scroll', update, {passive:true});
   window.addEventListener('pageshow', update);

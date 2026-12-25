@@ -117,13 +117,13 @@ if(x.tab){showTab(x.tab);return}if(x.done){mark(x.done);syncMarks();return}
 if(x.quiz){const q=mod.quiz.find(z=>z.id===x.quiz),right=Number(x.choice)===q.answer;for(const z of $$('[data-quiz]'))if(z.dataset.quiz===q.id)z.classList.remove('is-right','is-wrong');b.classList.add(right?'is-right':'is-wrong');$('#quiz-'+q.id).textContent=(right?'回答正确. ':'请再试一次. ')+(right?q.explanation:'');if(right)mark('quiz-'+q.id);return}
 if(x.visual){const v=mod.visuals.find(z=>z.id===x.visual),item=v.items[Number(x.visualIndex)];$('#visual-detail-'+v.id).textContent=item.note||item.label;for(const z of $$('[data-visual]'))if(z.dataset.visual===v.id)z.setAttribute('aria-pressed',String(z===b));recordDiagram(v.id,'visual-state-'+v.id);return}
 if(x.diagramNode){diagramSelected(x.figure,x.diagramNode);return}if(x.chartPick){chartSelected(b);return}
-if(b.id==='backTop')window.scrollTo({top:0,behavior:'smooth'});
+if(b.id==='backTop')window.scrollTo({top:0,behavior:'instant'});
 if(b.id==='coverPause'){const v=$('#coverFilm');if(v.paused){v.play().catch(()=>{});b.textContent='Ⅱ';b.setAttribute('aria-label','暂停视频')}else{v.pause();b.textContent='▶';b.setAttribute('aria-label','播放视频')}}
 if(b.id==='enable-progress'){enabled=true;try{localStorage.setItem(prefix+'enabled','1');localStorage.setItem(prefix+'marks',JSON.stringify(memory))}catch{enabled=false;toast('浏览器不允许保存学习记录.')}progressSummary()}
 if(b.id==='clear-progress'){enabled=false;memory={};try{localStorage.removeItem(prefix+'enabled');localStorage.removeItem(prefix+'marks')}catch{}progressSummary()}
 });
 document.addEventListener('input',e=>{if(e.target.matches('[data-sim]')){simUpdate(e.target);recordDiagram(e.target.dataset.sim,'sim-state-'+e.target.dataset.sim)}});
-window.addEventListener('scroll',()=>{$('#backTop').hidden=window.scrollY<350},{passive:true});
+window.addEventListener('scroll',()=>{$('#backTop').hidden=window.scrollY<=1},{passive:true});
 if(window.matchMedia('(max-width: 800px)').matches)$('#sideDetails').open=false;
 const film=$('#coverFilm');if(film){if(matchMedia('(prefers-reduced-motion: reduce)').matches){film.pause();film.removeAttribute('autoplay')}else film.play().catch(()=>{})}
 renderAssets();syncMarks();progressSummary();
