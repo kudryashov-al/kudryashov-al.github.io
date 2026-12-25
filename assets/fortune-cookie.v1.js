@@ -74,10 +74,29 @@
   dialog.setAttribute('aria-describedby', 'ak-fortune-message');
   const title = make('h2', 'ak-fortune-title', label);
   const message = make('p', 'ak-fortune-message');
-  const close = make('button', 'ak-fortune-close', dismiss);
+  // A locally styled paper note; the wishes, dates and dismissal logic are unchanged.
+  const paper = make('div', 'ak-fortune-paper');
+  const decoration = make('div', 'ak-fortune-paper-decoration');
+  decoration.setAttribute('aria-hidden', 'true');
+  decoration.append(make('span', 'ak-fortune-paper-star-a', '✧'),
+    make('span', 'ak-fortune-paper-star-b', '✦'),
+    make('span', 'ak-fortune-paper-star-c', '✧'),
+    make('span', 'ak-fortune-paper-star-d', '✦'));
+  const rule = make('div', 'ak-fortune-paper-rule');
+  rule.setAttribute('aria-hidden', 'true');
+  rule.append(make('span', 'ak-fortune-year', '2027'), make('span', 'ak-fortune-rule-star', '✧'));
+  const footer = make('div', 'ak-fortune-paper-footer', '✧  ✦  ✧');
+  footer.setAttribute('aria-hidden', 'true');
+  const close = make('button', 'ak-fortune-close');
   close.type = 'button';
   close.autofocus = true;
-  dialog.append(title, message, close);
+  close.setAttribute('aria-label', dismiss);
+  close.title = dismiss;
+  const closeSymbol = make('span', 'ak-fortune-close-symbol', '×');
+  closeSymbol.setAttribute('aria-hidden', 'true');
+  close.append(closeSymbol);
+  paper.append(decoration, close, title, rule, message, footer);
+  dialog.append(paper);
   const widget = make('div', 'ak-fortune-widget');
   const hide = make('button', 'ak-fortune-hide');
   hide.type = 'button';
