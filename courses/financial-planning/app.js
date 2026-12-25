@@ -183,3 +183,13 @@ renderAssets();syncMarks();progressSummary();
  if(header&&typeof ResizeObserver==='function')new ResizeObserver(queue).observe(header);
  queue();
 })();
+
+// Course identity and breadcrumbs, only local assets (no tracking).
+(function courseIdentity(){
+const body=document.body,isCima=body.dataset.level==='cima',course=isCima?'budgeting-control':'financial-planning',label=isCima?'Бюджетирование и бюджетный контроль (CIMA P1)':'Корпоративное финансовое планирование и бюджетирование';
+let icon=document.querySelector('link[rel="icon"]');if(!icon){icon=document.createElement('link');icon.rel='icon';icon.type='image/svg+xml';document.head.append(icon);}icon.href='/courses/'+course+'/favicon.svg';
+if(document.querySelector('.breadcrumbs'))return;const main=document.querySelector('#main'),app=document.querySelector('#app');if(!main||!app)return;
+const nav=document.createElement('nav');nav.className='breadcrumbs';nav.setAttribute('aria-label','Хлебные крошки');
+const parts=[['Главная','/'],['Все курсы','/courses/']];const title=app.querySelector('h1')?.textContent?.trim();if(title&&title!==label)parts.push([label,'/courses/'+course+'/'],[title,null]);else parts.push([label,null]);
+for(const [i,[name,href]] of parts.entries()){if(i){const sep=document.createElement('span');sep.className='crumb-sep';sep.setAttribute('aria-hidden','true');sep.textContent='›';nav.append(sep);}const el=document.createElement(href?'a':'span');el.textContent=name;if(href)el.href=href;else el.setAttribute('aria-current','page');nav.append(el);}main.insertBefore(nav,app);
+})();
