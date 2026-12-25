@@ -262,3 +262,5 @@ html:has(body.theory-layout-ready){scroll-padding-top:calc(var(--measured-theory
 /* Compact course language links keep the translated navigation aligned. */
 .head-nav a[hreflang]{white-space:nowrap;font-size:.85rem;padding-inline:5px}
 @media(min-width:1100px){.head-nav{gap:4px}.head-nav a{padding-inline:7px}.head-nav a[hreflang]{padding-inline:4px}.profile .badge{white-space:nowrap}}
+
+.catalog-back-top{text-decoration:none;color:#fffdf8;min-width:48px;min-height:48px;touch-action:manipulation}.catalog-back-top:hover{color:#fffdf8;text-decoration:none}@media(print){.catalog-back-top{display:none!important}}
