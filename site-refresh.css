@@ -57,3 +57,24 @@
  :is(.head,.site-head) > :is(.wrap,.site-wrap) > nav:not(.lang) > a{min-height:37px}
  :is(.head,.site-head) > :is(.wrap,.site-wrap) > nav.lang > a{padding-inline:5px;font-size:.76rem}
 }
+
+/* Compact recognition strip: desktop only; retain readable touch layouts. */
+@media (min-width:681px) {
+ #urait-award-2026.award-feature { margin-bottom:16px }
+ #urait-award-2026 .award-copy { padding:10px clamp(16px,2vw,26px) }
+ #urait-award-2026 .award-kicker { font-size:.72rem; margin:0 0 4px; padding:2px 7px }
+ #urait-award-2026 h3 { font-size:clamp(1.35rem,2.5vw,2rem); line-height:1.08; margin:0 0 5px }
+ #urait-award-2026 .award-description { font-size:.95rem; line-height:1.35; max-width:none; margin:0 }
+ #urait-award-2026 .award-links { gap:3px 16px; margin-top:4px }
+ #urait-award-2026 .award-links .award-primary { padding:6px 12px }
+ #urait-award-2026 .award-emblem { padding:10px 15px; gap:3px }
+ #urait-award-2026 .award-icon { width:55px; height:38px; margin:0 }
+ #urait-award-2026 .award-category { font-size:.72rem }
+ #urait-award-2026 .award-nomination { font-size:clamp(1.25rem,1.8vw,1.65rem); line-height:1.12 }
+ #urait-award-2026 .award-publisher { font-size:.8rem; line-height:1.25 }
+}
+@media (min-width:960px) {
+ #urait-award-2026 .award-emblem { display:grid; grid-template-columns:60px minmax(0,1fr); grid-template-rows:auto auto auto; align-content:center; align-items:center; column-gap:12px; row-gap:4px }
+ #urait-award-2026 .award-icon { grid-column:1; grid-row:1/4; width:58px; height:42px; align-self:center }
+ #urait-award-2026 .award-category, #urait-award-2026 .award-nomination, #urait-award-2026 .award-publisher { grid-column:2 }
+}
