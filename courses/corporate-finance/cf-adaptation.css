@@ -15,11 +15,27 @@ section[data-pane="theory"] .lesson-section>p:not(.source-note),.cf-enrichment p
 .visual .cards>div,.visual .cf-grid>div,.visual .tile{padding:12px;background:var(--white);border:1px solid var(--line);border-radius:5px;min-width:0;overflow-wrap:anywhere}
 .visual .tile strong{display:block;color:var(--deep)}.visual .flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.visual .flow .tile{flex:1 1 115px;text-align:center}.visual .arrow{font-weight:bold;color:var(--rust);text-align:center}
 .table-wrap{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:5px}.table-wrap table{width:100%;border-collapse:collapse}.table-wrap td,.table-wrap th{border:1px solid var(--line);padding:7px;vertical-align:top}.table-wrap th{background:var(--tan);color:var(--deep)}
-.cf-backtop{position:fixed;right:16px;bottom:16px;z-index:95;border-radius:6px;width:44px;height:44px;display:grid;place-items:center;background:var(--white);border:1px solid var(--line);color:var(--rust);text-decoration:none;font-size:25px;box-shadow:0 2px 7px #28272016}
-.cf-backtop:hover{background:var(--tan)}.cf-backtop:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+
+
 [data-done][aria-pressed=true]{background:var(--good);color:var(--white);border-color:var(--good)}
 #cf-progress-list p{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}
 .progress-bar{height:14px;background:var(--tan);border-radius:8px;overflow:hidden}.progress-bar i{background:var(--good);height:100%;display:block}
-@media(max-width:800px){section[data-pane="theory"] .lesson-section>p:not(.source-note),.cf-enrichment p,section[data-pane="theory"] .lesson-section li,.lesson-section .academic-source p:not(.source-note){font-size:17px;text-align:left}.cf-backtop{right:10px;bottom:10px}}
+@media(max-width:800px){section[data-pane="theory"] .lesson-section>p:not(.source-note),.cf-enrichment p,section[data-pane="theory"] .lesson-section li,.lesson-section .academic-source p:not(.source-note){font-size:17px;text-align:left}}
 @media(max-width:480px){.visual{padding:11px}.visual .flow{flex-direction:column;align-items:stretch}.visual .flow .tile{flex:0 0 auto}.visual .flow .arrow{transform:rotate(90deg)}.table-wrap table{min-width:350px}}
-@media print{.cf-backtop,[data-done]{display:none!important}section[data-pane][hidden]{display:block!important}}
+@media print{ .back-top,[data-done]{display:none!important}section[data-pane][hidden]{display:block!important}}
+
+/* Exact active FM/KFPiB theory grid, reading rail and academic typography. */
+:root{--display:"Times New Roman",Times,serif}
+[data-pane]{min-width:0}
+.theory-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"rail" "reading"}
+.theory-reading>.lesson-section{font-family:"Times New Roman",Times,serif;color:var(--ink)}
+.theory-reading>.lesson-section>h3{font-family:var(--display)}
+.theory-reading>.lesson-section>p:not(.source-note),.theory-reading .cf-enrichment p{font-family:"Times New Roman",Times,serif;font-size:18px;line-height:1.72;text-align:justify}
+.theory-reading>.lesson-section .card-num{font-family:var(--sans)}
+.theory-reading>.lesson-section .source-note{font-family:"Times New Roman",Times,serif;font-size:.85rem}
+.theory-reading .visual{font-family:"Times New Roman",Times,serif}
+.theory-reading .lesson-section li,.theory-reading .academic-source p:not(.source-note){font-family:"Times New Roman",Times,serif}
+[data-pane="practice"] :is(.worked-case,#selfcheck),[data-pane="practice"] :is(.worked-case,#selfcheck) :is(p,li,td,th){font-family:"Times New Roman",Times,serif}
+@container theory-pane (min-width:860px){.theory-layout{grid-template-columns:minmax(0,1fr) minmax(220px,260px);grid-template-areas:"reading rail"}}
+@media(max-width:800px){.theory-reading>.lesson-section>p:not(.source-note),.theory-reading .cf-enrichment p{font-size:17px;line-height:1.65;text-align:left}.tabs{gap:5px}.tabs button{padding:8px 10px;font-size:.88rem}}
+@container reader (max-width:590px){.visual .flow{flex-direction:column;align-items:stretch}.visual .flow .tile{flex:auto}.visual .flow .arrow{transform:rotate(90deg)}}
