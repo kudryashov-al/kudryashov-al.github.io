@@ -30,3 +30,6 @@
 .cf-cover-toggle:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
 @media(max-width:800px){.course-cover-media{aspect-ratio:16/9;position:relative}.course-cover-media #cfCoverFilm,.course-cover-media .cf-cover-poster{position:absolute;inset:0}}
 @media(prefers-reduced-motion:reduce){.cf-cover-toggle{display:grid!important}}
+
+/* Keep the presenter and chart visible in the right half of the desktop cover. */
+@media(min-width:801px){#courseCover .course-cover-media{inset:0 0 0 50%;background:#eee5d5}#courseCover .course-cover-media .cf-cover-poster,#courseCover .course-cover-media #cfCoverFilm{object-fit:contain}#courseCover:after{background:none}#courseCover .course-cover-text{max-width:50%;padding:clamp(20px,3.3vw,42px)}}
