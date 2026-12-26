@@ -1,0 +1,67 @@
+
+/* Corporate finance — offline adaptation of the published design system. */
+:root{--display:"Times New Roman",Times,serif;--sans:"Times New Roman",Times,serif}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{font-family:var(--sans);font-size:17px}
+button,input,textarea,select{font-family:inherit}
+.head-inner,.shell,.main,.sidebar{min-width:0}
+.head-nav a{white-space:normal}
+.main{padding-bottom:80px}
+#app{min-width:0;overflow-wrap:break-word}
+#app.teacher-copy{user-select:text}
+#app h1{overflow-wrap:break-word}
+.course-cover{min-height:0;background:linear-gradient(120deg,#eee5d5,#f7f1e6);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);align-items:center;padding:clamp(18px,4vw,48px);gap:22px}
+.course-cover:after{display:none}
+.course-cover-text{max-width:none;padding:0}
+.course-cover h1{max-width:20ch}
+.cf-cover-art{display:grid;align-content:center;min-width:0;border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--white)}
+.cf-cover-art svg{width:100%;height:auto;max-height:260px}
+.cf-cover-art p{margin:5px 0 0;font-size:.9rem;color:var(--quiet)}
+.module-card{min-height:160px}.module-card .btn{margin-top:auto}.module-card h3{overflow-wrap:break-word}
+.course-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.course-metrics div{border:1px solid var(--line);border-radius:5px;padding:12px;background:var(--white)}
+.course-metrics b{display:block;font:700 1.5rem var(--display);color:var(--rust)}
+.cf-lesson .lesson-section{max-width:100%;margin-inline:0}
+.cf-lesson .lesson-section p,.cf-lesson .lesson-section li{font-size:1.04rem;line-height:1.63;overflow-wrap:anywhere}
+.cf-lesson .lesson-section p{max-width:none;text-align:justify;margin:0 0 .8rem;hyphens:auto}
+.cf-lesson .lesson-section li{margin-bottom:.35rem}
+.cf-lesson .lesson-section h2,.cf-lesson .lesson-section h3{margin:0 0 12px;line-height:1.25}
+.cf-lesson .lesson-section h3:not(:first-child){margin-top:20px}
+.cf-lesson .lesson-section .card-num{margin-bottom:8px}
+.cf-lesson .lesson-section + .lesson-section{margin-top:14px}
+.cf-lesson .theory-toc{max-width:none}
+.cf-lesson .tabs button{min-height:44px;font-weight:650;cursor:pointer}
+.cf-lesson [hidden]{display:none!important}
+.cf-lesson .formula{font-family:var(--display);overflow-wrap:anywhere;text-align:left!important}
+.visual{margin:16px 0;padding:16px;background:#f7f4ed;border:1px solid var(--line);border-radius:6px;max-width:100%;min-width:0;break-inside:avoid}
+.visual figcaption{font-family:var(--display);font-weight:700;font-size:1.12rem;color:var(--deep);margin-bottom:10px}
+.visual p{font-size:.94rem!important;text-align:left!important;margin:10px 0 0!important}
+.visual svg{display:block;width:100%;height:auto;max-width:100%;overflow:visible}
+.visual svg text{font-family:"Times New Roman",Times,serif}
+.visual .cards,.visual .cf-grid,.visual .grid2,.visual .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:10px}
+.visual .cards>div,.visual .cf-grid>div,.visual .tile{padding:12px;background:var(--white);border:1px solid var(--line);border-radius:5px;min-width:0;overflow-wrap:anywhere}
+.visual .tile strong{display:block;color:var(--deep)}
+.visual .flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.visual .flow .tile{flex:1 1 115px;text-align:center}
+.visual .arrow{font-weight:bold;color:var(--rust);text-align:center}
+.visual .middle{padding:12px;text-align:center;background:var(--tan);border:1px solid var(--line)}
+.visual .barrow{display:grid;grid-template-columns:minmax(70px,1fr) minmax(50px,3fr) minmax(40px,1fr);gap:8px;align-items:center}
+.visual .track{background:var(--tan);height:24px;border-radius:4px}.visual .bar{height:100%;background:var(--rust)}
+.visual .bar.green{background:var(--good)}.visual .bar.orange{background:#b48649}.visual .number{text-align:right}
+.table-wrap{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:5px}
+.table-wrap table, .cf-lesson table{width:100%;border-collapse:collapse}
+.cf-lesson td,.cf-lesson th{border:1px solid var(--line);padding:7px;overflow-wrap:normal;vertical-align:top}
+.cf-lesson th{background:var(--tan);color:var(--deep)}
+.cf-lesson .table-wrap:focus-visible{outline:2px solid var(--rust)}
+.cf-backtop{position:fixed;right:16px;bottom:16px;z-index:95;border-radius:6px;width:48px;height:48px;display:grid;place-items:center;background:var(--white);border:1px solid var(--line);color:var(--rust);text-decoration:none;font-size:26px;box-shadow:0 2px 7px #28272016}
+.cf-backtop:hover{background:var(--tan)}
+.cf-lesson .refs a,.cf-lesson .source-note a{overflow-wrap:anywhere}
+.cf-lesson .module-next{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:24px 0}
+.cf-lesson .btn:focus-visible,.cf-backtop:focus-visible,.cf-lesson button:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+@media(max-width:800px){html{scroll-padding-top:15px}.course-cover{grid-template-columns:1fr;padding:18px}.cf-cover-art{max-width:100%;padding:10px}.cf-cover-art svg{max-height:150px}.course-cover h1{max-width:100%}.cf-lesson .lesson-section p{text-align:left}.cf-lesson .lesson-section{scroll-margin-top:16px}.course-metrics div{padding:8px}.cf-lesson .tabs button{flex:1 1 120px;padding:9px}.cf-backtop{right:10px;bottom:10px}}
+@media(max-width:480px){body{font-size:16px}.cf-lesson .lesson-section p,.cf-lesson .lesson-section li{font-size:1rem}.visual{padding:11px}.visual .flow{flex-direction:column;align-items:stretch}.visual .flow .tile{flex:0 0 auto}.visual .flow .arrow{transform:rotate(90deg)}.course-metrics{grid-template-columns:1fr}.course-metrics div{display:flex;align-items:center;gap:8px}.course-metrics b{font-size:1.25rem}.cf-lesson .table-wrap table{min-width:350px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.head,.sidebar,.tabs,.cf-backtop,.module-next{display:none!important}.cf-lesson [hidden]{display:block!important}.shell{display:block}.main{padding:0;max-width:none}.lesson-section{break-inside:auto}.visual{break-inside:avoid}}
+.download-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.download-list .download{padding:12px;background:var(--paper);border:1px solid var(--line);border-radius:6px}
+.download-list .download p{margin:8px 0 0}

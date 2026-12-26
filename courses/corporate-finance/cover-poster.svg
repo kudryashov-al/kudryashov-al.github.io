@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Условные финансовые графики">
+<rect width="800" height="450" rx="16" fill="#eee5d5"/>
+<rect x="54" y="48" width="692" height="354" rx="15" fill="#fffdf8" stroke="#d6c9b8" stroke-width="3"/>
+<path d="M128 337H681M128 95V337M128 276H681M128 215H681M128 154H681" fill="none" stroke="#d6c9b8" stroke-width="2"/>
+<g fill="#873c24"><rect x="180" y="257" width="66" height="80" rx="5"/><rect x="316" y="219" width="66" height="118" rx="5"/><rect x="452" y="169" width="66" height="168" rx="5"/><rect x="588" y="126" width="66" height="211" rx="5"/></g>
+<path d="M183 228L319 187L455 203L621 93" fill="none" stroke="#356049" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#356049"><circle cx="183" cy="228" r="10"/><circle cx="319" cy="187" r="10"/><circle cx="455" cy="203" r="10"/><circle cx="621" cy="93" r="10"/></g>
+</svg>
