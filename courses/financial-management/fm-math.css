@@ -1,0 +1,26 @@
+
+.fm-formula{background:var(--white,#fffdf8);border:1px solid var(--line,#d6c9b8);border-left:4px solid var(--rust,#873c24);border-radius:7px;margin:18px 0;padding:clamp(12px,2vw,18px);max-width:100%;min-width:0;overflow-wrap:normal}
+.fm-formula figcaption{font-family:"Times New Roman",Times,serif;font-size:1.15rem;line-height:1.25;font-weight:700;color:var(--deep,#562717);margin:0 0 12px}
+.fm-equation{min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;margin:8px 0;padding:8px 6px;background:var(--paper,#f7f4ed);border-radius:4px;text-align:center;overscroll-behavior-inline:contain}
+.fm-equation math, .visual .formula math{font-size:clamp(1rem,1.8vw,1.35rem);font-family:math,"STIX Two Math","Cambria Math","Times New Roman",serif;line-height:1.45;color:var(--ink,#282720);min-width:min-content;margin:0 auto}
+.fm-equation:focus-visible{outline:2px solid var(--rust,#873c24);outline-offset:2px}
+.fm-formula-legend{display:grid;grid-template-columns:minmax(68px,max-content) minmax(0,1fr);gap:6px 10px;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line,#d6c9b8);font:1rem/1.45 "Times New Roman",Times,serif}
+.fm-formula-legend dt{font-weight:700;color:var(--deep,#562717);margin:0;overflow-wrap:anywhere}
+.fm-formula-legend dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.fm-formula-condition{margin:12px 0 0!important;background:#f0e7d8;border-radius:4px;padding:9px 11px;font-size:.95rem!important;line-height:1.45!important;text-align:left!important}
+.fm-formula-condition::before{content:"Условия: ";font-weight:700;color:var(--deep,#562717)}
+.fm-formula-condition + .fm-formula-condition::before{content:none}
+.fm-formula math{overflow:visible}
+.fm-bibliography{padding-left:1.3rem;display:grid;gap:9px}.fm-bibliography li{padding-left:5px;overflow-wrap:anywhere;line-height:1.5}
+.fm-lab,.fm-slides{scroll-margin-top:125px}.fm-supplementary-nav{border-top:1px solid var(--line);margin:10px 0 0;padding-top:10px}.fm-supplementary-nav strong{display:block;font-size:.83rem;color:var(--quiet);padding-left:9px}.fm-supplementary-nav a{display:block}
+.fm-lab .fm-bar-positive{transform-origin:left center}.fm-lab .fm-bar-negative{transform-origin:right center}
+@keyframes fm-chart-intro{from{transform:scaleX(.18);opacity:.55}to{transform:scaleX(1);opacity:1}}
+@keyframes fm-step-intro{from{transform:translateY(7px);opacity:.45}to{transform:translateY(0);opacity:1}}
+.fm-lab .fm-bar{animation:fm-chart-intro .35s ease-out both}.fm-lab .fm-curve{animation:fm-step-intro .4s ease-out both}
+.fm-slides .fm-slide:not([hidden]) .fm-step{animation:fm-step-intro .32s ease-out both}
+.fm-slides .fm-slide:not([hidden]) .fm-step:nth-of-type(3){animation-delay:.07s}
+.fm-slides .fm-slide:not([hidden]) .fm-step:nth-of-type(5){animation-delay:.14s}
+@media(max-width:570px){.fm-formula{padding:10px;margin:16px 0}.fm-equation{padding:7px 4px}.fm-equation math,.visual .formula math{font-size:1.03rem}.fm-formula-legend{grid-template-columns:minmax(60px,auto) minmax(0,1fr);font-size:.93rem;gap:5px 8px}}
+@media(max-width:360px){.fm-formula-legend{grid-template-columns:1fr}.fm-formula-legend dt{margin-top:3px}.fm-formula-legend dd{padding-left:5px}.fm-formula-condition{font-size:.88rem!important}.fm-equation math{font-size:1rem}.fm-lab,.fm-slides{padding:10px}}
+@media(prefers-reduced-motion:reduce){.fm-lab .fm-bar,.fm-lab .fm-curve,.fm-slides .fm-step{animation:none!important}}
+@media print{.fm-formula{break-inside:avoid}.fm-equation{overflow:visible}.fm-formula-legend{display:block}.fm-formula-legend dt{display:inline}.fm-formula-legend dd{margin:0 0 6px}}

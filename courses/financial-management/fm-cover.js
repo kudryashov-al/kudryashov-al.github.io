@@ -1,0 +1,8 @@
+(()=>{"use strict";const v=document.getElementById("fm-cover-film"),b=document.getElementById("fm-cover-toggle");if(!v||!b)return;const reduce=matchMedia("(prefers-reduced-motion: reduce)");let userPaused=false,failed=false,request=0;v.muted=true;v.defaultMuted=true;v.playsInline=true;
+const paint=()=>{const running=!v.paused&&!failed;const label=running?"Приостановить заставку":"Воспроизвести заставку";b.textContent=running?"Ⅱ":"▶";b.setAttribute("aria-label",label);b.setAttribute("title",label);b.setAttribute("aria-pressed",String(running));b.hidden=reduce.matches};
+const poster=()=>{request++;v.pause();v.removeAttribute("src");v.removeAttribute("autoplay");v.load();paint()};
+const play=async()=>{if(reduce.matches||userPaused||document.hidden)return;const id=++request;failed=false;if(!v.getAttribute("src"))v.setAttribute("src",v.dataset.src);v.autoplay=true;try{await v.play();if(id!==request||reduce.matches||userPaused||document.hidden){v.pause();return}paint()}catch(e){if(id===request){failed=true;poster()}}};
+v.addEventListener("playing",paint);v.addEventListener("pause",paint);v.addEventListener("error",()=>{if(v.getAttribute("src")){failed=true;poster()}});
+b.addEventListener("click",()=>{if(reduce.matches)return;if(!v.paused&&!failed){userPaused=true;request++;v.pause();paint()}else{userPaused=false;play()}});
+const pref=()=>{if(reduce.matches){poster();b.hidden=true}else{paint();if(!userPaused)play()}};reduce.addEventListener("change",pref);
+document.addEventListener("visibilitychange",()=>{if(document.hidden){request++;v.pause();paint()}else if(!userPaused&&!reduce.matches)play()});pref();})();
