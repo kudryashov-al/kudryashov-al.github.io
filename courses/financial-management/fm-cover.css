@@ -1,15 +1,15 @@
 
 /* Existing KFPiB course-cover pattern, licensed FM stock footage. */
 .cover-fm-video{background:#eee5d5;min-height:clamp(330px,37vw,450px)}
-.cover-fm-video .fm-cover-media{background:#203743 url("assets/cover-poster.jpg?v=real-20261226") center/cover no-repeat}
+.cover-fm-video .fm-cover-media{background:#203743 url("assets/cover-poster.jpg?v=hero-montage-20261226") center/cover no-repeat}
 .cover-fm-video .course-cover-text{max-width:52%;padding:clamp(24px,4.6vw,58px)}
 .cover-fm-video .cover-fm-text h1{font-size:clamp(32px,4.35vw,56px)}
 .cover-fm-video .fm-cover-media video{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .cover-fm-video .fm-cover-control{position:absolute;top:12px;right:12px;z-index:3;width:44px;height:44px;border:1px solid var(--line);background:rgba(255,253,248,.96);color:var(--ink);font-weight:700}
 .cover-fm-video .fm-cover-control:focus-visible{outline:3px solid #a84e26;outline-offset:3px}
 @media(max-width:800px){.cover-fm-video{min-height:0;display:flex;flex-direction:column}.cover-fm-video .fm-cover-media{position:relative;inset:auto;aspect-ratio:16/9;width:100%;height:auto;z-index:0;order:0}.cover-fm-video .fm-cover-media video{position:absolute;inset:0}.cover-fm-video .course-cover-text{padding:18px 16px 20px;max-width:100%;order:1}.cover-fm-video .cover-fm-text h1{font-size:clamp(27px,7.5vw,37px)}.cover-fm-video .fm-cover-control{top:10px;right:10px}}
-@media(prefers-reduced-motion:reduce){.cover-fm-video .fm-cover-media video,.cover-fm-video .fm-cover-control{display:none!important}.cover-fm-video .fm-cover-media{background:#203743 url("assets/cover-poster.jpg?v=real-20261226") center/cover no-repeat}}
-@media print{.cover-fm-video .fm-cover-control,.cover-fm-video .fm-cover-media video{display:none!important}.cover-fm-video .fm-cover-media{background:#203743 url("assets/cover-poster.jpg?v=real-20261226") center/cover no-repeat}}
+@media(prefers-reduced-motion:reduce){.cover-fm-video .fm-cover-media video,.cover-fm-video .fm-cover-control{display:none!important}.cover-fm-video .fm-cover-media{background:#203743 url("assets/cover-poster.jpg?v=hero-montage-20261226") center/cover no-repeat}}
+@media print{.cover-fm-video .fm-cover-control,.cover-fm-video .fm-cover-media video{display:none!important}.cover-fm-video .fm-cover-media{background:#203743 url("assets/cover-poster.jpg?v=hero-montage-20261226") center/cover no-repeat}}
 
 /* Match KFPiB desktop cover: full-height footage at right and a soft beige veil. */
 @media(min-width:801px){.cover-fm-video .fm-cover-media{position:absolute;inset:0 0 0 25%;z-index:-2;overflow:hidden;background-color:#eee5d5;background-size:cover}.cover-fm-video .fm-cover-media video{display:block;width:100%;height:100%;object-fit:cover;object-position:center}.cover-fm-video:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#eee5d5 0%,#eee5d5 28%,rgba(238,229,213,.99) 40%,rgba(238,229,213,.8) 52%,rgba(238,229,213,.22) 75%,transparent 100%)}.cover-fm-video .course-cover-text{max-width:52%;min-width:0;padding:clamp(24px,4.6vw,58px)}}
