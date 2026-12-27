@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-U9Rr9gpXnyX6svglurTO7yKpU0Y1Dzle45mekrHDa/U=' 'sha256-zqzIuxFRtFE+OBiXhSTH7yLNZ38tuYmXKk0kw/HdRdE=' 'sha256-0/oIjohotwbsmv6XamlN1csRIHOsv6W+PriWKNwUSDM='; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-hGCic3yo69MPP8uVuJlUV13J/gZLbnbz63rruTBN2/E=' 'sha256-o16y6wQ2dYs4afGAeMOInhiB6y49NaLzzovcXkyeK9w=' 'sha256-0/oIjohotwbsmv6XamlN1csRIHOsv6W+PriWKNwUSDM='; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Сводный бюджет — КФПиБ</title>
 <style>
 :root{--paper:#f7f4ed;--ink:#282720;--quiet:#625b50;--line:#d6c9b8;--white:#fffdf8;--rust:#a54425;--green:#1d7657;--red:#ad3c2c;--amber:#a65b0a;--tan:#ece3d5;--blue:#245e80}
@@ -159,7 +159,7 @@ function explain(p){
  note+=' '+(p.loan?'Новый кредит добавляет '+f(p.loan)+' тыс. руб. денег и основного долга, его проценты '+f(p.newInterest)+' тыс. руб. уменьшают прибыль и денежный остаток.':'Новый кредит не используется, дополнительных процентов нет.');
  if(!p.valid){
   const reasons=[p.cashGap?'не хватает '+f(p.cashGap)+' тыс. руб. до минимального денежного остатка':null,p.debtGap?'финансовые обязательства превышают лимит на '+f(p.debtGap)+' тыс. руб.':null,p.assets!==p.liabEquity?'нарушено балансовое равенство':null].filter(Boolean);
-  note+='\n\nПлан нельзя утверждать: '+reasons.join('; ')+'.';
+  note+='\n\nПлан нельзя утверждать: '+reasons.join('; ').replace(/\.$/,'')+'.';
  }else if(best&&p.profit===best.profit){note+='\n\nВаш допустимый план обеспечивает наибольшую чистую прибыль среди доступных вариантов.'}
  else if(best){note+='\n\nПлан допустим. При другом согласованном решении чистая прибыль может быть выше на '+f(best.profit-p.profit)+' тыс. руб.'}
  if(!best)return note+'\n\nНи один из доступных вариантов не выполняет оба ограничения. Согласуйте новые условия или пересмотрите бюджет до утверждения.';
@@ -171,7 +171,7 @@ function explain(p){
 (function(){
  const $=id=>document.getElementById(id);
  const nf=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
- const f=n=>nf.format(n/1000);
+ const f=n=>nf.format((n===0?0:n)/1000);
  const get=()=>plan($('stress').checked,$('accel').checked,$('deferred').checked,+$('loan').value);
  const row=(label,values,total=false)=>'<tr'+(total?' class="total"':'')+'><th scope="row">'+label+'</th>'+values.map(n=>'<td'+(n<0?' class="negative"':'')+'>'+f(n)+'</td>').join('')+'</tr>';
  const rows=(id,list)=>{$(id).innerHTML=list.map(([label,value,total])=>row(label,Array.isArray(value)?value:[value],total)).join('')};
