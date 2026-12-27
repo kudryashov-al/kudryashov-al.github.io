@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-U9Rr9gpXnyX6svglurTO7yKpU0Y1Dzle45mekrHDa/U=' 'sha256-zqzIuxFRtFE+OBiXhSTH7yLNZ38tuYmXKk0kw/HdRdE=' 'sha256-0/oIjohotwbsmv6XamlN1csRIHOsv6W+PriWKNwUSDM='; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Сводный бюджет — КФПиБ</title>
+<style>
+:root{--paper:#f7f4ed;--ink:#282720;--quiet:#625b50;--line:#d6c9b8;--white:#fffdf8;--rust:#a54425;--green:#1d7657;--red:#ad3c2c;--amber:#a65b0a;--tan:#ece3d5;--blue:#245e80}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,Arial,sans-serif}
+button,input,select{font:inherit} button{cursor:pointer} button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+header{border-bottom:1px solid var(--line);background:var(--white);padding:12px 20px;color:var(--rust);font:700 20px Georgia,serif;overflow-wrap:anywhere}
+main{max-width:1120px;margin:auto;padding:clamp(10px,2.5vw,25px)}
+h1,h2{font:600 clamp(27px,4vw,40px)/1.15 Georgia,serif;margin:6px 0 10px;overflow-wrap:anywhere}
+h2{font-size:24px}h3{font-size:17px;margin:0 0 8px}p{margin:0 0 9px}
+.hero,.panel{border:1px solid var(--line);background:var(--white);border-radius:8px;padding:16px;margin-bottom:12px;min-width:0;overflow-wrap:anywhere}
+.hero{border-top:4px solid var(--rust);background:#fffaf0}.kicker{color:var(--rust);font-size:13px;font-weight:750;letter-spacing:.055em}.lead{color:var(--quiet)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 5px}
+.tile,.metric{border:1px solid #b8d1bb;background:#e8f4eb;border-top:4px solid var(--green);padding:10px;border-radius:6px;min-width:0;overflow-wrap:anywhere}
+.tile small,.metric small{display:block;font-size:13px;line-height:1.3;color:var(--quiet)}.tile strong,.metric strong{display:block;font:700 clamp(20px,3.5vw,30px) Georgia,serif;color:var(--green);margin:3px 0;overflow-wrap:anywhere;max-width:100%}
+.tile:nth-child(2),.metric.amber{background:#fff2d8;border-color:#d7ac60;border-top-color:var(--amber)}.tile:nth-child(2) strong,.metric.amber strong{color:var(--amber)}
+.tile:nth-child(3),.metric.blue{background:#e8f0f5;border-color:#b7ccdb;border-top-color:var(--blue)}.tile:nth-child(3) strong,.metric.blue strong{color:var(--blue)}
+.metric.bad{background:#fae5df;border-color:#e0aba0;border-top-color:var(--red)}.metric.bad strong{color:var(--red)}
+.cardgrid,.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:start}
+.card{padding:12px;border:1px solid var(--line);border-left:5px solid var(--green);border-radius:6px;background:#e9f4ed;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.card.capex{background:#fff0d8;border-left-color:var(--amber)}.card.finance{background:#e8f0f5;border-left-color:var(--blue)}.card.risk{background:#fae8e3;border-left-color:var(--red)}
+.card label{display:block;font-weight:650;margin-bottom:6px}.card small{font-size:13px;color:var(--quiet);display:block}
+.card select{display:block;width:100%;max-width:100%;padding:9px 6px;border:1px solid #a69b87;background:#fffdf8;color:var(--ink);border-radius:5px;min-height:44px;margin-bottom:7px}
+.toggle{display:flex!important;gap:9px;align-items:start}.toggle input{width:20px;height:20px;flex:none;accent-color:var(--green);margin:4px 0 0}.card.risk input{accent-color:var(--red)}
+.btn{min-height:44px;border:1px solid #a98a76;border-radius:5px;padding:10px 14px;background:var(--white);color:var(--rust);font-weight:700}.btn.primary{background:var(--rust);color:white;border-color:var(--rust)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.note{font-size:14px;color:var(--quiet)} details{border-top:1px solid var(--line);padding-top:9px;margin-top:8px}summary{cursor:pointer;font-weight:650;color:var(--rust)}ol{padding-left:22px;margin:8px 0}
+.status,.feedback,.diagnosis{padding:12px;background:#fff0d8;border-left:4px solid var(--amber);border-radius:5px;margin:10px 0;white-space:pre-line;overflow-wrap:anywhere}
+.status>strong{display:block;color:var(--amber);font-size:18px}.status.ok,.feedback.ok,.diagnosis{background:#dff0e4;border-color:var(--green)}.status.ok>strong{color:var(--green)}.status.bad,.feedback.bad,.diagnosis.bad{background:#fae8e3;border-color:var(--red)}.status.bad>strong{color:var(--red)}
+.form{border:1px solid var(--line);border-top:3px solid var(--green);border-radius:6px;padding:10px;min-width:0;max-width:100%;overflow-wrap:anywhere}.form:nth-child(2){border-top-color:var(--amber)}.form.balance{grid-column:1/-1;border-top-color:var(--blue)}
+.table{width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+.table th,.table td{text-align:right;padding:7px 5px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;white-space:normal}.table th:first-child,.table td:first-child{text-align:left;width:67%}.table thead th{background:var(--tan)}.table tbody th{font-weight:400}.table .total th,.table .total td{font-weight:700;border-top:2px solid var(--line);background:#faf5e9}.table td.negative{color:var(--red);font-weight:700}
+.table.balance-table th:first-child,.table.balance-table td:first-child{width:54%}
+.table caption{font-weight:650;text-align:left;font-size:14px;color:var(--quiet);padding-bottom:5px}
+.bridge{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:9px 0}
+.bridge div{padding:10px;background:#edf3f6;border-left:4px solid var(--blue);border-radius:5px;min-width:0;font-size:14px}
+.bridge strong{display:block;font-size:15px;overflow-wrap:anywhere}
+footer{font-size:13px;color:var(--quiet);border-top:1px solid var(--line);padding:10px 0}
+.embedded header{display:none}.embedded main{max-width:none;padding:9px}.embedded .hero,.embedded .panel{padding:12px;margin-bottom:10px}
+.embedded .hero h1{font-size:27px}.embedded .hero .lead{font-size:15px}.embedded .tile,.embedded .metric,.embedded .card{padding:9px}.embedded .tile strong,.embedded .metric strong{font-size:clamp(20px,4vw,28px)}
+@media(max-width:730px){.formgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:500px){.cardgrid,.bridge{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.tiles>:last-child{grid-column:1/-1}.tile,.metric{padding:8px}.tile strong,.metric strong{font-size:22px}.hero,.panel{padding:10px}.embedded main{padding:4px}.embedded .hero,.embedded .panel{padding:9px}.table{font-size:12px}.table td,.table th{padding:5px 3px}.form{padding:6px}}
+@media(max-width:300px){.tiles{grid-template-columns:minmax(0,1fr)}.tiles>:last-child{grid-column:auto}}
+</style>
+</head>
+<body>
+<header>Корпоративное финансовое планирование и бюджетирование</header>
+<main>
+<section class="hero">
+<div class="kicker">МОДУЛЬ 6 · СОГЛАСОВАНИЕ СВОДНОГО БЮДЖЕТА</div>
+<h1>Прибыль есть. Хватит ли денег?</h1>
+<p class="lead">Финансовая служба готовит бюджет на месяц. Выберите условия расчетов с покупателями, способ оплаты оборудования и сумму дополнительного кредита. Добейтесь допустимого остатка денег и долга при максимальной чистой прибыли. Проверьте, сходятся ли три формы одновременно.</p>
+<div class="tiles">
+<div class="tile"><small>Остаток денег в начале</small><strong>120</strong><small>тыс. руб.</small></div>
+<div class="tile"><small>Минимальный остаток в конце</small><strong>120</strong><small>тыс. руб.</small></div>
+<div class="tile"><small>Лимит по кредитам и рассрочке</small><strong>400</strong><small>тыс. руб. на конец месяца</small></div>
+</div>
+<details>
+<summary>Исходный бюджет и правила игры</summary>
+<p>Все суммы условные, в тыс. руб. На первое число: денежные средства 120; дебиторская задолженность 180; запасы 150; основные средства 550; задолженность поставщикам 160; кредит 200; собственный капитал 640. В месяце реализуется продукция на 800 до скидки, себестоимость 480, закупки 520, прочие операционные расходы 120, амортизация 40. В обычных условиях покупатели оплачивают 70% новых продаж по исходным ценам в текущем месяце, в стресс-сценарии 45%; остальное формирует дебиторскую задолженность. Вся начальная дебиторская задолженность погашается, начальная задолженность поставщикам оплачивается полностью. Из новых закупок оплачивается 60%. Прочие операционные расходы выплачиваются полностью. Проценты по существующему кредиту 10 начисляются и уплачиваются, основной долг 200 остается.</p>
+<p>Оборудование стоимостью 200 приобретается в конце месяца независимо от решения; амортизация по нему начнется в следующем месяце. При рассрочке выплачивается 70, оставшиеся 130 образуют отдельное обязательство, комиссия 6 уплачивается в этом же месяце. Условная ставка по новому кредиту в учебном примере составляет 4% за месяц; проценты начисляются и уплачиваются; основной долг не погашается до конца месяца. Условно налог на прибыль составляет 25% положительного результата до налогообложения и сразу уплачивается. НДС и дивиденды не учитываются. Лимит включает оба кредита и долг за оборудование, но не торговую кредиторскую задолженность.</p>
+<ol><li>Выберите решения; модель пересчитает БДР, БДДС и прогнозный баланс.</li><li>Убедитесь, что остаток денежных средств не меньше 120, а финансовые обязательства не превышают 400.</li><li>Нажмите «Обосновать решение» и сравните чистую прибыль с лучшим допустимым вариантом.</li><li>Включите стресс-сценарий и попробуйте восстановить согласованный бюджет.</li></ol>
+</details>
+</section>
+<section class="panel">
+<div class="kicker">01 · УПРАВЛЕНЧЕСКИЕ РЕШЕНИЯ</div>
+<h2>Выберите условия месяца</h2>
+<div class="cardgrid">
+<div class="card"><label class="toggle"><input type="checkbox" id="accel"><span>Ускорить оплату покупателями</span></label><small>Дополнительно сразу поступает 20% исходной выручки, покупателям предоставляется скидка 2% только на ускоряемые продажи (3,2 тыс. руб.). Сумма скидки снижает выручку и поступления.</small></div>
+<div class="card capex"><label class="toggle"><input type="checkbox" id="deferred"><span>Оплатить оборудование в рассрочку</span></label><small>70 сейчас и 130 после месяца вместо 200 сразу. Комиссия 6 в этом месяце: расход БДР и выплата БДДС. Оборудование ставится на баланс полностью.</small></div>
+<div class="card finance"><label for="loan">Новый кредит, тыс. руб.</label><select id="loan"><option value="0">0</option><option value="60000">60</option><option value="120000">120</option></select><small>Условная учебная ставка 4% за месяц; проценты начисляются и уплачиваются. Основной долг на конец месяца сохраняется.</small></div>
+<div class="card risk"><label class="toggle"><input type="checkbox" id="stress"><span>Стресс-сценарий: покупатели задерживают оплату</span></label><small>Вместо 70% по имеющимся условиям в текущем месяце поступает 45% новых продаж по исходным ценам. Признанная выручка до скидки не меняется.</small></div>
+</div>
+<p class="note" id="currentTerms" role="status" style="margin-top:9px"></p>
+<div class="actions"><button class="btn primary" id="check" type="button">Обосновать решение</button><button class="btn" id="reset" type="button">Сбросить</button></div><p class="note">Учебный тренажер для самопроверки. Персональные данные и результаты не сохраняются.</p>
+</section>
+<section class="panel">
+<div class="kicker">02 · ПРОВЕРКА БЮДЖЕТА</div>
+<h2>Сводный финансовый результат</h2>
+<div class="tiles">
+<div class="metric"><small>Чистая прибыль БДР</small><strong id="profit">—</strong><small>тыс. руб.</small></div>
+<div class="metric amber" id="cashMetric"><small>Деньги на конец месяца</small><strong id="cash">—</strong><small>минимум 120 тыс. руб.</small></div>
+<div class="metric blue" id="debtMetric"><small>Кредиты и рассрочка</small><strong id="financed">—</strong><small>лимит 400 тыс. руб.</small></div>
+</div>
+<div class="status" id="statusCard" role="status"><strong id="status">—</strong><span id="limits"></span></div>
+<div class="feedback" id="feedback" role="status" aria-live="polite">Проверьте выбранные условия и обоснуйте решение.</div>
+</section>
+<section class="panel">
+<div class="kicker">03 · ЕДИНАЯ ФИНАНСОВАЯ МОДЕЛЬ</div>
+<h2>Три согласованные формы</h2>
+<p class="note">Суммы в тыс. руб. Расходы и выплаты в первых двух формах отражены со знаком минус. Отрицательный расчетный остаток денег в недопустимом варианте показывает непокрытый дефицит, а не реальный актив. Такой проект бюджета нужно скорректировать до утверждения.</p>
+<div class="formgrid">
+<div class="form">
+<h3>БДР · начисления</h3>
+<table class="table"><thead><tr><th scope="col">Показатель</th><th scope="col">Сумма</th></tr></thead><tbody id="bdr"></tbody></table>
+</div>
+<div class="form">
+<h3>БДДС · платежи</h3>
+<table class="table"><thead><tr><th scope="col">Показатель</th><th scope="col">Сумма</th></tr></thead><tbody id="bdds"></tbody></table>
+</div>
+<div class="form balance">
+<h3>Прогнозный баланс · остатки</h3>
+<table class="table balance-table" id="balance"><thead><tr><th scope="col">Показатель</th><th scope="col">Начало</th><th scope="col">Конец</th></tr></thead><tbody id="balRows"></tbody></table>
+</div>
+</div>
+<h3 style="margin-top:14px">Контрольные связи между формами</h3>
+<div class="bridge">
+<div><strong>Деньги</strong><span id="bridgeCash"></span></div>
+<div><strong>Капитал</strong><span id="bridgeCapital"></span></div>
+<div><strong>Покупатели</strong><span id="bridgeAr"></span></div>
+<div><strong>Поставщики</strong><span id="bridgeAp"></span></div>
+</div>
+<p class="diagnosis" id="diagnosis" role="status"></p>
+<details>
+<summary>Как читать финансовые формы</summary>
+<p>Выручка по БДР признается при продаже за вычетом скидки; в БДДС отражаются поступления от покупателей, в прогнозном балансе остается непогашенная дебиторская задолженность. Закупки увеличивают запас и долг поставщикам, а в БДР относится только себестоимость продаж. Амортизация уменьшает прибыль и балансовую стоимость основных средств, но не денежный остаток. При покупке оборудования оборудование отражается в активе, фактический платеж в БДДС, непогашенная сумма в обязательствах. Кредит увеличивает денежные средства и долг, но не выручку. Проценты и комиссия уменьшают прибыль и в данном примере оплачиваются сразу. Налог рассчитывается по БДР и оплачивается в текущем месяце.</p>
+<p>Условия задачи проверяют остаток денежных средств только на конец месяца. Даже допустимый вариант требует отдельного ежедневного платежного календаря; наличие денег на конец не гарантирует отсутствие кассового разрыва в середине месяца. Допустимость в данном тренажере не означает банковского одобрения финансирования.</p>
+</details>
+</section>
+<footer>Александр Кудряшов · Авторский курс · учебный тренажер для самопроверки.</footer>
+</main>
+<script id="threeform-engine">
+function plan(stress,accel,deferred,loan){
+ if(![0,60000,120000].includes(loan))throw new RangeError('Недопустимая сумма кредита');
+ const discount=accel?3200:0,revenue=800000-discount;
+ const receivedNew=(stress?360000:560000)+(accel?160000-discount:0);
+ const receipts=180000+receivedNew,cogs=480000,purchases=520000,supplierPayment=472000,opex=120000,dep=40000,oldInterest=10000,newInterest=loan*4/100,fee=deferred?6000:0;
+ const pretax=revenue-cogs-opex-dep-oldInterest-newInterest-fee;
+ const tax=Math.max(0,pretax/4),profit=pretax-tax;
+ const equipment=200000,equipmentPayment=deferred?70000:200000;
+ const netOperating=receipts-supplierPayment-opex-tax;
+ const netFinance=loan-oldInterest-newInterest-fee;
+ const netCash=netOperating-equipmentPayment+netFinance,cash=120000+netCash;
+ const ar=180000+revenue-receipts,inventory=150000+purchases-cogs,ppe=550000+equipment-dep,ap=160000+purchases-supplierPayment,vendor=equipment-equipmentPayment,debt=200000+loan,equity=640000+profit;
+ const financed=debt+vendor,assets=cash+ar+inventory+ppe,liabEquity=ap+financed+equity;
+ const cashGap=Math.max(0,120000-cash),debtGap=Math.max(0,financed-400000);
+ const valid=cashGap===0&&debtGap===0&&assets===liabEquity;
+ return {stress,accel,deferred,loan,discount,revenue,receivedNew,receipts,cogs,purchases,supplierPayment,opex,dep,oldInterest,newInterest,fee,pretax,tax,profit,equipment,equipmentPayment,netOperating,netFinance,netCash,cash,ar,inventory,ppe,ap,vendor,debt,equity,financed,assets,liabEquity,cashGap,debtGap,valid};
+}
+function allPlans(stress){
+ const plans=[];for(const a of [false,true])for(const d of [false,true])for(const l of [0,60000,120000])plans.push(plan(stress,a,d,l));return plans;
+}
+function bestPlan(stress){
+ return allPlans(stress).filter(p=>p.valid).sort((a,b)=>b.profit-a.profit||a.financed-b.financed||b.cash-a.cash)[0]||null;
+}
+function explain(p){
+ const f=x=>(x/1000).toLocaleString('ru-RU',{maximumFractionDigits:2});
+ const best=bestPlan(p.stress);
+ let note='По БДР чистая прибыль '+f(p.profit)+' тыс. руб.; по БДДС остаток денег '+f(p.cash)+' тыс. руб. '+(p.cash<0?'Отрицательная величина показывает непокрытый дефицит до финансирования. ':'')+'Начисленная выручка '+f(p.revenue)+', поступления покупателей '+f(p.receipts)+', конечная дебиторская задолженность '+f(p.ar)+' тыс. руб.';
+ note+='\n\n'+(p.accel?'Скидка уменьшает выручку на 3,2, но ускоряет чистое поступление на 156,8 тыс. руб. (до учета экономии налога).':'Без скидки прибыль выше при прочих равных, но больше денег остается в дебиторской задолженности.');
+ note+=' '+(p.deferred?'Рассрочка сохраняет 130 тыс. руб. платежа за оборудование, но возникает такой же долг поставщику оборудования и комиссия 6 тыс. руб.':'Полная оплата оборудования уменьшает деньги на 200 тыс. руб., но не является расходом БДР.');
+ note+=' '+(p.loan?'Новый кредит добавляет '+f(p.loan)+' тыс. руб. денег и основного долга, его проценты '+f(p.newInterest)+' тыс. руб. уменьшают прибыль и денежный остаток.':'Новый кредит не используется, дополнительных процентов нет.');
+ if(!p.valid){
+  const reasons=[p.cashGap?'не хватает '+f(p.cashGap)+' тыс. руб. до минимального денежного остатка':null,p.debtGap?'финансовые обязательства превышают лимит на '+f(p.debtGap)+' тыс. руб.':null,p.assets!==p.liabEquity?'нарушено балансовое равенство':null].filter(Boolean);
+  note+='\n\nПлан нельзя утверждать: '+reasons.join('; ')+'.';
+ }else if(best&&p.profit===best.profit){note+='\n\nВаш допустимый план обеспечивает наибольшую чистую прибыль среди доступных вариантов.'}
+ else if(best){note+='\n\nПлан допустим. При другом согласованном решении чистая прибыль может быть выше на '+f(best.profit-p.profit)+' тыс. руб.'}
+ if(!best)return note+'\n\nНи один из доступных вариантов не выполняет оба ограничения. Согласуйте новые условия или пересмотрите бюджет до утверждения.';
+ note+='\n\nЛучший допустимый вариант при текущих условиях: '+(best.accel?'ускорить оплату покупателей':'не предоставлять скидку')+', '+(best.deferred?'рассрочка за оборудование':'полная оплата оборудования')+', новый кредит '+f(best.loan)+' тыс. руб. Чистая прибыль '+f(best.profit)+', остаток денег '+f(best.cash)+', финансовые обязательства '+f(best.financed)+' тыс. руб. Утверждать следует весь комплект форм, а не отдельный прибыльный БДР.';
+ return note;
+}
+</script>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const nf=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
+ const f=n=>nf.format(n/1000);
+ const get=()=>plan($('stress').checked,$('accel').checked,$('deferred').checked,+$('loan').value);
+ const row=(label,values,total=false)=>'<tr'+(total?' class="total"':'')+'><th scope="row">'+label+'</th>'+values.map(n=>'<td'+(n<0?' class="negative"':'')+'>'+f(n)+'</td>').join('')+'</tr>';
+ const rows=(id,list)=>{$(id).innerHTML=list.map(([label,value,total])=>row(label,Array.isArray(value)?value:[value],total)).join('')};
+ function render(){
+  const p=get();
+  $('currentTerms').textContent='Сейчас оплачивается '+(p.stress?45:70)+'% новых продаж на исходных условиях'+(p.accel?'; дополнительно ускоряется оплата 20% со скидкой.':'.');
+  $('profit').textContent=f(p.profit);$('cash').textContent=f(p.cash);$('financed').textContent=f(p.financed);
+  $('cashMetric').classList.toggle('bad',p.cashGap>0);$('debtMetric').classList.toggle('bad',p.debtGap>0);
+  $('status').textContent=p.valid?'План допустим':'План требует корректировки';
+  $('statusCard').className='status '+(p.valid?'ok':'bad');
+  $('limits').textContent=p.valid?'Оба финансовых ограничения соблюдены.':(p.cashGap?'До минимального остатка не хватает '+f(p.cashGap)+' тыс. руб. ':'')+(p.debtGap?'Лимит обязательств превышен на '+f(p.debtGap)+' тыс. руб.':'')+(p.assets!==p.liabEquity?' Баланс не сходится.':'');
+  rows('bdr',[
+   ['Выручка после скидки',p.revenue],['Себестоимость продаж',-p.cogs],['Прочие операционные расходы',-p.opex],['Амортизация',-p.dep],['Проценты по действующему и новому кредитам',-(p.oldInterest+p.newInterest)],['Комиссия за рассрочку',-p.fee],['Прибыль до налога',p.pretax,true],['Налог на прибыль',-p.tax],['Чистая прибыль',p.profit,true]
+  ]);
+  rows('bdds',[
+   ['Деньги на начало',120000],['Поступления от покупателей',p.receipts],['Платежи поставщикам запасов',-p.supplierPayment],['Прочие операционные выплаты',-p.opex],['Уплата налога',-p.tax],['Поток по операционной деятельности',p.netOperating,true],['Оплата оборудования',-p.equipmentPayment],['Получение нового кредита',p.loan],['Уплата процентов и комиссии',-(p.oldInterest+p.newInterest+p.fee)],['Поток по финансированию',p.netFinance,true],['Чистое изменение денег',p.netCash,true],['Деньги на конец',p.cash,true]
+  ]);
+  rows('balRows',[
+   ['Деньги (расчетный остаток)',[120000,p.cash]],['Дебиторская задолженность',[180000,p.ar]],['Запасы',[150000,p.inventory]],['Основные средства',[550000,p.ppe]],['Активы (расчет)',[1000000,p.assets],true],['Торговая задолженность поставщикам',[160000,p.ap]],['Кредиты',[200000,p.debt]],['Долг за оборудование',[0,p.vendor]],['Собственный капитал',[640000,p.equity]],['Капитал и обязательства',[1000000,p.liabEquity],true]
+  ]);
+  $('bridgeCash').textContent='120 + ('+f(p.netCash)+') = '+f(p.cash)+'. Остаток по БДДС соответствует расчетному остатку баланса.';
+  $('bridgeCapital').textContent='640 + '+f(p.profit)+' = '+f(p.equity)+'. Прибыль БДР увеличивает собственный капитал.';
+  $('bridgeAr').textContent='180 + '+f(p.revenue)+' − '+f(p.receipts)+' = '+f(p.ar)+'. Разница начислений и поступлений остается в балансе.';
+  $('bridgeAp').textContent='160 + '+f(p.purchases)+' − '+f(p.supplierPayment)+' = '+f(p.ap)+'. Закупки и платежи изменяют торговую задолженность.';
+  const balanced=p.assets===p.liabEquity;
+  $('diagnosis').className='diagnosis'+(!balanced?' bad':'');
+  $('diagnosis').textContent=(balanced?'Арифметическое равенство соблюдено: ':'Ошибка согласования: ')+f(p.assets)+' = '+f(p.liabEquity)+' тыс. руб.'+(p.valid?' Ограничения бюджета соблюдены.':' Даже при арифметическом равенстве проект бюджета пока нельзя утверждать.');
+  return p;
+ }
+ for(const id of ['stress','accel','deferred','loan'])$(id).addEventListener('change',()=>{render();$('feedback').className='feedback';$('feedback').textContent='Условия обновлены. Обоснуйте результат и проверьте ограничения.'});
+ $('check').addEventListener('click',()=>{const p=render(),b=bestPlan(p.stress);$('feedback').className='feedback '+(!p.valid?'bad':b&&p.profit===b.profit?'ok':'');$('feedback').textContent=explain(p)});
+ $('reset').addEventListener('click',()=>{for(const id of ['stress','accel','deferred'])$(id).checked=false;$('loan').value='0';render();$('feedback').className='feedback';$('feedback').textContent='Параметры сброшены. Проверьте три формы и ограничения.'});
+ render();
+})();
+</script>
+<script>
+(function(){
+ if(window.parent===window)return;
+ document.documentElement.classList.add('embedded');
+ const send=()=>window.parent.postMessage({type:'kf06-threeform-height',height:Math.ceil(document.querySelector('main').getBoundingClientRect().height+document.querySelector('header').getBoundingClientRect().height)},'https://kudryashov-al.ru');
+ window.addEventListener('load',send);window.addEventListener('resize',send);
+ if(typeof ResizeObserver==='function'){const r=new ResizeObserver(send);r.observe(document.querySelector('main'))}send();
+})();
+</script>
+</body>
+</html>
