@@ -1,0 +1,41 @@
+
+/* Only CF-specific content styles. The shell, tabs, cards, navigation and width come unchanged from the published KFPiB style.css. */
+.course-cover-media img{width:100%;height:100%;display:block;object-fit:cover;object-position:center}
+.course-cover-media{background:#eee5d5}
+section[data-pane="theory"] .lesson-section>p:not(.source-note),.cf-enrichment p,section[data-pane="theory"] .lesson-section li,.lesson-section .academic-source p:not(.source-note){font:18px/1.68 "Times New Roman",Times,"Noto Serif CJK SC","Songti SC",SimSun,serif;text-align:justify;hyphens:auto;overflow-wrap:break-word}
+.cf-enrichment p{margin:0 0 16px;max-width:none}
+.lesson-section .academic-source{margin:16px 0}
+.lesson-section .academic-source p{margin:.45rem 0}
+.cf-source-list a{overflow-wrap:anywhere}
+.visual{margin:16px 0;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:6px;max-width:100%;min-width:0;break-inside:avoid}
+.visual figcaption{font-weight:650;font-size:1.04rem;color:var(--deep);margin-bottom:10px}
+.visual p{text-align:left!important;margin:10px 0 0!important}
+.visual svg{display:block;width:100%;height:auto;max-width:100%;overflow:visible}
+.visual .cards,.visual .cf-grid,.visual .grid2,.visual .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:10px}
+.visual .cards>div,.visual .cf-grid>div,.visual .tile{padding:12px;background:var(--white);border:1px solid var(--line);border-radius:5px;min-width:0;overflow-wrap:anywhere}
+.visual .tile strong{display:block;color:var(--deep)}.visual .flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.visual .flow .tile{flex:1 1 115px;text-align:center}.visual .arrow{font-weight:bold;color:var(--rust);text-align:center}
+.table-wrap{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:5px}.table-wrap table{width:100%;border-collapse:collapse}.table-wrap td,.table-wrap th{border:1px solid var(--line);padding:7px;vertical-align:top}.table-wrap th{background:var(--tan);color:var(--deep)}
+
+
+[data-done][aria-pressed=true]{background:var(--good);color:var(--white);border-color:var(--good)}
+#cf-progress-list p{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}
+.progress-bar{height:14px;background:var(--tan);border-radius:8px;overflow:hidden}.progress-bar i{background:var(--good);height:100%;display:block}
+@media(max-width:800px){section[data-pane="theory"] .lesson-section>p:not(.source-note),.cf-enrichment p,section[data-pane="theory"] .lesson-section li,.lesson-section .academic-source p:not(.source-note){font-size:17px;text-align:left}}
+@media(max-width:480px){.visual{padding:11px}.visual .flow{flex-direction:column;align-items:stretch}.visual .flow .tile{flex:0 0 auto}.visual .flow .arrow{transform:rotate(90deg)}.table-wrap table{min-width:350px}}
+@media print{ .back-top,[data-done]{display:none!important}section[data-pane][hidden]{display:block!important}}
+
+/* Exact active FM/KFPiB theory grid, reading rail and academic typography. */
+:root{--display:"Times New Roman",Times,"Noto Serif CJK SC","Songti SC",SimSun,serif}
+[data-pane]{min-width:0}
+.theory-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"rail" "reading"}
+.theory-reading>.lesson-section{font-family:"Times New Roman",Times,"Noto Serif CJK SC","Songti SC",SimSun,serif;color:var(--ink)}
+.theory-reading>.lesson-section>h3{font-family:var(--display)}
+.theory-reading>.lesson-section>p:not(.source-note),.theory-reading .cf-enrichment p{font-family:"Times New Roman",Times,"Noto Serif CJK SC","Songti SC",SimSun,serif;font-size:18px;line-height:1.72;text-align:justify}
+.theory-reading>.lesson-section .card-num{font-family:var(--sans)}
+.theory-reading>.lesson-section .source-note{font-family:"Times New Roman",Times,"Noto Serif CJK SC","Songti SC",SimSun,serif;font-size:.85rem}
+.theory-reading .visual{font-family:"Times New Roman",Times,"Noto Serif CJK SC","Songti SC",SimSun,serif}
+.theory-reading .lesson-section li,.theory-reading .academic-source p:not(.source-note){font-family:"Times New Roman",Times,"Noto Serif CJK SC","Songti SC",SimSun,serif}
+[data-pane="practice"] :is(.worked-case,#selfcheck),[data-pane="practice"] :is(.worked-case,#selfcheck) :is(p,li,td,th){font-family:"Times New Roman",Times,"Noto Serif CJK SC","Songti SC",SimSun,serif}
+@container theory-pane (min-width:860px){.theory-layout{grid-template-columns:minmax(0,1fr) minmax(220px,260px);grid-template-areas:"reading rail"}}
+@media(max-width:800px){.theory-reading>.lesson-section>p:not(.source-note),.theory-reading .cf-enrichment p{font-size:17px;line-height:1.65;text-align:left}.tabs{gap:5px}.tabs button{padding:8px 10px;font-size:.88rem}}
+@container reader (max-width:590px){.visual .flow{flex-direction:column;align-items:stretch}.visual .flow .tile{flex:auto}.visual .flow .arrow{transform:rotate(90deg)}}

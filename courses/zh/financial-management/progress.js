@@ -1,0 +1,14 @@
+(()=>{"use strict";
+const key="fm-topic-completion-v1",counts=[4,4,4,6,4,4,4],paths=["fm01/index.html","fm02-04/fm02.html","fm02-04/fm03.html","fm02-04/fm04.html","fm05-07/fm05.html","fm05-07/fm06.html","fm05-07/fm07.html"],names=["财务管理的内涵与财务决策原则","财务报表分析：从数据到财务决策","营运资本管理","融资与资本成本","投资评价","财务成果分配","可持续发展与数字技术"];
+const mod=Number(document.body.dataset.module);let marks={},storageOK=true;
+const read=()=>{let result={};try{const obj=JSON.parse(localStorage.getItem(key)||"{}");if(obj&&typeof obj==="object")for(const k of Object.keys(obj)){const m=/^fm-([1-7])-topic-([1-6])$/.exec(k);if(m&&Number(m[2])<=counts[Number(m[1])-1]&&obj[k]===true)result[k]=true}}catch(e){storageOK=false}return result};
+marks=read();const save=()=>{try{localStorage.setItem(key,JSON.stringify(marks));storageOK=true;return true}catch(e){storageOK=false;return false}};
+const status=document.getElementById("fm-progress-status"),total=document.getElementById("fm-progress-total"),bar=document.getElementById("fm-progress-bar"),list=document.getElementById("fm-progress-list"),reset=document.getElementById("fm-reset");
+const progress=()=>{if(!list)return;list.replaceChildren();let sum=0;counts.forEach((c,i)=>{let n=0;for(let j=1;j<=c;j++)if(marks["fm-"+(i+1)+"-topic-"+j])n++;sum+=n;const p=document.createElement("p"),a=document.createElement("a"),s=document.createElement("strong");a.href=paths[i];a.textContent="模块"+(i+1)+". "+names[i];s.textContent=n+" / "+c;p.append(a,s);list.append(p)});total.textContent=sum+" / 30个专题";bar.style.width=(sum/30*100)+"%";if(!storageOK&&status)status.textContent="浏览器不允许保存学习记录。变更仅持续至关闭网页为止。"};
+const idFor=b=>{const m=/^topic-([1-6])$/.exec(b.dataset.done||"");return m&&mod>=1&&mod<=7&&Number(m[1])<=counts[mod-1]?"fm-"+mod+"-"+b.dataset.done:null};
+const paint=b=>{let id=idFor(b);if(!id)return;const done=marks[id]===true;b.setAttribute("aria-pressed",String(done));b.textContent=done?"已学习 ✓":"标记为已学习";b.title=storageOK?"":"关闭网页后不会保留此记录";};
+const buttons=[...document.querySelectorAll("[data-done]")];buttons.forEach(b=>{if(!idFor(b))return;b.disabled=false;paint(b);b.addEventListener("click",()=>{const id=idFor(b);if(storageOK)marks=read();if(marks[id])delete marks[id];else marks[id]=true;save();paint(b);progress()})});
+if(reset){reset.disabled=false;reset.addEventListener("click",()=>{marks={};try{localStorage.removeItem(key);storageOK=true}catch(e){storageOK=false}progress();if(status)status.textContent=storageOK?"已清除学习记录":"本次学习记录已清除；浏览器不允许使用本地存储。"})}
+window.addEventListener("storage",e=>{if(e.key===key){marks=read();buttons.forEach(paint);progress()}});progress();
+const m=Number(new URLSearchParams(location.search).get("module"));if(m>=1&&m<=7&&document.getElementById("module-"+m))document.getElementById("module-"+m).scrollIntoView();
+})();
